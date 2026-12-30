@@ -106,6 +106,29 @@ class StockTest {
         for(String id:List.of("a","b","c")){run(RESERVE,id,1);run(OUTBOUND,id,1);}
         assertEquals(new BigDecimal("0.00"),s().value());
     }
+    @Test void ledgerReconcilesBalances(){
+        run(INBOUND,"in",10);run(RESERVE,"o",4);run(RELEASE,"o",1);
+        run(OUTBOUND,"o",3);run(COUNT,"c",9);run(TRANSFER,"t",5);
+        var replay=new HashMap<String,Balance>();
+        var rows=new ArrayList<>(query.ledger(null));Collections.reverse(rows);
+        for(var row:rows){
+            assertEquals(replay.getOrDefault(row.command().warehouse(),new Balance(0,0,new BigDecimal("0.00"))),row.before());
+            assertEquals("test",row.operator());assertNotNull(row.time());
+            replay.put(row.command().warehouse(),row.after());
+        }
+        for(var entry:replay.entrySet()){
+            Stock stock=query.stock(sku,entry.getKey());
+            assertEquals(entry.getValue(),new Balance(stock.onHand(),stock.reserved(),stock.value()));
+            assertEquals(stock.onHand()-stock.reserved(),stock.available());
+        }
+        assertEquals(7,rows.size());
+    }
+    @Test void partialReleaseIds(){
+        run(INBOUND,"in",5);run(RESERVE,"o",4);
+        for(String id:List.of("a","a","b"))inv.execute(RELEASE,new Command("o",sku,"MAIN",1,null,null,null,id),"test");
+        assertEquals(2,s().reserved());
+        assertThrows(Problem.class,()->inv.execute(RELEASE,new Command("o",sku,"MAIN",2,null,null,null,"a"),"test"));
+    }
     @Test void lastItem() throws Exception{race(false);}
     @Test void simultaneousRetries() throws Exception{race(true);}
     void race(boolean retry) throws Exception {

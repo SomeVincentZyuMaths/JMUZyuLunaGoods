@@ -17,7 +17,15 @@ const action=process.argv[2]||'start'
 const port=Number(process.env.LUNA_BASE || (action==='test'?18720:18700))
 const roles=['gateway','inventory','procurement','sales','finance','base']
 const children=[]
-const key=randomBytes(32).toString('hex')
+// A recipient can verify a peer only for the specific directed link.
+const outbound=Object.fromEntries(roles.map(role=>[role,{}]))
+const trust=Object.fromEntries(roles.map(role=>[role,{}]))
+for (const to of roles.slice(1)) {
+  for(const from of (to==='inventory'?roles.filter(r=>r!=='inventory'):['gateway'])){
+    trust[to][from]=outbound[from][to]=randomBytes(32).toString('hex')
+  }
+}
+const encode=map=>Object.entries(map).map(([role,k])=>role+':'+k).join(',')
 const bot=process.env.LUNA_BOT || randomBytes(26).toString('hex')
 if(!Number.isInteger(port)||port<1024||port>65530)throw Error('LUNA_BASE 超出范围')
 mkdirSync(workspace,{recursive:true})
@@ -59,9 +67,9 @@ async function serve(){
   if(!existsSync(jar))throw Error('未找到构建产物，请先执行 node tools/luna.mjs build')
   for(const [i,role] of roles.entries()){
     const env={...process.env,SPRING_PROFILES_ACTIVE:role,LUNA_BASE:String(port),LUNA_PORT:String(port+i),
-      LUNA_KEY:key,LUNA_DB:db.replaceAll('\\','/'),LUNA_DEMO:String(demo),LUNA_BOT:role==='gateway'?bot:'',
+      LUNA_OUTBOUND:encode(outbound[role]),LUNA_TRUST:encode(trust[role]),LUNA_DB:role==='inventory'?db.replaceAll('\\','/'):'',LUNA_DEMO:String(demo),LUNA_BOT:role==='gateway'?bot:'',
       LUNA_STATIC:role==='gateway'?pathToFileURL(join(workspace,'web','dist')).href+'/':'classpath:/static/'}
-    const child=spawn('java',['-XX:+UseSerialGC','-XX:TieredStopAtLevel=1','-XX:ReservedCodeCacheSize=48m','-Xss512k','-Xms12m','-Xmx96m','-XX:ActiveProcessorCount=2','-Dfile.encoding=UTF-8','-jar',jar],{env,windowsHide:true,stdio:'inherit'})
+    const child=spawn('java',['-Dhttp.maxConnections=64','-XX:+UseSerialGC','-XX:TieredStopAtLevel=1','-XX:ReservedCodeCacheSize=48m','-Xss512k','-Xms12m','-Xmx96m','-XX:ActiveProcessorCount=2','-Dfile.encoding=UTF-8','-jar',jar],{env,windowsHide:true,stdio:'inherit'})
     children.push(child)
     child.on('exit',code=>{if(!stopping){console.error(role+' 退出 '+code);process.exitCode=1;stop()}})
     child.on('error',err=>{console.error(err.message);process.exitCode=1;stop()})
@@ -78,8 +86,13 @@ async function serve(){
   }))
   console.log('六个进程已启动 · '+url+' · Ctrl+C 统一停止')
   if(action==='test'){
-    try{ await smoke({url,port,bot,key}) }finally{stop()}
-  } else if(!process.env.LUNA_BOT) console.log('Koishi 令牌仅本次有效，请勿公开：'+bot)
+    const disconnect=async()=>{
+      stopping=true
+      const inventory=children[1]
+      await new Promise(resolve=>{inventory.once('exit',resolve);inventory.kill()})
+    }
+    try{ await smoke({url,port,bot,key:outbound.finance.inventory,disconnect}) }finally{stop()}
+  } else if(!process.env.LUNA_BOT) console.log('如需启用 Koishi，请在启动前配置 LUNA_BOT。')
 }
 if(!['start','test','build','serve'].includes(action))throw Error('支持 start / build / serve / test')
 if(action!=='serve'&&!process.argv.includes('--built'))build()

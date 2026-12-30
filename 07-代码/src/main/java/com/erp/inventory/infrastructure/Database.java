@@ -2,7 +2,7 @@ package com.erp.inventory.infrastructure;
 
 import org.springframework.context.annotation.*;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.jdbc.datasource.DriverManagerDataSource;
+import org.h2.jdbcx.JdbcConnectionPool;
 import org.springframework.jdbc.datasource.DataSourceTransactionManager;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.support.TransactionTemplate;
@@ -11,19 +11,15 @@ import org.springframework.transaction.support.TransactionTemplate;
 @Configuration
 @Profile("inventory")
 public class Database {
-    @Bean(destroyMethod="destroy")
-    public org.springframework.jdbc.datasource.SingleConnectionDataSource keeper(DataSourceHolder holder) {
-        return new org.springframework.jdbc.datasource.SingleConnectionDataSource(holder.url(),true);
-    }
-    public record DataSourceHolder(String url) {}
-    @Bean
-    public DataSourceHolder location(@Value("${luna.db:./runtime/luna}") String location){
-        return new DataSourceHolder("jdbc:h2:"+location+";LOCK_TIMEOUT=15000");
+    @Bean(destroyMethod="dispose")
+    public JdbcConnectionPool pool(@Value("${luna.db:./runtime/luna}") String location){
+        JdbcConnectionPool pool=JdbcConnectionPool.create("jdbc:h2:"+location+";LOCK_TIMEOUT=15000;WRITE_DELAY=0","","");
+        pool.setMaxConnections(16);
+        return pool;
     }
     @Bean
-    public JdbcTemplate jdbc(DataSourceHolder holder, org.springframework.jdbc.datasource.SingleConnectionDataSource keeper) throws Exception {
-        keeper.getConnection();
-        return new JdbcTemplate(new DriverManagerDataSource(holder.url()));
+    public JdbcTemplate jdbc(JdbcConnectionPool pool){
+        return new JdbcTemplate(pool);
     }
     @Bean
     public TransactionTemplate transaction(DataSourceTransactionManager manager){

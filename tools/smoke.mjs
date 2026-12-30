@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-export async function smoke({url,port,bot,key}) {
+export async function smoke({url,port,bot,key,disconnect}) {
   const page=await fetch(url)
   assert.equal(page.status,200)
   const cookie=page.headers.get('set-cookie').split(';')[0]
@@ -20,6 +20,8 @@ export async function smoke({url,port,bot,key}) {
   await api(inv+'stocks',null,200,{authorization:'Bearer '+bot})
   await api(inv+'inbound',received,401,{authorization:'Bearer '+bot})
   await api(inv+'inbound',received,401,{'X-Luna-Key':key,'X-Service':'finance'},'http://127.0.0.1:'+(port+1))
+  await api(inv+'inbound',received,401,{'X-Luna-Key':key,'X-Service':'gateway'},'http://127.0.0.1:'+(port+1))
+  await api('finance/v1/summary',null,401,{authorization:'Bearer '+bot})
   await api(inv+'stocks',null,401,{},'http://127.0.0.1:'+(port+1))
   await api('base/v1/settings')
   await api('procurement/v1/suppliers')
@@ -49,8 +51,8 @@ export async function smoke({url,port,bot,key}) {
   assert.equal((await api(inv+'stock/JMU-001?warehouse=BOOTH')).onHand,6)
   assert.equal((await api('base/v1/audit')).length,8)
   await api(inv+'unknown',null,404)
-  console.log('smoke OK · requests='+checks+' · historical cost=16 · profit=14 · 2+6 units')
-  if(process.env.LUNA_LOAD==='1'){
+  const waves=Number(process.env.LUNA_LOAD || 0)
+  for(let wave=1;wave<=Math.min(waves,10);wave++){
     const times=[]
     await Promise.all(Array.from({length:500},async()=>{
       const start=performance.now()
@@ -59,6 +61,9 @@ export async function smoke({url,port,bot,key}) {
       times.push(performance.now()-start)
     }))
     times.sort((a,b)=>a-b)
-    console.log(JSON.stringify({requests:times.length,p50:times[249],p95:times[474],max:times[499],over500:times.filter(x=>x>500).length}))
+    console.log(JSON.stringify({wave,requests:times.length,p50:times[249],p95:times[474],max:times[499],over500:times.filter(x=>x>500).length}))
   }
+  await disconnect()
+  await api('finance/v1/summary',null,503)
+  console.log('smoke OK · requests='+checks+' (incl. load) · historical cost=16 · profit=14 · 2+6 units · offline 503')
 }

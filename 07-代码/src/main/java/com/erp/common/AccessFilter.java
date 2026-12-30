@@ -13,12 +13,14 @@ import java.util.UUID;
 @Component
 public class AccessFilter extends OncePerRequestFilter {
     @Value("${spring.profiles.active:inventory}") String role;
-    @Value("${luna.key}") String key;
+    @Value("${luna.trust:}") String trust;
     @Value("${luna.bot:}") String bot;
     private final String session=UUID.randomUUID().toString();
     private boolean privateAccess(HttpServletRequest r,String path){
-        if(key.isBlank() || !key.equals(r.getHeader("X-Luna-Key"))) return false;
         String caller=String.valueOf(r.getHeader("X-Service"));
+        String key=r.getHeader("X-Luna-Key");
+        if(key==null || !key.matches("[0-9a-f]{64}") ||
+           !java.util.Arrays.asList(trust.split(",")).contains(caller+":"+key))return false;
         if(caller.equals("gateway"))return true;
         if(!role.equals("inventory"))return false;
         String action=path.substring("/api/inventory/v1/".length());
@@ -40,8 +42,8 @@ public class AccessFilter extends OncePerRequestFilter {
                 res.addHeader("Set-Cookie","LUNA="+session+"; Path=/; HttpOnly; SameSite=Strict");
             return true;
         }
-        if(!bot.isBlank() && ("Bearer "+bot).equals(r.getHeader("Authorization")))
-            return "GET".equals(r.getMethod()) && path.matches("/api/inventory/v1/(stocks|stock/[A-Za-z0-9_-]+)");
+        if(r.getHeader("Authorization")!=null)
+            return !bot.isBlank() && ("Bearer "+bot).equals(r.getHeader("Authorization")) && "GET".equals(r.getMethod()) && path.matches("/api/inventory/v1/(stocks|stock/[A-Za-z0-9_-]+)");
         if(!"GET".equals(r.getMethod()) && !"console".equals(r.getHeader("X-Luna-Client")))return false;
         if(r.getCookies()!=null)for(Cookie c:r.getCookies())
             if(c.getName().equals("LUNA") && session.equals(c.getValue()))return true;
