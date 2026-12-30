@@ -1,0 +1,1325 @@
+{
+  "nodes": [
+    {
+      "id": "inventory",
+      "type": "Component",
+      "name": "inventory",
+      "rtm": "FR-08",
+      "source": "01-需求/SRS.md"
+    },
+    {
+      "id": "procurement",
+      "type": "Component",
+      "name": "procurement",
+      "rtm": "FR-08",
+      "source": "01-需求/SRS.md"
+    },
+    {
+      "id": "sales",
+      "type": "Component",
+      "name": "sales",
+      "rtm": "FR-08",
+      "source": "01-需求/SRS.md"
+    },
+    {
+      "id": "finance",
+      "type": "Component",
+      "name": "finance",
+      "rtm": "FR-08",
+      "source": "01-需求/SRS.md"
+    },
+    {
+      "id": "gateway",
+      "type": "Component",
+      "name": "gateway",
+      "rtm": "FR-08",
+      "source": "01-需求/SRS.md"
+    },
+    {
+      "id": "base",
+      "type": "Component",
+      "name": "base",
+      "rtm": "FR-08",
+      "source": "01-需求/SRS.md"
+    },
+    {
+      "id": "I1",
+      "type": "Component",
+      "name": "入库管理",
+      "rtm": "FR-01",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "I2",
+      "type": "Component",
+      "name": "出库管理",
+      "rtm": "FR-02",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "I3",
+      "type": "Component",
+      "name": "库存盘点",
+      "rtm": "FR-06",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "I4",
+      "type": "Component",
+      "name": "库存调拨",
+      "rtm": "FR-06",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "I5",
+      "type": "Component",
+      "name": "安全库存预警",
+      "rtm": "FR-05",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "P1",
+      "type": "Component",
+      "name": "采购订单",
+      "rtm": "FR-01",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "P2",
+      "type": "Component",
+      "name": "采购审批",
+      "rtm": "FR-01",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "P3",
+      "type": "Component",
+      "name": "供应商管理",
+      "rtm": "FR-01",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "P4",
+      "type": "Component",
+      "name": "采购执行",
+      "rtm": "FR-01",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "S1",
+      "type": "Component",
+      "name": "销售订单",
+      "rtm": "FR-02",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "S2",
+      "type": "Component",
+      "name": "销售出库",
+      "rtm": "FR-04",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "S3",
+      "type": "Component",
+      "name": "客户管理",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "S4",
+      "type": "Component",
+      "name": "销售统计",
+      "rtm": "FR-05",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "F1",
+      "type": "Component",
+      "name": "应收账款",
+      "rtm": "FR-07",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "F2",
+      "type": "Component",
+      "name": "应付账款",
+      "rtm": "FR-07",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "F3",
+      "type": "Component",
+      "name": "成本核算",
+      "rtm": "FR-07",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "F4",
+      "type": "Component",
+      "name": "利润报表",
+      "rtm": "FR-07",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "G1",
+      "type": "Component",
+      "name": "请求路由",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "G2",
+      "type": "Component",
+      "name": "认证鉴权",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "G3",
+      "type": "Component",
+      "name": "API版本管理",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "B1",
+      "type": "Component",
+      "name": "用户角色",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "B2",
+      "type": "Component",
+      "name": "系统配置",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "B3",
+      "type": "Component",
+      "name": "日志审计",
+      "rtm": "FR-08",
+      "source": "03-设计/modules.csv"
+    },
+    {
+      "id": "G01",
+      "type": "Constraint",
+      "name": "库存台账只能由库存域写入",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G02",
+      "type": "Constraint",
+      "name": "跨域必须使用认证API或事件",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G03",
+      "type": "Constraint",
+      "name": "外部访问必须通过网关",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G04",
+      "type": "Constraint",
+      "name": "金额必须使用BigDecimal",
+      "rtm": "NFR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G05",
+      "type": "Constraint",
+      "name": "库存操作日志禁止删除且保留至少12个月",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G06",
+      "type": "Constraint",
+      "name": "事件必须包含SKU数量单号及时间",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G07",
+      "type": "Constraint",
+      "name": "变动必须按操作与单号幂等",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G08",
+      "type": "Constraint",
+      "name": "外部API必须使用域名与v1前缀",
+      "rtm": "FR-05",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "I01",
+      "type": "Constraint",
+      "name": "库存域必须同事务更新余额与流水",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I02",
+      "type": "Constraint",
+      "name": "销售只能通过预留API锁定库存",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I03",
+      "type": "Constraint",
+      "name": "采购到货必须经过入库API",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I04",
+      "type": "Constraint",
+      "name": "财务只能读取库存查询API",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I05",
+      "type": "Constraint",
+      "name": "变动提交后必须发布库存事件",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I06",
+      "type": "Constraint",
+      "name": "盘点调拨必须生成变动流水",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "V01",
+      "type": "Constraint",
+      "name": "inbound必须校验正数与单价",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V02",
+      "type": "Constraint",
+      "name": "outbound必须核对原单预留",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V03",
+      "type": "Constraint",
+      "name": "reserve必须在事务内检查可售量",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V04",
+      "type": "Constraint",
+      "name": "release必须拒绝超量释放",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V05",
+      "type": "Constraint",
+      "name": "stock必须返回在手及可售数量",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V06",
+      "type": "Constraint",
+      "name": "ledger必须按单号隔离并包含前后值",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V07",
+      "type": "Constraint",
+      "name": "幂等键异参必须返回409",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V08",
+      "type": "Constraint",
+      "name": "金额必须精确到分",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V09",
+      "type": "Constraint",
+      "name": "查询目标必须在500ms内",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V10",
+      "type": "Constraint",
+      "name": "事件必须包含单号与操作者",
+      "rtm": "FR-05",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "API-01",
+      "type": "Interface",
+      "name": "POST /api/inventory/v1/inbound",
+      "rtm": "FR-01",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-02",
+      "type": "Interface",
+      "name": "POST /api/inventory/v1/reserve",
+      "rtm": "FR-02",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-03",
+      "type": "Interface",
+      "name": "POST /api/inventory/v1/release",
+      "rtm": "FR-03",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-04",
+      "type": "Interface",
+      "name": "POST /api/inventory/v1/outbound",
+      "rtm": "FR-04",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-05",
+      "type": "Interface",
+      "name": "GET /api/inventory/v1/stock/{sku}",
+      "rtm": "FR-05",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-06",
+      "type": "Interface",
+      "name": "GET /api/inventory/v1/ledger/{documentNo}",
+      "rtm": "FR-05",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-07",
+      "type": "Interface",
+      "name": "GET /api/inventory/v1/stocks",
+      "rtm": "FR-05",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-08",
+      "type": "Interface",
+      "name": "GET /api/inventory/v1/movements",
+      "rtm": "FR-05",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-09",
+      "type": "Interface",
+      "name": "POST /api/inventory/v1/count",
+      "rtm": "FR-06",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-10",
+      "type": "Interface",
+      "name": "POST /api/inventory/v1/transfer",
+      "rtm": "FR-06",
+      "source": "06-契约/inventory.yaml"
+    },
+    {
+      "id": "API-11",
+      "type": "Interface",
+      "name": "GET /api/procurement/v1/suppliers",
+      "rtm": "FR-01",
+      "source": "06-契约/procurement.yaml"
+    },
+    {
+      "id": "API-12",
+      "type": "Interface",
+      "name": "POST /api/procurement/v1/receive",
+      "rtm": "FR-01",
+      "source": "06-契约/procurement.yaml"
+    },
+    {
+      "id": "API-13",
+      "type": "Interface",
+      "name": "POST /api/sales/v1/orders",
+      "rtm": "FR-02",
+      "source": "06-契约/sales.yaml"
+    },
+    {
+      "id": "API-14",
+      "type": "Interface",
+      "name": "POST /api/sales/v1/cancel",
+      "rtm": "FR-03",
+      "source": "06-契约/sales.yaml"
+    },
+    {
+      "id": "API-15",
+      "type": "Interface",
+      "name": "POST /api/sales/v1/ship",
+      "rtm": "FR-04",
+      "source": "06-契约/sales.yaml"
+    },
+    {
+      "id": "API-16",
+      "type": "Interface",
+      "name": "GET /api/sales/v1/orders",
+      "rtm": "FR-05",
+      "source": "06-契约/sales.yaml"
+    },
+    {
+      "id": "API-17",
+      "type": "Interface",
+      "name": "GET /api/finance/v1/cost/{documentNo}",
+      "rtm": "FR-07",
+      "source": "06-契约/finance.yaml"
+    },
+    {
+      "id": "API-18",
+      "type": "Interface",
+      "name": "GET /api/finance/v1/summary",
+      "rtm": "FR-07",
+      "source": "06-契约/finance.yaml"
+    }
+  ],
+  "relations": [
+    {
+      "from": "I1",
+      "type": "belongs_to",
+      "to": "inventory",
+      "evidence": "03-设计/modules.csv#I1"
+    },
+    {
+      "from": "I2",
+      "type": "belongs_to",
+      "to": "inventory",
+      "evidence": "03-设计/modules.csv#I2"
+    },
+    {
+      "from": "I3",
+      "type": "belongs_to",
+      "to": "inventory",
+      "evidence": "03-设计/modules.csv#I3"
+    },
+    {
+      "from": "I4",
+      "type": "belongs_to",
+      "to": "inventory",
+      "evidence": "03-设计/modules.csv#I4"
+    },
+    {
+      "from": "I5",
+      "type": "belongs_to",
+      "to": "inventory",
+      "evidence": "03-设计/modules.csv#I5"
+    },
+    {
+      "from": "P1",
+      "type": "belongs_to",
+      "to": "procurement",
+      "evidence": "03-设计/modules.csv#P1"
+    },
+    {
+      "from": "P2",
+      "type": "belongs_to",
+      "to": "procurement",
+      "evidence": "03-设计/modules.csv#P2"
+    },
+    {
+      "from": "P3",
+      "type": "belongs_to",
+      "to": "procurement",
+      "evidence": "03-设计/modules.csv#P3"
+    },
+    {
+      "from": "P4",
+      "type": "belongs_to",
+      "to": "procurement",
+      "evidence": "03-设计/modules.csv#P4"
+    },
+    {
+      "from": "S1",
+      "type": "belongs_to",
+      "to": "sales",
+      "evidence": "03-设计/modules.csv#S1"
+    },
+    {
+      "from": "S2",
+      "type": "belongs_to",
+      "to": "sales",
+      "evidence": "03-设计/modules.csv#S2"
+    },
+    {
+      "from": "S3",
+      "type": "belongs_to",
+      "to": "sales",
+      "evidence": "03-设计/modules.csv#S3"
+    },
+    {
+      "from": "S4",
+      "type": "belongs_to",
+      "to": "sales",
+      "evidence": "03-设计/modules.csv#S4"
+    },
+    {
+      "from": "F1",
+      "type": "belongs_to",
+      "to": "finance",
+      "evidence": "03-设计/modules.csv#F1"
+    },
+    {
+      "from": "F2",
+      "type": "belongs_to",
+      "to": "finance",
+      "evidence": "03-设计/modules.csv#F2"
+    },
+    {
+      "from": "F3",
+      "type": "belongs_to",
+      "to": "finance",
+      "evidence": "03-设计/modules.csv#F3"
+    },
+    {
+      "from": "F4",
+      "type": "belongs_to",
+      "to": "finance",
+      "evidence": "03-设计/modules.csv#F4"
+    },
+    {
+      "from": "G1",
+      "type": "belongs_to",
+      "to": "gateway",
+      "evidence": "03-设计/modules.csv#G1"
+    },
+    {
+      "from": "G2",
+      "type": "belongs_to",
+      "to": "gateway",
+      "evidence": "03-设计/modules.csv#G2"
+    },
+    {
+      "from": "G3",
+      "type": "belongs_to",
+      "to": "gateway",
+      "evidence": "03-设计/modules.csv#G3"
+    },
+    {
+      "from": "B1",
+      "type": "belongs_to",
+      "to": "base",
+      "evidence": "03-设计/modules.csv#B1"
+    },
+    {
+      "from": "B2",
+      "type": "belongs_to",
+      "to": "base",
+      "evidence": "03-设计/modules.csv#B2"
+    },
+    {
+      "from": "B3",
+      "type": "belongs_to",
+      "to": "base",
+      "evidence": "03-设计/modules.csv#B3"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "G2",
+      "evidence": "03-设计/edges.csv#权限检查"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "G3",
+      "evidence": "03-设计/edges.csv#版本检查"
+    },
+    {
+      "from": "G2",
+      "type": "depends_on",
+      "to": "B1",
+      "evidence": "03-设计/edges.csv#演示身份"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "I5",
+      "evidence": "03-设计/edges.csv#查库存"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#订单流水"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "I3",
+      "evidence": "03-设计/edges.csv#盘点"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "I4",
+      "evidence": "03-设计/edges.csv#调拨"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "P1",
+      "evidence": "03-设计/edges.csv#进货"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "S1",
+      "evidence": "03-设计/edges.csv#下单"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "S2",
+      "evidence": "03-设计/edges.csv#发货"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "F4",
+      "evidence": "03-设计/edges.csv#财务报表"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "B2",
+      "evidence": "03-设计/edges.csv#目录"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "B3",
+      "evidence": "03-设计/edges.csv#审计"
+    },
+    {
+      "from": "P1",
+      "type": "depends_on",
+      "to": "P2",
+      "evidence": "03-设计/edges.csv#审批前置"
+    },
+    {
+      "from": "P1",
+      "type": "depends_on",
+      "to": "P3",
+      "evidence": "03-设计/edges.csv#供应商"
+    },
+    {
+      "from": "P1",
+      "type": "depends_on",
+      "to": "P4",
+      "evidence": "03-设计/edges.csv#到货执行"
+    },
+    {
+      "from": "P4",
+      "type": "depends_on",
+      "to": "I1",
+      "evidence": "03-设计/edges.csv#inbound"
+    },
+    {
+      "from": "S1",
+      "type": "depends_on",
+      "to": "S3",
+      "evidence": "03-设计/edges.csv#客户渠道"
+    },
+    {
+      "from": "S1",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#reserve或release"
+    },
+    {
+      "from": "S2",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#outbound"
+    },
+    {
+      "from": "S4",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#movements"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "S4",
+      "evidence": "03-设计/edges.csv#订单列表"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "F3",
+      "evidence": "03-设计/edges.csv#单据成本"
+    },
+    {
+      "from": "F1",
+      "type": "depends_on",
+      "to": "F3",
+      "evidence": "03-设计/edges.csv#销售应收"
+    },
+    {
+      "from": "F2",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#进货成本"
+    },
+    {
+      "from": "F3",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#已发货只读查询"
+    },
+    {
+      "from": "F4",
+      "type": "depends_on",
+      "to": "F3",
+      "evidence": "03-设计/edges.csv#成本及毛利"
+    },
+    {
+      "from": "B3",
+      "type": "depends_on",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#审计查询"
+    },
+    {
+      "from": "I5",
+      "type": "subscribes",
+      "to": "I2",
+      "evidence": "03-设计/edges.csv#库存变动"
+    },
+    {
+      "from": "I5",
+      "type": "subscribes",
+      "to": "I1",
+      "evidence": "03-设计/edges.csv#库存变动"
+    },
+    {
+      "from": "I5",
+      "type": "subscribes",
+      "to": "I3",
+      "evidence": "03-设计/edges.csv#库存变动"
+    },
+    {
+      "from": "I5",
+      "type": "subscribes",
+      "to": "I4",
+      "evidence": "03-设计/edges.csv#库存变动"
+    },
+    {
+      "from": "G01",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G01"
+    },
+    {
+      "from": "G01",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G01"
+    },
+    {
+      "from": "G01",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G01"
+    },
+    {
+      "from": "G01",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G01"
+    },
+    {
+      "from": "G01",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G01"
+    },
+    {
+      "from": "G01",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G01"
+    },
+    {
+      "from": "G02",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G02"
+    },
+    {
+      "from": "G02",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G02"
+    },
+    {
+      "from": "G02",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G02"
+    },
+    {
+      "from": "G02",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G02"
+    },
+    {
+      "from": "G02",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G02"
+    },
+    {
+      "from": "G02",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G02"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G03"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G03"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G03"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G03"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G03"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G03"
+    },
+    {
+      "from": "G04",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G04"
+    },
+    {
+      "from": "G04",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G04"
+    },
+    {
+      "from": "G04",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G04"
+    },
+    {
+      "from": "G04",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G04"
+    },
+    {
+      "from": "G04",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G04"
+    },
+    {
+      "from": "G04",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G04"
+    },
+    {
+      "from": "G05",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G05"
+    },
+    {
+      "from": "G05",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G05"
+    },
+    {
+      "from": "G05",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G05"
+    },
+    {
+      "from": "G05",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G05"
+    },
+    {
+      "from": "G05",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G05"
+    },
+    {
+      "from": "G05",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G05"
+    },
+    {
+      "from": "G06",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G06"
+    },
+    {
+      "from": "G06",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G06"
+    },
+    {
+      "from": "G06",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G06"
+    },
+    {
+      "from": "G06",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G06"
+    },
+    {
+      "from": "G06",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G06"
+    },
+    {
+      "from": "G06",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G06"
+    },
+    {
+      "from": "G07",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G07"
+    },
+    {
+      "from": "G07",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G07"
+    },
+    {
+      "from": "G07",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G07"
+    },
+    {
+      "from": "G07",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G07"
+    },
+    {
+      "from": "G07",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G07"
+    },
+    {
+      "from": "G07",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G07"
+    },
+    {
+      "from": "G08",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G08"
+    },
+    {
+      "from": "G08",
+      "type": "constrains",
+      "to": "procurement",
+      "evidence": "02-决策/rules.csv#G08"
+    },
+    {
+      "from": "G08",
+      "type": "constrains",
+      "to": "sales",
+      "evidence": "02-决策/rules.csv#G08"
+    },
+    {
+      "from": "G08",
+      "type": "constrains",
+      "to": "finance",
+      "evidence": "02-决策/rules.csv#G08"
+    },
+    {
+      "from": "G08",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G08"
+    },
+    {
+      "from": "G08",
+      "type": "constrains",
+      "to": "base",
+      "evidence": "02-决策/rules.csv#G08"
+    },
+    {
+      "from": "I01",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I01"
+    },
+    {
+      "from": "I02",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I02"
+    },
+    {
+      "from": "I03",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I03"
+    },
+    {
+      "from": "I04",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I04"
+    },
+    {
+      "from": "I05",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I05"
+    },
+    {
+      "from": "I06",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I06"
+    },
+    {
+      "from": "V01",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V01"
+    },
+    {
+      "from": "V02",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V02"
+    },
+    {
+      "from": "V03",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V03"
+    },
+    {
+      "from": "V04",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V04"
+    },
+    {
+      "from": "V05",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V05"
+    },
+    {
+      "from": "V06",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V06"
+    },
+    {
+      "from": "V07",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V07"
+    },
+    {
+      "from": "V08",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V08"
+    },
+    {
+      "from": "V09",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V09"
+    },
+    {
+      "from": "V10",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V10"
+    },
+    {
+      "from": "API-01",
+      "type": "belongs_to",
+      "to": "I1",
+      "evidence": "06-契约/inventory.yaml#API-01"
+    },
+    {
+      "from": "API-02",
+      "type": "belongs_to",
+      "to": "I2",
+      "evidence": "06-契约/inventory.yaml#API-02"
+    },
+    {
+      "from": "API-03",
+      "type": "belongs_to",
+      "to": "I2",
+      "evidence": "06-契约/inventory.yaml#API-03"
+    },
+    {
+      "from": "API-04",
+      "type": "belongs_to",
+      "to": "I2",
+      "evidence": "06-契约/inventory.yaml#API-04"
+    },
+    {
+      "from": "API-05",
+      "type": "belongs_to",
+      "to": "I5",
+      "evidence": "06-契约/inventory.yaml#API-05"
+    },
+    {
+      "from": "API-06",
+      "type": "belongs_to",
+      "to": "I2",
+      "evidence": "06-契约/inventory.yaml#API-06"
+    },
+    {
+      "from": "API-07",
+      "type": "belongs_to",
+      "to": "I5",
+      "evidence": "06-契约/inventory.yaml#API-07"
+    },
+    {
+      "from": "API-08",
+      "type": "belongs_to",
+      "to": "I2",
+      "evidence": "06-契约/inventory.yaml#API-08"
+    },
+    {
+      "from": "API-09",
+      "type": "belongs_to",
+      "to": "I3",
+      "evidence": "06-契约/inventory.yaml#API-09"
+    },
+    {
+      "from": "API-10",
+      "type": "belongs_to",
+      "to": "I4",
+      "evidence": "06-契约/inventory.yaml#API-10"
+    },
+    {
+      "from": "API-11",
+      "type": "belongs_to",
+      "to": "P3",
+      "evidence": "06-契约/procurement.yaml#API-11"
+    },
+    {
+      "from": "API-12",
+      "type": "belongs_to",
+      "to": "P4",
+      "evidence": "06-契约/procurement.yaml#API-12"
+    },
+    {
+      "from": "API-13",
+      "type": "belongs_to",
+      "to": "S1",
+      "evidence": "06-契约/sales.yaml#API-13"
+    },
+    {
+      "from": "API-14",
+      "type": "belongs_to",
+      "to": "S1",
+      "evidence": "06-契约/sales.yaml#API-14"
+    },
+    {
+      "from": "API-15",
+      "type": "belongs_to",
+      "to": "S2",
+      "evidence": "06-契约/sales.yaml#API-15"
+    },
+    {
+      "from": "API-16",
+      "type": "belongs_to",
+      "to": "S4",
+      "evidence": "06-契约/sales.yaml#API-16"
+    },
+    {
+      "from": "API-17",
+      "type": "belongs_to",
+      "to": "F3",
+      "evidence": "06-契约/finance.yaml#API-17"
+    },
+    {
+      "from": "API-18",
+      "type": "belongs_to",
+      "to": "F4",
+      "evidence": "06-契约/finance.yaml#API-18"
+    }
+  ]
+}

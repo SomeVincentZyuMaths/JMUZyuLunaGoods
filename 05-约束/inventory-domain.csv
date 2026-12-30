@@ -1,0 +1,7 @@
+id,level,service,category,rule,check_method,source
+I01,inventory-domain,inventory-service,台账核对,库存域必须同事务更新余额与流水,台账核对,01-需求/SRS.md
+I02,inventory-domain,inventory-service,销售订单测试,销售只能通过预留API锁定库存,销售订单测试,01-需求/SRS.md
+I03,inventory-domain,inventory-service,采购链路测试,采购到货必须经过入库API,采购链路测试,01-需求/SRS.md
+I04,inventory-domain,inventory-service,拒绝写入测试,财务只能读取库存查询API,拒绝写入测试,01-需求/SRS.md
+I05,inventory-domain,inventory-service,监听测试,变动提交后必须发布库存事件,监听测试,01-需求/SRS.md
+I06,inventory-domain,inventory-service,双仓守恒测试,盘点调拨必须生成变动流水,双仓守恒测试,01-需求/SRS.md

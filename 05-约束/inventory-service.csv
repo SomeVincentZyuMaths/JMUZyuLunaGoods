@@ -1,0 +1,11 @@
+id,level,service,category,rule,check_method,source
+V01,inventory-service,inventory-service,入库参数测试,inbound必须校验正数与单价,入库参数测试,01-需求/SRS.md
+V02,inventory-service,inventory-service,取货测试,outbound必须核对原单预留,取货测试,01-需求/SRS.md
+V03,inventory-service,inventory-service,最后一件并发测试,reserve必须在事务内检查可售量,最后一件并发测试,01-需求/SRS.md
+V04,inventory-service,inventory-service,错误码409测试,release必须拒绝超量释放,错误码409测试,01-需求/SRS.md
+V05,inventory-service,inventory-service,查询等式验证,stock必须返回在手及可售数量,查询等式验证,01-需求/SRS.md
+V06,inventory-service,inventory-service,单据查询测试,ledger必须按单号隔离并包含前后值,单据查询测试,01-需求/SRS.md
+V07,inventory-service,inventory-service,重放冲突测试,幂等键异参必须返回409,重放冲突测试,01-需求/SRS.md
+V08,inventory-service,inventory-service,成本舍入测试,金额必须精确到分,成本舍入测试,01-需求/SRS.md
+V09,inventory-service,inventory-service,单机负载实验,查询目标必须在500ms内,单机负载实验,01-需求/SRS.md
+V10,inventory-service,inventory-service,检查事件字段,事件必须包含单号与操作者,检查事件字段,01-需求/SRS.md

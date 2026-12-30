@@ -1,0 +1,9 @@
+id,level,service,category,rule,check_method,source
+G01,global,all,边界导入检查,库存台账只能由库存域写入,边界导入检查,01-需求/SRS.md
+G02,global,all,依赖白名单,跨域必须使用认证API或事件,依赖白名单,01-需求/SRS.md
+G03,global,all,拒绝无凭据请求,外部访问必须通过网关,拒绝无凭据请求,01-需求/SRS.md
+G04,global,all,搜索浮点声明,金额必须使用BigDecimal,搜索浮点声明,01-需求/SRS.md
+G05,global,all,检查删除语句及留存策略,库存操作日志禁止删除且保留至少12个月,检查删除语句及留存策略,01-需求/SRS.md
+G06,global,all,检查事件载荷,事件必须包含SKU数量单号及时间,检查事件载荷,01-需求/SRS.md
+G07,global,all,重复同单测试,变动必须按操作与单号幂等,重复同单测试,01-需求/SRS.md
+G08,global,all,OAS前缀校验,外部API必须使用域名与v1前缀,OAS前缀校验,01-需求/SRS.md

@@ -1,0 +1,72 @@
+id,type,name,rtm,source
+inventory,Component,inventory,FR-08,01-需求/SRS.md
+procurement,Component,procurement,FR-08,01-需求/SRS.md
+sales,Component,sales,FR-08,01-需求/SRS.md
+finance,Component,finance,FR-08,01-需求/SRS.md
+gateway,Component,gateway,FR-08,01-需求/SRS.md
+base,Component,base,FR-08,01-需求/SRS.md
+I1,Component,入库管理,FR-01,03-设计/modules.csv
+I2,Component,出库管理,FR-02,03-设计/modules.csv
+I3,Component,库存盘点,FR-06,03-设计/modules.csv
+I4,Component,库存调拨,FR-06,03-设计/modules.csv
+I5,Component,安全库存预警,FR-05,03-设计/modules.csv
+P1,Component,采购订单,FR-01,03-设计/modules.csv
+P2,Component,采购审批,FR-01,03-设计/modules.csv
+P3,Component,供应商管理,FR-01,03-设计/modules.csv
+P4,Component,采购执行,FR-01,03-设计/modules.csv
+S1,Component,销售订单,FR-02,03-设计/modules.csv
+S2,Component,销售出库,FR-04,03-设计/modules.csv
+S3,Component,客户管理,FR-08,03-设计/modules.csv
+S4,Component,销售统计,FR-05,03-设计/modules.csv
+F1,Component,应收账款,FR-07,03-设计/modules.csv
+F2,Component,应付账款,FR-07,03-设计/modules.csv
+F3,Component,成本核算,FR-07,03-设计/modules.csv
+F4,Component,利润报表,FR-07,03-设计/modules.csv
+G1,Component,请求路由,FR-08,03-设计/modules.csv
+G2,Component,认证鉴权,FR-08,03-设计/modules.csv
+G3,Component,API版本管理,FR-08,03-设计/modules.csv
+B1,Component,用户角色,FR-08,03-设计/modules.csv
+B2,Component,系统配置,FR-08,03-设计/modules.csv
+B3,Component,日志审计,FR-08,03-设计/modules.csv
+G01,Constraint,库存台账只能由库存域写入,FR-05,05-约束/global.csv
+G02,Constraint,跨域必须使用认证API或事件,FR-05,05-约束/global.csv
+G03,Constraint,外部访问必须通过网关,FR-05,05-约束/global.csv
+G04,Constraint,金额必须使用BigDecimal,NFR-05,05-约束/global.csv
+G05,Constraint,库存操作日志禁止删除且保留至少12个月,FR-05,05-约束/global.csv
+G06,Constraint,事件必须包含SKU数量单号及时间,FR-05,05-约束/global.csv
+G07,Constraint,变动必须按操作与单号幂等,FR-05,05-约束/global.csv
+G08,Constraint,外部API必须使用域名与v1前缀,FR-05,05-约束/global.csv
+I01,Constraint,库存域必须同事务更新余额与流水,FR-05,05-约束/inventory-domain.csv
+I02,Constraint,销售只能通过预留API锁定库存,FR-05,05-约束/inventory-domain.csv
+I03,Constraint,采购到货必须经过入库API,FR-05,05-约束/inventory-domain.csv
+I04,Constraint,财务只能读取库存查询API,FR-05,05-约束/inventory-domain.csv
+I05,Constraint,变动提交后必须发布库存事件,FR-05,05-约束/inventory-domain.csv
+I06,Constraint,盘点调拨必须生成变动流水,FR-05,05-约束/inventory-domain.csv
+V01,Constraint,inbound必须校验正数与单价,FR-05,05-约束/inventory-service.csv
+V02,Constraint,outbound必须核对原单预留,FR-05,05-约束/inventory-service.csv
+V03,Constraint,reserve必须在事务内检查可售量,FR-05,05-约束/inventory-service.csv
+V04,Constraint,release必须拒绝超量释放,FR-05,05-约束/inventory-service.csv
+V05,Constraint,stock必须返回在手及可售数量,FR-05,05-约束/inventory-service.csv
+V06,Constraint,ledger必须按单号隔离并包含前后值,FR-05,05-约束/inventory-service.csv
+V07,Constraint,幂等键异参必须返回409,FR-05,05-约束/inventory-service.csv
+V08,Constraint,金额必须精确到分,FR-05,05-约束/inventory-service.csv
+V09,Constraint,查询目标必须在500ms内,FR-05,05-约束/inventory-service.csv
+V10,Constraint,事件必须包含单号与操作者,FR-05,05-约束/inventory-service.csv
+API-01,Interface,POST /api/inventory/v1/inbound,FR-01,06-契约/inventory.yaml
+API-02,Interface,POST /api/inventory/v1/reserve,FR-02,06-契约/inventory.yaml
+API-03,Interface,POST /api/inventory/v1/release,FR-03,06-契约/inventory.yaml
+API-04,Interface,POST /api/inventory/v1/outbound,FR-04,06-契约/inventory.yaml
+API-05,Interface,GET /api/inventory/v1/stock/{sku},FR-05,06-契约/inventory.yaml
+API-06,Interface,GET /api/inventory/v1/ledger/{documentNo},FR-05,06-契约/inventory.yaml
+API-07,Interface,GET /api/inventory/v1/stocks,FR-05,06-契约/inventory.yaml
+API-08,Interface,GET /api/inventory/v1/movements,FR-05,06-契约/inventory.yaml
+API-09,Interface,POST /api/inventory/v1/count,FR-06,06-契约/inventory.yaml
+API-10,Interface,POST /api/inventory/v1/transfer,FR-06,06-契约/inventory.yaml
+API-11,Interface,GET /api/procurement/v1/suppliers,FR-01,06-契约/procurement.yaml
+API-12,Interface,POST /api/procurement/v1/receive,FR-01,06-契约/procurement.yaml
+API-13,Interface,POST /api/sales/v1/orders,FR-02,06-契约/sales.yaml
+API-14,Interface,POST /api/sales/v1/cancel,FR-03,06-契约/sales.yaml
+API-15,Interface,POST /api/sales/v1/ship,FR-04,06-契约/sales.yaml
+API-16,Interface,GET /api/sales/v1/orders,FR-05,06-契约/sales.yaml
+API-17,Interface,GET /api/finance/v1/cost/{documentNo},FR-07,06-契约/finance.yaml
+API-18,Interface,GET /api/finance/v1/summary,FR-07,06-契约/finance.yaml

@@ -1,0 +1,173 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LunaGoods · finance",
+    "version": "0.1.0",
+    "description": "单行商品订单，幂等键为业务操作与单号。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18700"
+    }
+  ],
+  "tags": [
+    {
+      "name": "F3",
+      "x-mod-id": "F3"
+    },
+    {
+      "name": "F4",
+      "x-mod-id": "F4"
+    }
+  ],
+  "paths": {
+    "/api/finance/v1/cost/{documentNo}": {
+      "get": {
+        "operationId": "finance_API_17",
+        "x-api-id": "API-17",
+        "x-mod-id": "F3",
+        "summary": "出库成本查询",
+        "tags": [
+          "F3"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "documentNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/finance/v1/summary": {
+      "get": {
+        "operationId": "finance_API_18",
+        "x-api-id": "API-18",
+        "x-mod-id": "F4",
+        "summary": "销售毛利汇总",
+        "tags": [
+          "F4"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    },
+    {
+      "internal": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "LUNA"
+      },
+      "internal": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Luna-Key"
+      }
+    },
+    "parameters": {
+      "Warehouse": {
+        "in": "query",
+        "name": "warehouse",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "MAIN",
+            "BOOTH"
+          ],
+          "default": "MAIN"
+        }
+      }
+    },
+    "responses": {
+      "Failure": {
+        "description": "参数、鉴权、库存冲突或内部错误",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Result": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://github.com/SomeVincentZyuMaths/JMUZyuLunaGoods"
+  }
+}

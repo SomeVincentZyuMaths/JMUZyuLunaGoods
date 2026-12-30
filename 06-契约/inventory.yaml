@@ -1,0 +1,721 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "LunaGoods · inventory",
+    "version": "0.1.0",
+    "description": "单行商品订单，幂等键为业务操作与单号。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18700"
+    }
+  ],
+  "tags": [
+    {
+      "name": "I1",
+      "x-mod-id": "I1"
+    },
+    {
+      "name": "I2",
+      "x-mod-id": "I2"
+    },
+    {
+      "name": "I5",
+      "x-mod-id": "I5"
+    },
+    {
+      "name": "I3",
+      "x-mod-id": "I3"
+    },
+    {
+      "name": "I4",
+      "x-mod-id": "I4"
+    }
+  ],
+  "paths": {
+    "/api/inventory/v1/inbound": {
+      "post": {
+        "operationId": "inventory_API_01",
+        "x-api-id": "API-01",
+        "x-mod-id": "I1",
+        "summary": "到货入账",
+        "tags": [
+          "I1"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "documentNo": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "warehouse": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "BOOTH"
+                    ]
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "minimum": 0,
+                    "multipleOf": 0.01
+                  }
+                },
+                "required": [
+                  "documentNo",
+                  "sku",
+                  "warehouse",
+                  "quantity",
+                  "unitPrice"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/reserve": {
+      "post": {
+        "operationId": "inventory_API_02",
+        "x-api-id": "API-02",
+        "x-mod-id": "I2",
+        "summary": "锁定销售库存",
+        "tags": [
+          "I2"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "documentNo": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "warehouse": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "BOOTH"
+                    ]
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "minimum": 0,
+                    "multipleOf": 0.01
+                  }
+                },
+                "required": [
+                  "documentNo",
+                  "sku",
+                  "warehouse",
+                  "quantity",
+                  "unitPrice"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/release": {
+      "post": {
+        "operationId": "inventory_API_03",
+        "x-api-id": "API-03",
+        "x-mod-id": "I2",
+        "summary": "撤销预留",
+        "tags": [
+          "I2"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "documentNo": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "warehouse": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "BOOTH"
+                    ]
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "documentNo",
+                  "sku",
+                  "warehouse",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/outbound": {
+      "post": {
+        "operationId": "inventory_API_04",
+        "x-api-id": "API-04",
+        "x-mod-id": "I2",
+        "summary": "取货出库",
+        "tags": [
+          "I2"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "documentNo": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "warehouse": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "BOOTH"
+                    ]
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "documentNo",
+                  "sku",
+                  "warehouse",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/stock/{sku}": {
+      "get": {
+        "operationId": "inventory_API_05",
+        "x-api-id": "API-05",
+        "x-mod-id": "I5",
+        "summary": "分仓库存",
+        "tags": [
+          "I5"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "sku",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/Warehouse"
+          }
+        ]
+      }
+    },
+    "/api/inventory/v1/ledger/{documentNo}": {
+      "get": {
+        "operationId": "inventory_API_06",
+        "x-api-id": "API-06",
+        "x-mod-id": "I2",
+        "summary": "单据流水",
+        "tags": [
+          "I2"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Result"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "parameters": [
+          {
+            "name": "documentNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    },
+    "/api/inventory/v1/stocks": {
+      "get": {
+        "operationId": "inventory_API_07",
+        "x-api-id": "API-07",
+        "x-mod-id": "I5",
+        "summary": "全部库存及预警",
+        "tags": [
+          "I5"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Result"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/movements": {
+      "get": {
+        "operationId": "inventory_API_08",
+        "x-api-id": "API-08",
+        "x-mod-id": "I2",
+        "summary": "变动记录",
+        "tags": [
+          "I2"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Result"
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/count": {
+      "post": {
+        "operationId": "inventory_API_09",
+        "x-api-id": "API-09",
+        "x-mod-id": "I3",
+        "summary": "录入实盘",
+        "tags": [
+          "I3"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "documentNo": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "warehouse": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "BOOTH"
+                    ]
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "documentNo",
+                  "sku",
+                  "warehouse",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/inventory/v1/transfer": {
+      "post": {
+        "operationId": "inventory_API_10",
+        "x-api-id": "API-10",
+        "x-mod-id": "I4",
+        "summary": "仓间调拨",
+        "tags": [
+          "I4"
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Result"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "409": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "500": {
+            "$ref": "#/components/responses/Failure"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "documentNo": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
+                  },
+                  "sku": {
+                    "type": "string"
+                  },
+                  "warehouse": {
+                    "type": "string",
+                    "enum": [
+                      "MAIN",
+                      "BOOTH"
+                    ]
+                  },
+                  "quantity": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 1000000
+                  }
+                },
+                "required": [
+                  "documentNo",
+                  "sku",
+                  "warehouse",
+                  "quantity"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    },
+    {
+      "internal": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "LUNA"
+      },
+      "internal": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Luna-Key"
+      }
+    },
+    "parameters": {
+      "Warehouse": {
+        "in": "query",
+        "name": "warehouse",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "MAIN",
+            "BOOTH"
+          ],
+          "default": "MAIN"
+        }
+      }
+    },
+    "responses": {
+      "Failure": {
+        "description": "参数、鉴权、库存冲突或内部错误",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      },
+      "Result": {
+        "type": "object",
+        "additionalProperties": true
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://github.com/SomeVincentZyuMaths/JMUZyuLunaGoods"
+  }
+}
