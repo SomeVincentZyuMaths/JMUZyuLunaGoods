@@ -11,7 +11,9 @@ import { smoke } from './smoke.mjs'
 const root = dirname(dirname(fileURLToPath(import.meta.url)))
 process.chdir(root)
 const win=process.platform==='win32'
-const workspace=resolve(process.env.LUNA_BUILD || (win && existsSync('D:/temp')?'D:/temp/codex/JMUZyuLunaGoods/build':join(tmpdir(),'luna-goods-build')))
+const tempRoot=win && /[\\/]windowstemp$/i.test(tmpdir())?dirname(tmpdir()):tmpdir()
+const workspace=resolve(process.env.LUNA_BUILD || join(tempRoot,'codex','JMUZyuLunaGoods','build'))
+if(/[;"\r\n]/.test(workspace))throw Error('请使用不含分号或引号的构建目录')
 const src=join(root,'07-代码')
 const action=process.argv[2]||'start'
 const port=Number(process.env.LUNA_BASE || (action==='test'?18720:18700))
@@ -29,10 +31,14 @@ const encode=map=>Object.entries(map).map(([role,k])=>role+':'+k).join(',')
 const bot=process.env.LUNA_BOT || randomBytes(26).toString('hex')
 if(!Number.isInteger(port)||port<1024||port>65530)throw Error('LUNA_BASE 超出范围')
 mkdirSync(workspace,{recursive:true})
+process.env.LUNA_BUILD=workspace
+process.env.TMPDIR=process.env.TEMP=process.env.TMP=workspace
 const jdk=process.env.JAVA_HOME
 if(jdk) process.env.PATH = join(jdk,'bin')+(win?';':':')+process.env.PATH
 function run(cmd,args,cwd=root) {
-  const p=spawnSync(cmd,args,{cwd,stdio:'inherit',windowsHide:true,shell:win&&['mvn','npm'].includes(cmd)})
+  // Fixed commands and flags only. The workspace travels through the environment.
+  const p=win?spawnSync(process.env.ComSpec||'cmd.exe',['/d','/c',[cmd,...args].join(' ')],
+    {cwd,stdio:'inherit',windowsHide:true}):spawnSync(cmd,args,{cwd,stdio:'inherit'})
   if(p.error||p.status!==0) throw p.error || Error(cmd+' 执行失败，退出码 '+p.status)
 }
 function nodePackage(name,task) {
@@ -42,8 +48,7 @@ function nodePackage(name,task) {
   run('npm',['run',task],dest)
 }
 function build(){
-  const arg='-Dluna.build='+join(workspace,'java')
-  run('mvn',['-B','-ntp','-f','07-代码/pom.xml',win?'"'+arg+'"':arg,'clean','package'])
+  run('mvn',['-B','-ntp','-f','07-代码/pom.xml','-Pluna-workspace','clean','package'])
   nodePackage('web','build')
   nodePackage('koishi','test')
 }
@@ -61,7 +66,7 @@ process.on('SIGTERM',()=>{stop();process.exitCode=143})
 const url='http://127.0.0.1:'+port
 async function serve(){
   await Promise.all(roles.map((r,i)=>checkPort(port+i)))
-  const db=action==='test'?join(mkdtempSync(join(workspace,'integration-')),'test'):resolve(process.env.LUNA_DB || join(root,'runtime','luna'))
+  const db=['test','browser'].includes(action)?join(mkdtempSync(join(workspace,'integration-')),'test'):resolve(process.env.LUNA_DB || join(root,'runtime','luna'))
   const demo=action!=='test'&&process.env.LUNA_DEMO!=='false'
   const jar=join(workspace,'java','luna.jar')
   if(!existsSync(jar))throw Error('未找到构建产物，请先执行 node tools/luna.mjs build')
@@ -85,7 +90,9 @@ async function serve(){
     throw Error(role+' 启动失败或超时')
   }))
   console.log('六个进程已启动 · '+url+' · Ctrl+C 统一停止')
-  if(action==='test'){
+  if(action==='browser'){
+    try{ await (await import('./browser.cjs')).default(url,workspace) }finally{stop()}
+  }else if(action==='test'){
     const disconnect=async()=>{
       stopping=true
       const inventory=children[1]
@@ -94,6 +101,6 @@ async function serve(){
     try{ await smoke({url,port,bot,key:outbound.finance.inventory,disconnect}) }finally{stop()}
   } else if(!process.env.LUNA_BOT) console.log('如需启用 Koishi，请在启动前配置 LUNA_BOT。')
 }
-if(!['start','test','build','serve'].includes(action))throw Error('支持 start / build / serve / test')
+if(!['start','test','browser','build','serve'].includes(action))throw Error('支持 start / build / serve / test / browser')
 if(action!=='serve'&&!process.argv.includes('--built'))build()
 if(action!=='build')await serve()

@@ -12,6 +12,6 @@ public class GatewayController {
     public GatewayController(GatewayService service){this.service=service;}
     @RequestMapping(value="/api/**",method={RequestMethod.GET,RequestMethod.POST},produces="application/json")
     public byte[] route(HttpServletRequest req,@RequestBody(required=false) byte[] body){
-        return service.forward(req.getMethod(),req.getRequestURI(),req.getQueryString(),body);
+        return service.forward(req.getMethod(),req.getRequestURI(),req.getQueryString(),body,req.getHeader("Authorization")!=null);
     }
 }

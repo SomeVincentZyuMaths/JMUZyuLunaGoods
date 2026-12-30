@@ -17,7 +17,8 @@ export async function smoke({url,port,bot,key,disconnect}) {
   const line={documentNo:'PO-1',sku:'JMU-001',warehouse:'MAIN',quantity:6}
   const received={...line,supplier:'鹭岛工坊',unitPrice:8}
   await api(inv+'stocks',null,401,{})
-  await api(inv+'stocks',null,200,{authorization:'Bearer '+bot})
+  const publicRows=await api(inv+'stocks',null,200,{authorization:'Bearer '+bot})
+  assert.deepEqual(Object.keys(publicRows[0]).sort(),['available','low','name','sku','threshold','warehouse'])
   await api(inv+'inbound',received,401,{authorization:'Bearer '+bot})
   await api(inv+'inbound',received,401,{'X-Luna-Key':key,'X-Service':'finance'},'http://127.0.0.1:'+(port+1))
   await api(inv+'inbound',received,401,{'X-Luna-Key':key,'X-Service':'gateway'},'http://127.0.0.1:'+(port+1))
