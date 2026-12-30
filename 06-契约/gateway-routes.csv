@@ -17,3 +17,5 @@ POST,/api/sales/v1/ship,sales,v1,session/internal,write
 GET,/api/sales/v1/orders,sales,v1,session/internal,read
 GET,/api/finance/v1/cost/{documentNo},finance,v1,session/internal,read
 GET,/api/finance/v1/summary,finance,v1,session/internal,read
+GET,/api/base/v1/settings,base,v1,session/internal,read
+GET,/api/base/v1/audit,base,v1,session/internal,read

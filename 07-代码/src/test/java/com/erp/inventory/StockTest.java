@@ -4,7 +4,8 @@ import com.erp.inventory.application.*;
 import com.erp.inventory.domain.*;
 import com.erp.inventory.infrastructure.LowStockObserver;
 import com.erp.common.Problem;
-import com.erp.finance.LegacyCostReader;
+import com.erp.finance.FinanceService;
+import com.erp.common.Rows.Entry;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.junit.jupiter.api.*;
@@ -75,6 +76,15 @@ class StockTest {
         assertThrows(Problem.class,()->inv.execute(INBOUND,new Command("z",sku,"MAIN",1,new BigDecimal("0.999")),"t"));
         assertThrows(Problem.class,()->query.stock("fake","MAIN"));
     }
+    @Test void countNeedsExplicitQuantity() throws Exception {
+        var missing=mapper.readValue("{\"documentNo\":\"a\",\"sku\":\"JMU-001\",\"warehouse\":\"MAIN\"}",Command.class);
+        assertThrows(Problem.class,()->inv.execute(COUNT,missing,"test"));
+    }
+    @Test void partialShipmentIds(){
+        run(INBOUND,"in",4);run(RESERVE,"o",4);
+        for(String id:List.of("a","a","b"))inv.execute(OUTBOUND,new Command("o",sku,"MAIN",2,null,null,null,id),"test");
+        assertEquals(0,s().reserved());assertEquals(0,s().onHand());assertEquals(3,query.ledger("o").size());
+    }
     @Test void alarmAfterCommit(){
         long before=observer.count();run(INBOUND,"i",13);run(RESERVE,"a",1);run(RESERVE,"a",1);
         assertTrue(s().low());assertEquals(before+1,observer.count());
@@ -88,7 +98,8 @@ class StockTest {
     @Test void snapshotCost(){
         run(INBOUND,"in",2);run(RESERVE,"a",1);run(OUTBOUND,"a",1);
         inv.execute(INBOUND,new Command("late",sku,"MAIN",5,new BigDecimal("20.00")),"test");
-        assertEquals(new BigDecimal("8.00"),new LegacyCostReader(db,mapper).cost("a"));
+        assertEquals(new BigDecimal("8.00"),FinanceService.summarize(
+            query.ledger("a").stream().map(m->mapper.convertValue(m,Entry.class)).toList()).cost());
     }
     @Test void roundingExhaustsCost(){
         run(INBOUND,"in",2);inv.execute(INBOUND,new Command("extra",sku,"MAIN",1,new BigDecimal("8.01")),"t");

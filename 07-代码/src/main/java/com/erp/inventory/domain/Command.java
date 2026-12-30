@@ -5,7 +5,7 @@ import static com.erp.common.Problem.*;
 import static com.erp.inventory.domain.Action.*;
 
 // RTM: FR-01, FR-02, FR-06, G04, V07
-public record Command(String documentNo, String sku, String warehouse, int quantity, BigDecimal unitPrice,
+public record Command(String documentNo, String sku, String warehouse, Integer quantity, BigDecimal unitPrice,
                       String supplier, String channel, String requestId) {
     public Command(String doc,String sku,String wh,int qty,BigDecimal price) {
         this(doc,sku,wh,qty,price,null,null,null);
@@ -13,7 +13,7 @@ public record Command(String documentNo, String sku, String warehouse, int quant
     public Command normalized(Action a) {
         require(documentNo!=null && documentNo.matches("[A-Za-z0-9_-]{1,48}"),"单号需为 1–48 位字母、数字、短横线或下划线");
         require(requestId==null || ((a==OUTBOUND || a==RELEASE) && requestId.matches("[A-Za-z0-9_-]{1,48}")), "子操作标识无效");
-        require(quantity >= (a==COUNT ? 0:1) && quantity <= 1000000,"数量超出范围");
+        require(quantity!=null && quantity >= (a==COUNT ? 0:1) && quantity <= 1000000,"数量超出范围");
         Goods.find(sku);
         Goods.other(warehouse);
         boolean priced = a==INBOUND || a==RESERVE;
