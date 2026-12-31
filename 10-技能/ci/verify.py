@@ -65,7 +65,7 @@ def snapshot(p, data):
     dump(mirror, data)
     if opts.record:
         dump(p, data)
-    elif not opts.static:
+    if not opts.static:
         expect(S, Path(p).is_file() and json.loads(read(p)) == data, "版本化快照过期", p)
 
 
@@ -272,7 +272,7 @@ if opts.record and not code:
 elif not opts.record and not code:
     for r in reports:
         if json.loads(read("10-技能/reports/skills/"+r["skill"]+".json")) != r:
-            sys.exit("refresh skill snapshots with --record")
+            sys.exit(f"refresh {r['skill']} snapshot with --record")
     if json.loads(read("10-技能/gate.json")) != aggregate(reports):
         sys.exit("gate snapshot stale")
 sys.exit(code)
