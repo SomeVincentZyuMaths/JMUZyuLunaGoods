@@ -2,6 +2,9 @@ from,to,type,reason
 G1,G2,local,权限检查
 G1,G3,local,版本检查
 G2,B1,API,演示身份
+G1,I1,API,库存入库
+G1,P3,API,供应商目录
+G1,P4,API,采购到货
 G1,I5,API,查库存
 G1,I2,API,订单流水
 G1,I3,API,盘点

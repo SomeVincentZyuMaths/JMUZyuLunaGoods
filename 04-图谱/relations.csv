@@ -136,3 +136,16 @@ API-15,belongs_to,S2,06-契约/sales.yaml#API-15
 API-16,belongs_to,S4,06-契约/sales.yaml#API-16
 API-17,belongs_to,F3,06-契约/finance.yaml#API-17
 API-18,belongs_to,F4,06-契约/finance.yaml#API-18
+G1,depends_on,I1,03-设计/edges.csv#库存入库
+G1,depends_on,P3,03-设计/edges.csv#供应商目录
+G1,depends_on,P4,03-设计/edges.csv#采购到货
+I04,constrains,F3,02-决策/rules.csv#I04
+I03,constrains,P4,02-决策/rules.csv#I03
+I02,constrains,S1,02-决策/rules.csv#I02
+V01,constrains,API-01,02-决策/rules.csv#V01
+V02,constrains,API-04,02-决策/rules.csv#V02
+V03,constrains,API-02,02-决策/rules.csv#V03
+V04,constrains,API-03,02-决策/rules.csv#V04
+V05,constrains,API-05,02-决策/rules.csv#V05
+V06,constrains,API-06,02-决策/rules.csv#V06
+V09,constrains,API-05,02-决策/rules.csv#V09

@@ -1,0 +1,9 @@
+global,domain,service,api,evidence,gap
+G01,I01 I06,V01 V02 V06 V07,API-01 API-04 API-06 API-09 API-10,ledgerReconcilesBalances rollbackBothSides,未接外部数据库权限审计
+G02,I02 I03 I04,V01 V03 V04 V05 V06,API-02 API-03 API-12 API-13 API-17 API-18,smoke,仅限可信本机有向凭据
+G03,I04,V05 V06,API-05 API-06 API-07 API-08,smoke,外部会话限本机演示
+G04,I01,V08,API-01 API-04 API-17,snapshotCost roundingExhaustsCost,无多币种
+G05,I01 I06,V06 V10,API-06 API-08,ledgerReconcilesBalances,未持续运行12个月
+G06,I05,V10,API-08,alarmAfterCommit ledgerReconcilesBalances,未实现跨进程重投
+G07,I01 I02 I03,V01 V02 V03 V04 V07,API-01 API-02 API-03 API-04,simultaneousRetries changedPayload shipReplay partialReleaseIds,无跨库事务
+G08,I04,V05 V06 V09,API-05 API-06 API-17,smoke load,有首轮请求超过500ms

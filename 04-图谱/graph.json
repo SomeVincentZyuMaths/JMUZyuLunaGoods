@@ -4,28 +4,28 @@
       "id": "inventory",
       "type": "Component",
       "name": "inventory",
-      "rtm": "FR-08",
+      "rtm": "FR-05",
       "source": "01-需求/SRS.md"
     },
     {
       "id": "procurement",
       "type": "Component",
       "name": "procurement",
-      "rtm": "FR-08",
+      "rtm": "FR-01",
       "source": "01-需求/SRS.md"
     },
     {
       "id": "sales",
       "type": "Component",
       "name": "sales",
-      "rtm": "FR-08",
+      "rtm": "FR-02",
       "source": "01-需求/SRS.md"
     },
     {
       "id": "finance",
       "type": "Component",
       "name": "finance",
-      "rtm": "FR-08",
+      "rtm": "FR-07",
       "source": "01-需求/SRS.md"
     },
     {
@@ -207,21 +207,21 @@
       "id": "G01",
       "type": "Constraint",
       "name": "库存台账只能由库存域写入",
-      "rtm": "FR-05",
+      "rtm": "BR-01",
       "source": "05-约束/global.csv"
     },
     {
       "id": "G02",
       "type": "Constraint",
       "name": "跨域必须使用认证API或事件",
-      "rtm": "FR-05",
+      "rtm": "BR-05",
       "source": "05-约束/global.csv"
     },
     {
       "id": "G03",
       "type": "Constraint",
       "name": "外部访问必须通过网关",
-      "rtm": "FR-05",
+      "rtm": "FR-08",
       "source": "05-约束/global.csv"
     },
     {
@@ -235,98 +235,98 @@
       "id": "G05",
       "type": "Constraint",
       "name": "库存操作日志禁止删除且保留至少12个月",
-      "rtm": "FR-05",
+      "rtm": "NFR-03",
       "source": "05-约束/global.csv"
     },
     {
       "id": "G06",
       "type": "Constraint",
       "name": "事件必须包含SKU数量单号及时间",
-      "rtm": "FR-05",
+      "rtm": "BR-04",
       "source": "05-约束/global.csv"
     },
     {
       "id": "G07",
       "type": "Constraint",
       "name": "变动必须按操作与单号幂等",
-      "rtm": "FR-05",
+      "rtm": "BR-03",
       "source": "05-约束/global.csv"
     },
     {
       "id": "G08",
       "type": "Constraint",
       "name": "外部API必须使用域名与v1前缀",
-      "rtm": "FR-05",
+      "rtm": "NFR-06",
       "source": "05-约束/global.csv"
     },
     {
       "id": "I01",
       "type": "Constraint",
       "name": "库存域必须同事务更新余额与流水",
-      "rtm": "FR-05",
+      "rtm": "BR-01",
       "source": "05-约束/inventory-domain.csv"
     },
     {
       "id": "I02",
       "type": "Constraint",
       "name": "销售只能通过预留API锁定库存",
-      "rtm": "FR-05",
+      "rtm": "FR-02",
       "source": "05-约束/inventory-domain.csv"
     },
     {
       "id": "I03",
       "type": "Constraint",
       "name": "采购到货必须经过入库API",
-      "rtm": "FR-05",
+      "rtm": "FR-01",
       "source": "05-约束/inventory-domain.csv"
     },
     {
       "id": "I04",
       "type": "Constraint",
-      "name": "财务只能读取库存查询API",
-      "rtm": "FR-05",
+      "name": "财务只能GET库存单据流水与变动列表",
+      "rtm": "FR-07",
       "source": "05-约束/inventory-domain.csv"
     },
     {
       "id": "I05",
       "type": "Constraint",
       "name": "变动提交后必须发布库存事件",
-      "rtm": "FR-05",
+      "rtm": "BR-04",
       "source": "05-约束/inventory-domain.csv"
     },
     {
       "id": "I06",
       "type": "Constraint",
       "name": "盘点调拨必须生成变动流水",
-      "rtm": "FR-05",
+      "rtm": "FR-06",
       "source": "05-约束/inventory-domain.csv"
     },
     {
       "id": "V01",
       "type": "Constraint",
       "name": "inbound必须校验正数与单价",
-      "rtm": "FR-05",
+      "rtm": "FR-01",
       "source": "05-约束/inventory-service.csv"
     },
     {
       "id": "V02",
       "type": "Constraint",
       "name": "outbound必须核对原单预留",
-      "rtm": "FR-05",
+      "rtm": "FR-04",
       "source": "05-约束/inventory-service.csv"
     },
     {
       "id": "V03",
       "type": "Constraint",
       "name": "reserve必须在事务内检查可售量",
-      "rtm": "FR-05",
+      "rtm": "FR-02",
       "source": "05-约束/inventory-service.csv"
     },
     {
       "id": "V04",
       "type": "Constraint",
       "name": "release必须拒绝超量释放",
-      "rtm": "FR-05",
+      "rtm": "FR-03",
       "source": "05-约束/inventory-service.csv"
     },
     {
@@ -347,28 +347,28 @@
       "id": "V07",
       "type": "Constraint",
       "name": "幂等键异参必须返回409",
-      "rtm": "FR-05",
+      "rtm": "BR-03",
       "source": "05-约束/inventory-service.csv"
     },
     {
       "id": "V08",
       "type": "Constraint",
       "name": "金额必须精确到分",
-      "rtm": "FR-05",
+      "rtm": "NFR-05",
       "source": "05-约束/inventory-service.csv"
     },
     {
       "id": "V09",
       "type": "Constraint",
       "name": "查询目标必须在500ms内",
-      "rtm": "FR-05",
+      "rtm": "NFR-01",
       "source": "05-约束/inventory-service.csv"
     },
     {
       "id": "V10",
       "type": "Constraint",
       "name": "事件必须包含单号与操作者",
-      "rtm": "FR-05",
+      "rtm": "BR-04",
       "source": "05-约束/inventory-service.csv"
     },
     {
@@ -1320,6 +1320,84 @@
       "type": "belongs_to",
       "to": "F4",
       "evidence": "06-契约/finance.yaml#API-18"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "I1",
+      "evidence": "03-设计/edges.csv#库存入库"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "P3",
+      "evidence": "03-设计/edges.csv#供应商目录"
+    },
+    {
+      "from": "G1",
+      "type": "depends_on",
+      "to": "P4",
+      "evidence": "03-设计/edges.csv#采购到货"
+    },
+    {
+      "from": "I04",
+      "type": "constrains",
+      "to": "F3",
+      "evidence": "02-决策/rules.csv#I04"
+    },
+    {
+      "from": "I03",
+      "type": "constrains",
+      "to": "P4",
+      "evidence": "02-决策/rules.csv#I03"
+    },
+    {
+      "from": "I02",
+      "type": "constrains",
+      "to": "S1",
+      "evidence": "02-决策/rules.csv#I02"
+    },
+    {
+      "from": "V01",
+      "type": "constrains",
+      "to": "API-01",
+      "evidence": "02-决策/rules.csv#V01"
+    },
+    {
+      "from": "V02",
+      "type": "constrains",
+      "to": "API-04",
+      "evidence": "02-决策/rules.csv#V02"
+    },
+    {
+      "from": "V03",
+      "type": "constrains",
+      "to": "API-02",
+      "evidence": "02-决策/rules.csv#V03"
+    },
+    {
+      "from": "V04",
+      "type": "constrains",
+      "to": "API-03",
+      "evidence": "02-决策/rules.csv#V04"
+    },
+    {
+      "from": "V05",
+      "type": "constrains",
+      "to": "API-05",
+      "evidence": "02-决策/rules.csv#V05"
+    },
+    {
+      "from": "V06",
+      "type": "constrains",
+      "to": "API-06",
+      "evidence": "02-决策/rules.csv#V06"
+    },
+    {
+      "from": "V09",
+      "type": "constrains",
+      "to": "API-05",
+      "evidence": "02-决策/rules.csv#V09"
     }
   ]
 }

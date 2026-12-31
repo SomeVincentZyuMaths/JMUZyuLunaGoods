@@ -10,7 +10,7 @@ G08,required,外部API必须使用域名与v1前缀,global,OAS前缀校验,ADR-0
 I01,required,库存域必须同事务更新余额与流水,inventory-domain,台账核对,ADR-002
 I02,required,销售只能通过预留API锁定库存,inventory-domain,销售订单测试,ADR-003
 I03,required,采购到货必须经过入库API,inventory-domain,采购链路测试,ADR-003
-I04,required,财务只能读取库存查询API,inventory-domain,拒绝写入测试,ADR-005
+I04,required,财务只能GET库存单据流水与变动列表,inventory-domain,拒绝写入测试,ADR-005
 I05,required,变动提交后必须发布库存事件,inventory-domain,监听测试,ADR-003
 I06,required,盘点调拨必须生成变动流水,inventory-domain,双仓守恒测试,ADR-003
 V01,required,inbound必须校验正数与单价,inventory-service,入库参数测试,ADR-004

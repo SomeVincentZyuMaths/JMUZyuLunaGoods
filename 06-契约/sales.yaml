@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "LunaGoods · sales",
-    "version": "0.1.0",
-    "description": "单行商品订单，幂等键为业务操作与单号。"
+    "title": "JMUZyuLunaGoods · sales",
+    "version": "0.2.0",
+    "description": "单行订单，操作与单号共同幂等。分批取货或取消时每次另给 requestId，重试须重用原值。网关写操作需要本地会话和 X-Luna-Client。"
   },
   "servers": [
     {
@@ -40,7 +40,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Result"
+                  "$ref": "#/components/schemas/Movement"
                 }
               }
             }
@@ -56,6 +56,9 @@
           },
           "500": {
             "$ref": "#/components/responses/Failure"
+          },
+          "503": {
+            "$ref": "#/components/responses/Failure"
           }
         },
         "requestBody": {
@@ -70,7 +73,8 @@
                     "pattern": "^[A-Za-z0-9_-]{1,48}$"
                   },
                   "sku": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
                   },
                   "warehouse": {
                     "type": "string",
@@ -86,11 +90,17 @@
                   },
                   "unitPrice": {
                     "type": "number",
+                    "multipleOf": 0.01,
                     "minimum": 0,
-                    "multipleOf": 0.01
+                    "maximum": 9999999.99
                   },
                   "channel": {
-                    "type": "string"
+                    "type": "string",
+                    "enum": [
+                      "校园商店",
+                      "展会现场",
+                      "线上预订"
+                    ]
                   }
                 },
                 "required": [
@@ -100,11 +110,17 @@
                   "quantity",
                   "unitPrice",
                   "channel"
-                ]
+                ],
+                "additionalProperties": false
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Client"
+          }
+        ]
       },
       "get": {
         "operationId": "sales_API_16",
@@ -122,7 +138,7 @@
                 "schema": {
                   "type": "array",
                   "items": {
-                    "$ref": "#/components/schemas/Result"
+                    "$ref": "#/components/schemas/Order"
                   }
                 }
               }
@@ -134,10 +150,10 @@
           "401": {
             "$ref": "#/components/responses/Failure"
           },
-          "409": {
+          "500": {
             "$ref": "#/components/responses/Failure"
           },
-          "500": {
+          "503": {
             "$ref": "#/components/responses/Failure"
           }
         }
@@ -158,7 +174,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Result"
+                  "$ref": "#/components/schemas/Movement"
                 }
               }
             }
@@ -174,6 +190,9 @@
           },
           "500": {
             "$ref": "#/components/responses/Failure"
+          },
+          "503": {
+            "$ref": "#/components/responses/Failure"
           }
         },
         "requestBody": {
@@ -188,7 +207,8 @@
                     "pattern": "^[A-Za-z0-9_-]{1,48}$"
                   },
                   "sku": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
                   },
                   "warehouse": {
                     "type": "string",
@@ -201,6 +221,11 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 1000000
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$",
+                    "description": "原单下分批操作需使用不同标识；重放时保持相同。"
                   }
                 },
                 "required": [
@@ -208,11 +233,17 @@
                   "sku",
                   "warehouse",
                   "quantity"
-                ]
+                ],
+                "additionalProperties": false
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Client"
+          }
+        ]
       }
     },
     "/api/sales/v1/ship": {
@@ -230,7 +261,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Result"
+                  "$ref": "#/components/schemas/Movement"
                 }
               }
             }
@@ -246,6 +277,9 @@
           },
           "500": {
             "$ref": "#/components/responses/Failure"
+          },
+          "503": {
+            "$ref": "#/components/responses/Failure"
           }
         },
         "requestBody": {
@@ -260,7 +294,8 @@
                     "pattern": "^[A-Za-z0-9_-]{1,48}$"
                   },
                   "sku": {
-                    "type": "string"
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$"
                   },
                   "warehouse": {
                     "type": "string",
@@ -273,6 +308,11 @@
                     "type": "integer",
                     "minimum": 1,
                     "maximum": 1000000
+                  },
+                  "requestId": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9_-]{1,48}$",
+                    "description": "原单下分批操作需使用不同标识；重放时保持相同。"
                   }
                 },
                 "required": [
@@ -280,11 +320,17 @@
                   "sku",
                   "warehouse",
                   "quantity"
-                ]
+                ],
+                "additionalProperties": false
               }
             }
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/Client"
+          }
+        ]
       }
     }
   },
@@ -293,7 +339,8 @@
       "session": []
     },
     {
-      "internal": []
+      "internal": [],
+      "service": []
     }
   ],
   "components": {
@@ -307,6 +354,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Luna-Key"
+      },
+      "service": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Service",
+        "description": "仅内部回环端口，凭据按有向服务对绑定"
       }
     },
     "parameters": {
@@ -320,6 +373,17 @@
             "BOOTH"
           ],
           "default": "MAIN"
+        }
+      },
+      "Client": {
+        "name": "X-Luna-Client",
+        "in": "header",
+        "description": "仅会话写请求必传；内部凭据不需要",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "console"
+          ]
         }
       }
     },
@@ -338,6 +402,10 @@
     "schemas": {
       "Error": {
         "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
         "properties": {
           "error": {
             "type": "string"
@@ -345,11 +413,162 @@
           "message": {
             "type": "string"
           }
-        }
+        },
+        "additionalProperties": false
       },
-      "Result": {
+      "Line": {
         "type": "object",
-        "additionalProperties": true
+        "required": [
+          "documentNo",
+          "sku",
+          "warehouse",
+          "quantity",
+          "unitPrice",
+          "channel",
+          "supplier",
+          "requestId"
+        ],
+        "properties": {
+          "documentNo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$"
+          },
+          "sku": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$"
+          },
+          "warehouse": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "BOOTH"
+            ]
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unitPrice": {
+            "type": "number",
+            "multipleOf": 0.01,
+            "nullable": true
+          },
+          "channel": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplier": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Balance": {
+        "type": "object",
+        "required": [
+          "onHand",
+          "reserved",
+          "value"
+        ],
+        "properties": {
+          "onHand": {
+            "type": "integer"
+          },
+          "reserved": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "number",
+            "multipleOf": 0.01
+          }
+        },
+        "additionalProperties": false
+      },
+      "Movement": {
+        "type": "object",
+        "required": [
+          "action",
+          "command",
+          "before",
+          "after",
+          "cost",
+          "revenue",
+          "operator",
+          "time"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "INBOUND",
+              "RESERVE",
+              "RELEASE",
+              "OUTBOUND",
+              "COUNT",
+              "TRANSFER",
+              "ARRIVAL"
+            ]
+          },
+          "command": {
+            "$ref": "#/components/schemas/Line"
+          },
+          "before": {
+            "$ref": "#/components/schemas/Balance"
+          },
+          "after": {
+            "$ref": "#/components/schemas/Balance"
+          },
+          "cost": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "revenue": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "operator": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Order": {
+        "type": "object",
+        "required": [
+          "command",
+          "time",
+          "remaining",
+          "shipped",
+          "cancelled"
+        ],
+        "properties": {
+          "command": {
+            "$ref": "#/components/schemas/Line"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "remaining": {
+            "type": "integer"
+          },
+          "shipped": {
+            "type": "integer"
+          },
+          "cancelled": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
       }
     }
   },

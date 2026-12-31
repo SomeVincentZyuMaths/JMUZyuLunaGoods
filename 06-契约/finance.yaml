@@ -1,9 +1,9 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "LunaGoods · finance",
-    "version": "0.1.0",
-    "description": "单行商品订单，幂等键为业务操作与单号。"
+    "title": "JMUZyuLunaGoods · finance",
+    "version": "0.2.0",
+    "description": "CR-001 · 财务服务只读库存的已出库成本。无出库记录的单据返回 404。"
   },
   "servers": [
     {
@@ -36,7 +36,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Result"
+                  "$ref": "#/components/schemas/Report"
                 }
               }
             }
@@ -47,10 +47,13 @@
           "401": {
             "$ref": "#/components/responses/Failure"
           },
-          "409": {
+          "404": {
             "$ref": "#/components/responses/Failure"
           },
           "500": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "503": {
             "$ref": "#/components/responses/Failure"
           }
         },
@@ -81,7 +84,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Result"
+                  "$ref": "#/components/schemas/Report"
                 }
               }
             }
@@ -92,10 +95,10 @@
           "401": {
             "$ref": "#/components/responses/Failure"
           },
-          "409": {
+          "500": {
             "$ref": "#/components/responses/Failure"
           },
-          "500": {
+          "503": {
             "$ref": "#/components/responses/Failure"
           }
         }
@@ -107,7 +110,8 @@
       "session": []
     },
     {
-      "internal": []
+      "internal": [],
+      "service": []
     }
   ],
   "components": {
@@ -121,6 +125,12 @@
         "type": "apiKey",
         "in": "header",
         "name": "X-Luna-Key"
+      },
+      "service": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Service",
+        "description": "仅内部回环端口，凭据按有向服务对绑定"
       }
     },
     "parameters": {
@@ -134,6 +144,17 @@
             "BOOTH"
           ],
           "default": "MAIN"
+        }
+      },
+      "Client": {
+        "name": "X-Luna-Client",
+        "in": "header",
+        "description": "仅会话写请求必传；内部凭据不需要",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "console"
+          ]
         }
       }
     },
@@ -152,6 +173,10 @@
     "schemas": {
       "Error": {
         "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
         "properties": {
           "error": {
             "type": "string"
@@ -159,11 +184,44 @@
           "message": {
             "type": "string"
           }
-        }
+        },
+        "additionalProperties": false
       },
-      "Result": {
+      "Report": {
         "type": "object",
-        "additionalProperties": true
+        "required": [
+          "shipments",
+          "units",
+          "revenue",
+          "cost",
+          "purchases",
+          "profit"
+        ],
+        "properties": {
+          "shipments": {
+            "type": "integer"
+          },
+          "units": {
+            "type": "integer"
+          },
+          "revenue": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "cost": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "purchases": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "profit": {
+            "type": "number",
+            "multipleOf": 0.01
+          }
+        },
+        "additionalProperties": false
       }
     }
   },
