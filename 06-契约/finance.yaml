@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "JMUZyuLunaGoods · finance",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "CR-001 · 财务服务只读库存的已出库成本。无出库记录的单据返回 404。"
   },
   "servers": [
@@ -202,7 +202,8 @@
             "type": "integer"
           },
           "units": {
-            "type": "integer"
+            "type": "integer",
+            "format": "int64"
           },
           "revenue": {
             "type": "number",

@@ -31,3 +31,6 @@ I08,required,库存容量测量必须区分活跃会话和一次性请求,invent
 I09,required,库存关键入口必须逐接口记录监测窗口内的失败与总请求量,inventory-domain,smoke 仅验证故障状态，另查 load.md 监测缺口,ADR-001
 V11,required,stock容量验收必须记录至少500名同时在线用户的会话标识去重数,inventory-service,检查 load.md 是否包含独立会话去重结果,ADR-001
 V12,required,关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标,inventory-service,对照 load.md 统计超时和5xx，smoke 只作失效对照,ADR-001
+V13,required,盘点必须携带读取时的库存版本，过期请求不得写入余额和流水,inventory-service,staleCountAndReplay 与 browser,ADR-004
+V14,required,库存写入必须按动作检查字段和类型，违规请求只能返回400且不得改账,inventory-service,strictWireFields 与 smoke,ADR-002
+V15,required,取货和取消在回执丢失后必须按原批次核对或重试,inventory-service,browser 丢回执与 partialShipmentIds,ADR-005

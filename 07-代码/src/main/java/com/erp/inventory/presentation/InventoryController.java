@@ -1,6 +1,7 @@
 package com.erp.inventory.presentation;
 
 import com.erp.common.ApiPath;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.erp.inventory.application.InventoryService;
 import com.erp.inventory.application.StockQueryService;
 import com.erp.inventory.domain.*;
@@ -19,29 +20,29 @@ public class InventoryController {
     // RTM: FR-01, API-01
     @PostMapping("/api/inventory/v1/inbound")
     @ApiPath("/api/inventory/v1/inbound")
-    public Movement inbound(@RequestBody Command cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
-        return service.execute(Action.INBOUND,cmd,actor);
+    public Movement inbound(@RequestBody JsonNode cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
+        return service.execute(Action.INBOUND,CommandInput.parse(Action.INBOUND,cmd),actor);
     }
 
     // RTM: FR-02, API-02
     @PostMapping("/api/inventory/v1/reserve")
     @ApiPath("/api/inventory/v1/reserve")
-    public Movement reserve(@RequestBody Command cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
-        return service.execute(Action.RESERVE,cmd,actor);
+    public Movement reserve(@RequestBody JsonNode cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
+        return service.execute(Action.RESERVE,CommandInput.parse(Action.RESERVE,cmd),actor);
     }
 
     // RTM: FR-03, API-03
     @PostMapping("/api/inventory/v1/release")
     @ApiPath("/api/inventory/v1/release")
-    public Movement release(@RequestBody Command cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
-        return service.execute(Action.RELEASE,cmd,actor);
+    public Movement release(@RequestBody JsonNode cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
+        return service.execute(Action.RELEASE,CommandInput.parse(Action.RELEASE,cmd),actor);
     }
 
     // RTM: FR-04, API-04
     @PostMapping("/api/inventory/v1/outbound")
     @ApiPath("/api/inventory/v1/outbound")
-    public Movement outbound(@RequestBody Command cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
-        return service.execute(Action.OUTBOUND,cmd,actor);
+    public Movement outbound(@RequestBody JsonNode cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
+        return service.execute(Action.OUTBOUND,CommandInput.parse(Action.OUTBOUND,cmd),actor);
     }
 
     // RTM: FR-05, API-05
@@ -75,14 +76,14 @@ public class InventoryController {
     // RTM: FR-06, API-09
     @PostMapping("/api/inventory/v1/count")
     @ApiPath("/api/inventory/v1/count")
-    public Movement count(@RequestBody Command cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
-        return service.execute(Action.COUNT,cmd,actor);
+    public Movement count(@RequestBody JsonNode cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
+        return service.execute(Action.COUNT,CommandInput.parse(Action.COUNT,cmd),actor);
     }
 
     // RTM: FR-06, API-10
     @PostMapping("/api/inventory/v1/transfer")
     @ApiPath("/api/inventory/v1/transfer")
-    public Movement transfer(@RequestBody Command cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
-        return service.execute(Action.TRANSFER,cmd,actor);
+    public Movement transfer(@RequestBody JsonNode cmd, @RequestHeader(value="X-Actor",defaultValue="operator") String actor){
+        return service.execute(Action.TRANSFER,CommandInput.parse(Action.TRANSFER,cmd),actor);
     }
 }

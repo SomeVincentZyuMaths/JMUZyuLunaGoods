@@ -566,6 +566,27 @@
       "name": "关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标",
       "rtm": "NFR-04",
       "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V13",
+      "type": "Constraint",
+      "name": "盘点必须携带读取时的库存版本，过期请求不得写入余额和流水",
+      "rtm": "FR-06",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V14",
+      "type": "Constraint",
+      "name": "库存写入必须按动作检查字段和类型，违规请求只能返回400且不得改账",
+      "rtm": "BR-03",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V15",
+      "type": "Constraint",
+      "name": "取货和取消在回执丢失后必须按原批次核对或重试",
+      "rtm": "BR-03",
+      "source": "05-约束/inventory-service.csv"
     }
   ],
   "relations": [
@@ -723,7 +744,7 @@
       "from": "G2",
       "type": "depends_on",
       "to": "B1",
-      "evidence": "03-设计/edges.csv#演示身份"
+      "evidence": "03-设计/edges.csv#演示身份（目标态）"
     },
     {
       "from": "G1",
@@ -1394,12 +1415,6 @@
     {
       "from": "G1",
       "type": "depends_on",
-      "to": "I1",
-      "evidence": "03-设计/edges.csv#库存入库"
-    },
-    {
-      "from": "G1",
-      "type": "depends_on",
       "to": "P3",
       "evidence": "03-设计/edges.csv#供应商目录"
     },
@@ -1606,6 +1621,102 @@
       "type": "constrains",
       "to": "API-08",
       "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "P4",
+      "type": "depends_on",
+      "to": "P3",
+      "evidence": "03-设计/edges.csv#校验供应商目录"
+    },
+    {
+      "from": "V05",
+      "type": "constrains",
+      "to": "API-07",
+      "evidence": "02-决策/rules.csv#V05"
+    },
+    {
+      "from": "V13",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V13"
+    },
+    {
+      "from": "V13",
+      "type": "constrains",
+      "to": "API-09",
+      "evidence": "02-决策/rules.csv#V13"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "API-01",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "API-02",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "API-03",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "API-04",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "API-09",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V14",
+      "type": "constrains",
+      "to": "API-10",
+      "evidence": "02-决策/rules.csv#V14"
+    },
+    {
+      "from": "V15",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V15"
+    },
+    {
+      "from": "V15",
+      "type": "constrains",
+      "to": "API-03",
+      "evidence": "02-决策/rules.csv#V15"
+    },
+    {
+      "from": "V15",
+      "type": "constrains",
+      "to": "API-04",
+      "evidence": "02-决策/rules.csv#V15"
+    },
+    {
+      "from": "V15",
+      "type": "constrains",
+      "to": "API-14",
+      "evidence": "02-决策/rules.csv#V15"
+    },
+    {
+      "from": "V15",
+      "type": "constrains",
+      "to": "API-15",
+      "evidence": "02-决策/rules.csv#V15"
     }
   ]
 }

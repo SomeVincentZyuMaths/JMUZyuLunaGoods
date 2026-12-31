@@ -1,5 +1,5 @@
 {
-  "version": "v1.0",
+  "version": "v1.1",
   "encoding": "UTF-8 text with LF, binary as stored",
   "files": [
     {
@@ -23,14 +23,14 @@
     {
       "path": "00-README.md",
       "layer": "support",
-      "sha256": "eab023efc092d78350ef9d2517d62e0eb124c7650f251ea2c557acc4c0d5165b",
-      "bytes": 1561
+      "sha256": "0e23a9bcc950d5b842efcb82c5c6589abb39e74b96a29ebce08e00a3f9071d74",
+      "bytes": 1633
     },
     {
       "path": "01-需求/SRS.md",
       "layer": "support",
-      "sha256": "a70ec33e1a357860349af5815f6ce42eb1cd087870bcd26622635b97eb03eacb",
-      "bytes": 4181
+      "sha256": "49972ce2b7e5d1a1aeeb46bf17d474a4a6f8e4acdf1dd211b69927becee70c3f",
+      "bytes": 4561
     },
     {
       "path": "02-决策/ADR-001.md",
@@ -47,20 +47,20 @@
     {
       "path": "02-决策/ADR-003.md",
       "layer": "support",
-      "sha256": "f155e4256088052381c0e1ea2a428baf4f27d14367c4383888fc37624815f2bb",
-      "bytes": 495
+      "sha256": "acac6bd43f4dec957c9ec0bbee51ed604f13bb835e51742de9c0c78f8680beb6",
+      "bytes": 571
     },
     {
       "path": "02-决策/ADR-004.md",
       "layer": "support",
-      "sha256": "cd25502f44989f14a0252243e67902540ba02c9043afaf5f85b30eedb4465090",
-      "bytes": 501
+      "sha256": "869237877a43787fbb4e662a13e71e32271520b8691c0ec49a788ba3e2f352e8",
+      "bytes": 542
     },
     {
       "path": "02-决策/ADR-005.md",
       "layer": "support",
-      "sha256": "16e6c11ed8e5b5794d2e0d4d054043baa605df1ed2f0ba67ac458bdcb23ff3ea",
-      "bytes": 866
+      "sha256": "c9a35c7862d0a5dcc6d571da074aec009c53dbbb0b3c919e2d6ca1d5c98cb518",
+      "bytes": 867
     },
     {
       "path": "02-决策/ASD.md",
@@ -77,68 +77,68 @@
     {
       "path": "02-决策/rules.csv",
       "layer": "support",
-      "sha256": "407381e61aa9c1010694225ec494462612aeded52ea3ff9b940a437c81665341",
-      "bytes": 4155
+      "sha256": "ad9b3fa2675a080e543cdb5b119af12f513baa54c23b4ea2d0add292d5f18c58",
+      "bytes": 4617
     },
     {
       "path": "03-设计/DTS.md",
       "layer": "support",
-      "sha256": "9ba1368494e4d3679d23234fb6bd481d77fab0553ebf377e69cddde96ac290a9",
-      "bytes": 1343
+      "sha256": "91c319f84a1e7f28b96ca5cc9682bad0eb5ea787ca1517c5442fc6ce22607503",
+      "bytes": 1548
     },
     {
       "path": "03-设计/MDS.md",
       "layer": "support",
-      "sha256": "dc1e7d4b1e970e031e165fab444447354b426433b5606ebd97bc17eeb9ae2093",
-      "bytes": 2290
+      "sha256": "4b68059dc02b94e89b91c5af57807f4e10de48d31782dcdd77e7e815d5c141d7",
+      "bytes": 2425
     },
     {
       "path": "03-设计/edges.csv",
       "layer": "support",
-      "sha256": "04b9bbced9b54d73c99153c81f7be9fc88fb7a445ac1baaba8737c28e086bc62",
-      "bytes": 809
+      "sha256": "bf40fe2ac1f672cba3e083841a16d5eb3438b831ca314fb8cf757b87e81219b1",
+      "bytes": 835
     },
     {
       "path": "03-设计/modules.csv",
       "layer": "support",
-      "sha256": "64d1d83101fdf027309a8dba2f6b2e9dd3b082cb547ba6a5126f17f12aa406f3",
-      "bytes": 2582
+      "sha256": "eb0c91e41a73f1943e55fd89dacc882e67bfe55ef63cf6617ac71ad57d0c11e3",
+      "bytes": 2594
     },
     {
       "path": "04-图谱/graph.json",
       "layer": "graph",
-      "sha256": "3a8792119c0e8b45a2db4cf660ccb842305eb24b4cadfb2f554b5b957ffd0ea6",
-      "bytes": 36495
+      "sha256": "7d336ee55e5cb586b3e2a17aa097ae18ceb8e34adfcddbbd7daf80b81a596deb",
+      "bytes": 39141
     },
     {
       "path": "04-图谱/nodes.csv",
       "layer": "graph",
-      "sha256": "baa92ca6883e1d8d53951446964ffe8321dc423fedeb1ef01d0c8e19ea6d772b",
-      "bytes": 6171
+      "sha256": "d2c97d8cec8351ba0f3b14db876c253aaa43a5912b83a3b8ef5cb6a82690126e",
+      "bytes": 6576
     },
     {
       "path": "04-图谱/relations.csv",
       "layer": "graph",
-      "sha256": "0358295e5564e7e557edbb8e74efebedb75f43f39c0f17cf37c31ac8f9dd37c1",
-      "bytes": 8367
+      "sha256": "4608f7f002269bfbe668528ed3fe3ed577da5d5a989281668e2d28557fee51a4",
+      "bytes": 9090
     },
     {
       "path": "04-图谱/validation.md",
       "layer": "graph",
-      "sha256": "4fce136b77da10f9320a8d68e2842b4afa90371b0b6111adcdae2e1473eafdb7",
-      "bytes": 1335
+      "sha256": "3b2c922509038c9998c00566b5abda9fae1f1bd11408d049ababdb98128a38ec",
+      "bytes": 1835
     },
     {
       "path": "05-约束/TLCD.md",
       "layer": "support",
-      "sha256": "988b1a66320c7401787a43542888596745679af1840140819aa2a021b11ab9ed",
-      "bytes": 1107
+      "sha256": "c909959d981effd112aedf14f2f5f5057bc7f9814799dceee85f2fc81a5c851c",
+      "bytes": 1332
     },
     {
       "path": "05-约束/coverage.csv",
       "layer": "support",
-      "sha256": "e0b48fbdb6a9d5ccd9b33ea349dc8be8666e3e852a6e46c49d0a33c68468976f",
-      "bytes": 1081
+      "sha256": "c86102aa9ddcf12de51c7597a99653aad6d5d505608f8773b67c10ff2db766c5",
+      "bytes": 1208
     },
     {
       "path": "05-约束/global.csv",
@@ -161,14 +161,14 @@
     {
       "path": "05-约束/inventory-service.csv",
       "layer": "support",
-      "sha256": "07fef26753f6e57ebb4e230461b03752fbcae826d9cecc217d54c2636fa377a4",
-      "bytes": 2113
+      "sha256": "e2a4e74cb88421fb5235c8db618796a8b53f601902cb5738f0627ee8277d84cd",
+      "bytes": 2704
     },
     {
       "path": "06-契约/base-auxiliary.json",
       "layer": "oas",
-      "sha256": "5f18067098e3aad9d8d16bfdefb342a3d6c2ae2eed0225d457457926d1655a2b",
-      "bytes": 7603
+      "sha256": "704df2d263a0a2f97c12f47925696fc6baed67b873b9cce5776874c8dbf947a8",
+      "bytes": 7825
     },
     {
       "path": "06-契约/extension-design.md",
@@ -179,44 +179,44 @@
     {
       "path": "06-契约/finance.yaml",
       "layer": "oas",
-      "sha256": "7af26a670310f5eab27d7a7f9d5492c01d811a6bc3838663794a8bc69ba4d161",
-      "bytes": 5132
+      "sha256": "dcb68d17f7b2b29bf6c0d8a6a9d54ad551ec39e8fd40f77a259498bcdd9500ea",
+      "bytes": 5163
     },
     {
       "path": "06-契约/gateway-routes.csv",
       "layer": "oas",
-      "sha256": "025edfe795a35ac2650f48a9db71f2c9955ddb862acdfaceb18ed1cb51c2bef9",
-      "bytes": 1337
+      "sha256": "d31ac34e8d8f82a9d6f7840accec86711a09e102d20da09253995846302bb4c0",
+      "bytes": 1305
     },
     {
       "path": "06-契约/inventory.yaml",
       "layer": "oas",
-      "sha256": "c8a4fc59184c78fead2de2f09120cec899662f1b55d053f711c81b67a72cd40c",
-      "bytes": 27453
+      "sha256": "ca69932a9725e2fa24151657103e7efe294a5784ef23ae68c4b64694e67994e5",
+      "bytes": 30023
     },
     {
       "path": "06-契约/procurement.yaml",
       "layer": "oas",
-      "sha256": "e8e368eeb76e456f56e71ee12f966d50d8f0ee02881c1f04b863181290aabcef",
-      "bytes": 8934
+      "sha256": "02f5155408a6397d6604ff969e4d74ea52a6f53f2fd3b8212c3e6c87013b8fdd",
+      "bytes": 9156
     },
     {
       "path": "06-契约/sales.yaml",
       "layer": "oas",
-      "sha256": "975d213066d5e832f9e8322102ec400d424a18914b874accd81a2a9e5d4bd126",
-      "bytes": 14507
+      "sha256": "b822e07afd36ad471d482f6c044aeb87eec26b32f5b5f4263467a6987d124acc",
+      "bytes": 14729
     },
     {
       "path": "07-代码/README.md",
       "layer": "code",
-      "sha256": "f404a6b253e0b1079e29c2543401bc33c5da39030ad43ccc602798d010b81adf",
-      "bytes": 3573
+      "sha256": "ac0994e5cc353aeb900459f445fdca2097bdfa0de9eb8abf89c880a30e97c5ef",
+      "bytes": 4700
     },
     {
       "path": "07-代码/koishi/README.md",
       "layer": "code",
-      "sha256": "05932195e960db0a5cdb1279e3c20e91374f58a80e08a08ea0a61a0dd604731d",
-      "bytes": 1238
+      "sha256": "7b70d601a7805015d753b438011b7a0c58d38fc53ad05346f77ee49bb60b1841",
+      "bytes": 1465
     },
     {
       "path": "07-代码/koishi/package-lock.json",
@@ -233,14 +233,14 @@
     {
       "path": "07-代码/koishi/src/index.ts",
       "layer": "code",
-      "sha256": "a16736dcbeb5ea6cb82a61e32a6cc6c310c75d11a26453f223c8079951fc9b4c",
-      "bytes": 3345
+      "sha256": "bc30366d9f6147bb80056ef92103258d5eedbfccc3bb52f493d9c33740b0666d",
+      "bytes": 3896
     },
     {
       "path": "07-代码/koishi/test.cjs",
       "layer": "code",
-      "sha256": "3b64421bccd47a57866e49d3a0ae070ca5c508113746f0802dd5d26649c14fd7",
-      "bytes": 2494
+      "sha256": "9c0a3db7d800da6f974197dabf2c97d523a6f105dfeb1b1ec05f82aba80ab092",
+      "bytes": 3387
     },
     {
       "path": "07-代码/koishi/tsconfig.json",
@@ -281,8 +281,8 @@
     {
       "path": "07-代码/src/main/java/com/erp/common/AccessFilter.java",
       "layer": "code",
-      "sha256": "5739b01515f75b0f0d7bc4af001bc689edd66cb0bd70d8236117801c89d462b4",
-      "bytes": 3471
+      "sha256": "9afcc1f1b0657303256df8abd607e8207b563ed67fc4097c4e0d6fad7254a11f",
+      "bytes": 3840
     },
     {
       "path": "07-代码/src/main/java/com/erp/common/ApiPath.java",
@@ -317,8 +317,8 @@
     {
       "path": "07-代码/src/main/java/com/erp/common/Rows.java",
       "layer": "code",
-      "sha256": "bfe38331ae47e1f2be928387995e42c918d8f00d725fa08ac902f98183a949bf",
-      "bytes": 659
+      "sha256": "566cbd9f2b0544dd2ec25661a77bdc75423afac242d1cecb6eb9a16c283ae30e",
+      "bytes": 737
     },
     {
       "path": "07-代码/src/main/java/com/erp/finance/FinanceController.java",
@@ -329,8 +329,8 @@
     {
       "path": "07-代码/src/main/java/com/erp/finance/FinanceService.java",
       "layer": "code",
-      "sha256": "a7283cc685fa875b35b13c0691e4175564653ad7fb84361c67fc39a394114e45",
-      "bytes": 1620
+      "sha256": "81a1f91d4637db61111b94f288a8ab7ed12adae5db0a3374b4ea8f0d100fe0b1",
+      "bytes": 1636
     },
     {
       "path": "07-代码/src/main/java/com/erp/gateway/GatewayController.java",
@@ -341,26 +341,26 @@
     {
       "path": "07-代码/src/main/java/com/erp/gateway/GatewayService.java",
       "layer": "code",
-      "sha256": "6ce8c8f2baa37c896c478dc1bc3d1c187f20c95601706eac83adb5e2514304e2",
-      "bytes": 2333
+      "sha256": "6b79c7c2961b384e8e4174308901bc312e87749af41facf54042fb6755121a25",
+      "bytes": 2638
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/application/InventoryService.java",
       "layer": "code",
-      "sha256": "0de15881065543d07fab0ca94caca845985fdfa376a7783c3d033837e4bb9770",
-      "bytes": 1277
+      "sha256": "5a776fac03f0f546b70af7f7d36d1b67a78592f754074a62d8561d6c82124ad8",
+      "bytes": 1577
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/application/StockPort.java",
       "layer": "code",
-      "sha256": "fd055ed440f5b7938b3bfc282f48e4446ec18dd6ef5be8ad1706e4bb6b09e890",
-      "bytes": 361
+      "sha256": "5e305862ff5f344ec2af84a9d0b6f2f2cb94e93f706382f167ea308eefab9596",
+      "bytes": 508
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/application/StockQueryService.java",
       "layer": "code",
-      "sha256": "cfb93f955173f8a5ab273e762c231f330e2e1b502ad796558e2d2ffbb3557ee9",
-      "bytes": 798
+      "sha256": "e1a3f6df611e6946cb3ffb0d45a64b9042c1b187e94318967bbdfbe741d8f6c6",
+      "bytes": 792
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/domain/Action.java",
@@ -377,8 +377,8 @@
     {
       "path": "07-代码/src/main/java/com/erp/inventory/domain/Command.java",
       "layer": "code",
-      "sha256": "d2bd2e6ae16aafbadef24fde9bd1ced641279a4555b760de46dce27ba460898d",
-      "bytes": 1619
+      "sha256": "dbf86aa6ae04b8759bc6cea995642c03271c1d644f119eaba14935bb22cedd7a",
+      "bytes": 2032
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/domain/CostPolicy.java",
@@ -419,14 +419,14 @@
     {
       "path": "07-代码/src/main/java/com/erp/inventory/domain/Stock.java",
       "layer": "code",
-      "sha256": "4c63900fce8354d33c417b8a1e2f0b5bf9db98bc14f0ec262ca08329a0b40108",
-      "bytes": 494
+      "sha256": "f9024eb5c03c92856c92a4af3cba4b38813a91b9f8c2c07284267bdb7e0491a7",
+      "bytes": 528
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/domain/StockRules.java",
       "layer": "code",
-      "sha256": "7c198b20251b29a92805f4865b42bdc9f18c63338bac2ad62d5e54b64e13d37a",
-      "bytes": 385
+      "sha256": "3db6e043a0a2a3197d68c631d1573cba24804183ef16e87a015d4ec3d01583e7",
+      "bytes": 435
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/Database.java",
@@ -443,8 +443,8 @@
     {
       "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/JdbcStockPort.java",
       "layer": "code",
-      "sha256": "75903684f2b68e5d43c345ad52f6b96fd30cefe5ee495f374175f5eb2e4f5a78",
-      "bytes": 3408
+      "sha256": "44eb18f6bdd8ba1b0bdcdf0cde61e4021a6936665fa0c4a0ce96b6d2b7ab5b7c",
+      "bytes": 3637
     },
     {
       "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/LowStockObserver.java",
@@ -471,10 +471,16 @@
       "bytes": 420
     },
     {
+      "path": "07-代码/src/main/java/com/erp/inventory/presentation/CommandInput.java",
+      "layer": "code",
+      "sha256": "176ab109189eaaece21766c3c41865cff833c36df93aa8e11510d3d998d92e07",
+      "bytes": 2124
+    },
+    {
       "path": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
       "layer": "code",
-      "sha256": "dafad1dc4d69f0c0d9530b41f249288cce0564c545ba892e4aa9f3da0c234f0e",
-      "bytes": 3409
+      "sha256": "7ec5b547444973e88191523ada05e75aaf85d337b0bf6d5c73df163bbac16736",
+      "bytes": 3673
     },
     {
       "path": "07-代码/src/main/java/com/erp/procurement/PurchaseController.java",
@@ -503,14 +509,14 @@
     {
       "path": "07-代码/src/main/resources/application.properties",
       "layer": "code",
-      "sha256": "6d4f48353befc3918e2d12527f2db045cf3851bef5626af4b6e58ba5476526c2",
-      "bytes": 520
+      "sha256": "d2f34ea7efec057b6c719d8b463621f9c50e353f0bc1c3107c730f75aeced794",
+      "bytes": 634
     },
     {
       "path": "07-代码/src/test/java/com/erp/inventory/StockTest.java",
       "layer": "code",
-      "sha256": "4863798d558aaf04f82f0cda31c51759da3dcb4808f80ca1d62a1bd507b5d77c",
-      "bytes": 10016
+      "sha256": "95f496c906d5e91864e774059ffbb090e61ed7ac21a52cfe000207f814cc1254",
+      "bytes": 17843
     },
     {
       "path": "07-代码/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker",
@@ -551,8 +557,8 @@
     {
       "path": "07-代码/web/src/App.vue",
       "layer": "code",
-      "sha256": "17ceabc6a4fde178a2074f082a898a855e16aef2c83593e8e6249e1337ea5807",
-      "bytes": 18662
+      "sha256": "ce6d5db74fc9382249de3caa3a4e38310fc72b605e49aafe7e2f496a46a6285a",
+      "bytes": 23029
     },
     {
       "path": "07-代码/web/src/Art.vue",
@@ -563,8 +569,8 @@
     {
       "path": "07-代码/web/src/api.ts",
       "layer": "code",
-      "sha256": "4c2248f4232102a4dee12ea3352f0db0a31c0e64a1d26ef194bbc269adda7364",
-      "bytes": 2116
+      "sha256": "afa3b51bf4a528607671fec95ec01ab9dc8bd3a15f55db16dc61aab5343cfe31",
+      "bytes": 3134
     },
     {
       "path": "07-代码/web/src/main.ts",
@@ -605,8 +611,8 @@
     {
       "path": "08-校验/RTM.csv",
       "layer": "support",
-      "sha256": "bf9d735ccb3dc18988150030490f7b75a841c82d13eccc0ceda8ac38d8582ba5",
-      "bytes": 2634
+      "sha256": "8d871ed473ad85620c59653fd1c5c507ff03f05a8b58c873305871a4f3fc6376",
+      "bytes": 3081
     },
     {
       "path": "08-校验/course-aux.md",
@@ -635,14 +641,14 @@
     {
       "path": "08-校验/quality-check.md",
       "layer": "support",
-      "sha256": "1fe0a10e38893e7931cbe24b5f613017ca88689dafc0d58fc439d9db3797cf94",
-      "bytes": 2540
+      "sha256": "9cc529f9f01ba84e8fcf71d0a69fe9705941c9e3804c75942d00b8f0aacbef88",
+      "bytes": 2696
     },
     {
       "path": "08-校验/reverse-graph.json",
       "layer": "support",
-      "sha256": "ba52004c1764259cd0f0d2349204c248073de584e9fd79f4d3b922b55ad98102",
-      "bytes": 24078
+      "sha256": "da2b520aa7975d7f72e8282c08cbaae8bfa0600a7669a30ffcfc95065f19a508",
+      "bytes": 24976
     },
     {
       "path": "08-校验/review-checklist.md",
@@ -653,8 +659,14 @@
     {
       "path": "08-校验/run-evidence.md",
       "layer": "support",
-      "sha256": "efa2e8234facfd3c1912046e4c70c0dca80944bc494fe4452502c2199f056291",
-      "bytes": 2372
+      "sha256": "afa469e7cdb3c8518f2b0bb310e1f8af4921f67cbca931cd096049f6b9ec81d6",
+      "bytes": 3663
+    },
+    {
+      "path": "08-校验/评审修订.md",
+      "layer": "support",
+      "sha256": "4401b91b0ad82cb426183befac74e79070019fb6063bffb00a3413a17bf50b7d",
+      "bytes": 4301
     },
     {
       "path": "09-变更/ADR-005.md",
@@ -761,8 +773,8 @@
     {
       "path": "10-技能/ci/verify.py",
       "layer": "skills",
-      "sha256": "6ef248b8696782b566e88c53f7f75da51ccb1603a128566ea6a17e343ae07863",
-      "bytes": 16800
+      "sha256": "bdf907d446c84e39d186baf5e701fb88a99daed39af80597ec80f4ecfb026935",
+      "bytes": 19058
     },
     {
       "path": "10-技能/ci/verify.sh",
@@ -845,13 +857,13 @@
     {
       "path": "10-技能/reports/skills/consistency-check.json",
       "layer": "skills",
-      "sha256": "fbba7300973be9073630a8b6f293b425e8d01a3265bab068f7662127a79eeee5",
+      "sha256": "ba142e19a2cd6d10686e75419811a1943a831ec27de5b103063fa030c2e6b207",
       "bytes": 144
     },
     {
       "path": "10-技能/reports/skills/correctness-check.json",
       "layer": "skills",
-      "sha256": "79451d7fd73a06f98a97c5922fd95178daeb080e355f450c194d1e43e642221e",
+      "sha256": "c1a61f7678c10028f18174d351a9fce01cd6d5eab357ebb3f59faf9ecb25d234",
       "bytes": 144
     },
     {
@@ -881,26 +893,26 @@
     {
       "path": "11-资产/release-notes.md",
       "layer": "support",
-      "sha256": "62f64d593c01af918dfd4d1fd47430068fd08daff6a4177b3fca5781a89e4fb3",
-      "bytes": 1201
+      "sha256": "fca834313493ed83733c4c180acb049f3eabf9b3001064dd7f2cc94fee5c559d",
+      "bytes": 1460
     },
     {
       "path": "11-资产/reuse-guide.md",
       "layer": "support",
-      "sha256": "2bcc0822400961af6adcfda1981e828f22b4d169b84b879c500d939cd2cb9518",
-      "bytes": 2529
+      "sha256": "a2ae0772b4962d520be06c1e64f3213c37d20343120043c495028773b937b7a0",
+      "bytes": 3110
     },
     {
       "path": "12-论文/README.md",
       "layer": "support",
-      "sha256": "0a58b9a1096f95e0f82c5af2455bdfc6ea25d48359e32e1c8ed7fc25c6db48f7",
-      "bytes": 2117
+      "sha256": "3bda260a0fe32fa45f2717c0606663c03184366ccba037a9b0caaa28d300715d",
+      "bytes": 2415
     },
     {
       "path": "13-过程/AI-log.csv",
       "layer": "support",
-      "sha256": "86c1ef0df5a0a2312405bba3a9c43f34cb22d54f4667571cc3d72056fe1196e7",
-      "bytes": 3009
+      "sha256": "66c63f0ad87e3c21482cf39fdeaefbb2eff4954ebc5ae71eac08c36e694e6a7d",
+      "bytes": 3669
     },
     {
       "path": "13-过程/DSH-review.md",
@@ -953,14 +965,14 @@
     {
       "path": "13-过程/review-log.md",
       "layer": "support",
-      "sha256": "52b2acd9042af999e5b3cfe7c0d0d9d73a0c72f5e5298a5da47dc4e4aa766317",
-      "bytes": 1477
+      "sha256": "41e3de3a4ae341a1be1ed46fc132438b0ef47f1bb5dbeaff7701f35141c35f8d",
+      "bytes": 1724
     },
     {
       "path": "13-过程/versions.md",
       "layer": "support",
-      "sha256": "a89244d8958cb65d30e4187ba7d44a1a858cf087cefc78f9e7943e6de9535d73",
-      "bytes": 1054
+      "sha256": "9be2498e79a6aa6d5369a4f0dddafb3069f2d37970e1eea382eb7db0c1c0de23",
+      "bytes": 1233
     },
     {
       "path": "AGENTS.md",
@@ -971,8 +983,8 @@
     {
       "path": "README.md",
       "layer": "support",
-      "sha256": "02d2c5b850f01ffb7d2fb1d9762e012bcfa377d797368eaf453967bc8fdd491e",
-      "bytes": 2500
+      "sha256": "20c4d0249a515dbdc1fa5818f848b191838ca94a8ec6a821f84d91ed88e3da97",
+      "bytes": 2630
     },
     {
       "path": "start.ps1",
@@ -989,14 +1001,14 @@
     {
       "path": "tools/assets.py",
       "layer": "code",
-      "sha256": "de77661745a71df99618c781a0b453baa0face561c55166e18fbdaa3c33fddef",
-      "bytes": 6006
+      "sha256": "605fc8ff354763aef8129aa2377ce6962343cdae176496f69953649db0be3284",
+      "bytes": 6914
     },
     {
       "path": "tools/browser.cjs",
       "layer": "code",
-      "sha256": "5526c18402d3afe51f3ebb2279f788c0cd1beccd0c7bc9365eb2f66ed146079a",
-      "bytes": 3886
+      "sha256": "3fc5be416e710f8bcaef24ddee6c68d3fe8fd17010d6d5be3a1bf50bc1907cf1",
+      "bytes": 8544
     },
     {
       "path": "tools/luna.mjs",
@@ -1007,8 +1019,8 @@
     {
       "path": "tools/smoke.mjs",
       "layer": "code",
-      "sha256": "ff30839956db6e1a542a0e43b580c5c69c72288ef583bcb08d97076376e4f8bc",
-      "bytes": 3991
+      "sha256": "76dc84473de14dbd04239f4d68ad5a23e7f52e234af9d105923a71eb4b0f8b0d",
+      "bytes": 5523
     },
     {
       "path": "verify.ps1",

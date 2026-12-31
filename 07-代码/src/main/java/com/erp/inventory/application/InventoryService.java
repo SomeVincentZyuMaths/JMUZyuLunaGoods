@@ -21,7 +21,10 @@ public class InventoryService {
             var history=port.history(c.documentNo());
             var previous=ReplayPolicy.lookup(history,action,c);
             if(previous.isPresent()) return previous.get();
-            var current=port.balance(c.sku(),c.warehouse());
+            // RTM: FR-06, V13. Replay first. A successful count advances its own version.
+            var row=port.stock(c.sku(),c.warehouse());
+            if(action==Action.COUNT) check(row.version()==c.expectedVersion(),"盘点期间库存已变动，请刷新后重新清点");
+            var current=new Balance(row.onHand(),row.reserved(),row.value());
             var result=policy.apply(action,c,current,history,actor);
             port.append(result);
             if (action==Action.TRANSFER) port.append(policy.arrival(result,port.balance(c.sku(),Goods.other(c.warehouse()))));

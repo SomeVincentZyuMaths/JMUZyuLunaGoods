@@ -135,6 +135,18 @@ for x in rels:
     expect(S, x["from"] in index and x["to"] in index and x["from"] != x["to"] and
            x["type"] in {"depends_on", "belongs_to", "subscribes", "constrains"}
            and Path(path).is_file() and anchor and anchor in read(path), "悬空边或错误证据", str(x))
+def markdown_rows(file):
+    return [line.strip("|").split("|") for line in read(file).splitlines() if line.startswith("|")][2:]
+
+
+mds = markdown_rows("03-设计/MDS.md")
+expect(S, mds == [[row[x] for x in ("module_id","domain","name","responsibility","forbidden","data_owner","rtm")]
+                  for row in mods], "MDS 文字表与模块表不符", "03-设计/MDS.md")
+tlcd = markdown_rows("05-约束/TLCD.md")
+expect(S, [row[:3] for row in tlcd] == [[c[k] for k in ("global","domain","service")] for c in coverage],
+       "TLCD 逐行映射不符", "05-约束/TLCD.md")
+expect(S, all(("V05","constrains",i) in relations for i in ("API-05","API-07")),
+       "机器人查询投影缺少约束", "V05")
 for k, m in by_id.items():
     expect(S, (k, "belongs_to", m["domain"]) in relations and index[k]["name"] == m["name"]
            and index[k]["rtm"] == m["rtm"] and any(row["requirement"] == m["rtm"] and k in row["modules"].split() for row in rtm), "模块归属", k)
@@ -148,6 +160,13 @@ for x in edges:
     if kind != "event":
         sync[a].add(b)
 expect(S, len(links) == len(edges) and links == {x for x in relations if x[1] in ("depends_on","subscribes")}, "DTS 边不一致", "edges.csv")
+expect(S, ("P4","depends_on","P3") in links and "suppliers().contains" in sources["PurchaseService"],
+       "采购执行的供应商校验或本地依赖缺失", "P4 to P3")
+expect(S, any(e["from"]=="G2" and e["to"]=="B1" and "目标态" in e["reason"] for e in edges),
+       "目标态身份依赖未显式标识", "G2 to B1")
+expected_diagram = {f'{e["from"]} {"-.->" if e["type"]=="event" else "-->"}|{e["reason"]}| {e["to"]}' for e in edges}
+expect(S, expected_diagram == {s.strip() for s in read("03-设计/DTS.md").splitlines() if ">|" in s},
+       "DTS 图与边表不一致", "DTS.md")
 expect(R, tokens(edges, "from") | tokens(edges, "to") == set(by_id), "孤岛模块", "edges.csv")
 while sync:
     leaves = {k for k, v in sync.items() if not v}
@@ -158,6 +177,8 @@ while sync:
 
 expect(C, set(paths) == {"inventory","sales","procurement","finance"}, "契约文件集合", "06-契约")
 apis, http = {}, set()
+internal_writer = {"API-01":"P4", "API-02":"S1", "API-03":"S1", "API-04":"S2"}
+expect(S, ("G1","depends_on","I1") not in links, "禁止绕过采购入库", "G1 to I1")
 for domain, oas in paths.items():
     if opts.spec:
         from openapi_spec_validator import validate
@@ -169,9 +190,11 @@ for domain, oas in paths.items():
     for path, verbs in oas["paths"].items():
         for verb, op in verbs.items():
             api, mod = op["x-api-id"], op["x-mod-id"]
-            expect(S, api not in apis and path.startswith("/api/"+domain+"/v1/") and op.get("summary")
+            caller = internal_writer.get(api, "G1")
+            reachable = caller == "G1" or ("G1","depends_on",caller) in links
+            expect(S, reachable and api not in apis and path.startswith("/api/"+domain+"/v1/") and op.get("summary")
                    and by_id[mod]["domain"] == domain and tags[op["tags"][0]] == mod
-                   and (api,"belongs_to",mod) in relations and ("G1","depends_on",mod) in links
+                   and (api,"belongs_to",mod) in relations and (caller,"depends_on",mod) in links
                    and index[api]["name"] == verb.upper()+" "+path, "操作、路由或归属不符", api)
             apis[api] = mod
             http.add((verb.upper(), path))
@@ -180,6 +203,13 @@ for domain, oas in paths.items():
                    "schema" in resp["200"]["content"]["application/json"], "响应与异常不足", api)
             if verb == "post":
                 obj = op["requestBody"]["content"]["application/json"]["schema"]
+                expect(R, obj.get("additionalProperties") is False, "请求未禁止多余字段", api)
+                if api=="API-09":
+                    expect(S, "expectedVersion" in obj["required"] and obj["properties"]["quantity"]["maximum"]==1000000000
+                           and "version" in oas["components"]["schemas"]["Stock"]["required"], "盘点版本约束不符", api)
+                if api in internal_writer:
+                    expect(S, op["security"]==[{"internal":[],"service":[]}] and
+                           any(r["path"]==path and r["auth"]=="internal" for r in routes), "内部写路径不符", api)
                 expect(R, {"sku","quantity","documentNo","warehouse"} <= set(obj["required"])
                        and obj["properties"]["quantity"]["minimum"] == (0 if api == "API-09" else 1)
                        and (api in {"API-03","API-04","API-14","API-15"}) == ("requestId" in obj["properties"]),
@@ -254,11 +284,11 @@ print("Running fresh service tests...",flush=True)
 run = subprocess.run(["node","tools/luna.mjs","test"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                      encoding="utf-8", errors="replace",env={**os.environ, "LUNA_LOAD":"0"})
 for line in run.stdout.splitlines():
-    if run.returncode or any(m in line for m in ("Tests run:", "requests=16", "smoke OK", "pass 4", "BUILD SUCCESS")):
+    if run.returncode or any(m in line for m in ("Tests run:", "requests=16", "smoke OK", "pass 5", "BUILD SUCCESS")):
         print(line)
 expect(E, run.returncode == 0 and "BUILD SUCCESS" in run.stdout, "真实构建失败", "node tools/luna.mjs test")
-for proof in ["Tests run: 22, Failures: 0, Errors: 0, Skipped: 0", "retry=false successfulResponses=1 reservations=1",
-              "retry=true successfulResponses=16 reservations=1", "pass 4", "requests=37 ", "historical cost=16", "offline 503"]:
+for proof in ["Tests run: 30, Failures: 0, Errors: 0, Skipped: 0", "retry=false successfulResponses=1 reservations=1",
+              "retry=true successfulResponses=16 reservations=1", "pass 5", "requests=58 ", "historical cost=16", "offline 503"]:
     expect(E, proof in run.stdout, "运行证据缺失", proof)
 expect(E, "未验证500在线用户" in read("08-校验/RTM.csv") and "500" in read("08-校验/load.md"), "性能边界无记录", "NFR-01—02")
 for row in rtm:

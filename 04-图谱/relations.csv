@@ -24,7 +24,7 @@ B2,belongs_to,base,03-设计/modules.csv#B2
 B3,belongs_to,base,03-设计/modules.csv#B3
 G1,depends_on,G2,03-设计/edges.csv#权限检查
 G1,depends_on,G3,03-设计/edges.csv#版本检查
-G2,depends_on,B1,03-设计/edges.csv#演示身份
+G2,depends_on,B1,03-设计/edges.csv#演示身份（目标态）
 G1,depends_on,I5,03-设计/edges.csv#查库存
 G1,depends_on,I2,03-设计/edges.csv#订单流水
 G1,depends_on,I3,03-设计/edges.csv#盘点
@@ -136,7 +136,6 @@ API-15,belongs_to,S2,06-契约/sales.yaml#API-15
 API-16,belongs_to,S4,06-契约/sales.yaml#API-16
 API-17,belongs_to,F3,06-契约/finance.yaml#API-17
 API-18,belongs_to,F4,06-契约/finance.yaml#API-18
-G1,depends_on,I1,03-设计/edges.csv#库存入库
 G1,depends_on,P3,03-设计/edges.csv#供应商目录
 G1,depends_on,P4,03-设计/edges.csv#采购到货
 I04,constrains,F3,02-决策/rules.csv#I04
@@ -172,3 +171,19 @@ V12,constrains,API-04,02-决策/rules.csv#V12
 V12,constrains,API-05,02-决策/rules.csv#V12
 V12,constrains,API-06,02-决策/rules.csv#V12
 V12,constrains,API-08,02-决策/rules.csv#V12
+P4,depends_on,P3,03-设计/edges.csv#校验供应商目录
+V05,constrains,API-07,02-决策/rules.csv#V05
+V13,constrains,inventory,02-决策/rules.csv#V13
+V13,constrains,API-09,02-决策/rules.csv#V13
+V14,constrains,inventory,02-决策/rules.csv#V14
+V14,constrains,API-01,02-决策/rules.csv#V14
+V14,constrains,API-02,02-决策/rules.csv#V14
+V14,constrains,API-03,02-决策/rules.csv#V14
+V14,constrains,API-04,02-决策/rules.csv#V14
+V14,constrains,API-09,02-决策/rules.csv#V14
+V14,constrains,API-10,02-决策/rules.csv#V14
+V15,constrains,inventory,02-决策/rules.csv#V15
+V15,constrains,API-03,02-决策/rules.csv#V15
+V15,constrains,API-04,02-决策/rules.csv#V15
+V15,constrains,API-14,02-决策/rules.csv#V15
+V15,constrains,API-15,02-决策/rules.csv#V15

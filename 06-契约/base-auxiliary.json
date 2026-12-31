@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "JMUZyuLunaGoods · 基础服务辅助接口",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "教学角色及只读代理，不标为四域合同的业务 Interface。"
   },
   "servers": [
@@ -244,6 +244,13 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{1,48}$",
             "nullable": true
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true,
+            "description": "盘点时提交的库存版本"
           }
         },
         "additionalProperties": false

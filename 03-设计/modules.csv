@@ -1,6 +1,6 @@
 module_id,domain,name,responsibility,capabilities,forbidden,data_owner,rtm
 I1,inventory,入库管理,接收到货单增加实存,入库管理 / 库存批次,订单金额,库存批次,FR-01
-I2,inventory,出库管理,预留释放及发货结算,出库管理 / 预留记录,销售价格,预留记录,FR-02
+I2,inventory,出库管理,预留释放及发货结算,出库管理 / 预留记录,决定或修改成交价,预留记录,FR-02
 I3,inventory,库存盘点,录入实盘数量,库存盘点 / 盘点差异,修订单价,盘点差异,FR-06
 I4,inventory,库存调拨,原子移动两仓余额,库存调拨 / 调拨单,扣减预留,调拨单,FR-06
 I5,inventory,安全库存预警,比较可售量与补货线,安全库存预警 / 库存视图,自动下单,库存视图,FR-05

@@ -21,13 +21,18 @@ public class AccessFilter extends OncePerRequestFilter {
         String key=r.getHeader("X-Luna-Key");
         if(key==null || !key.matches("[0-9a-f]{64}") ||
            !java.util.Arrays.asList(trust.split(",")).contains(caller+":"+key))return false;
-        if(caller.equals("gateway"))return true;
+        if(caller.equals("gateway")){
+            if(!role.equals("inventory"))return true;
+            return r.getMethod().equals("GET") || (r.getMethod().equals("POST") &&
+                    Set.of("/api/inventory/v1/count","/api/inventory/v1/transfer").contains(path));
+        }
         if(!role.equals("inventory"))return false;
         String action=path.substring("/api/inventory/v1/".length());
         return switch(caller){
             case "finance","base" -> r.getMethod().equals("GET") && (action.equals("movements") || action.startsWith("ledger/"));
-            case "procurement" -> action.equals("inbound");
-            case "sales" -> Set.of("reserve","release","outbound","movements").contains(action);
+            case "procurement" -> r.getMethod().equals("POST") && action.equals("inbound");
+            case "sales" -> r.getMethod().equals("GET") && action.equals("movements") ||
+                    r.getMethod().equals("POST") && Set.of("reserve","release","outbound").contains(action);
             default -> false;
         };
     }

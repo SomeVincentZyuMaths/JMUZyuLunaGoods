@@ -80,3 +80,6 @@ I08,Constraint,库存容量测量必须区分活跃会话和一次性请求,NFR-
 I09,Constraint,库存关键入口必须逐接口记录监测窗口内的失败与总请求量,NFR-04,05-约束/inventory-domain.csv
 V11,Constraint,stock容量验收必须记录至少500名同时在线用户的会话标识去重数,NFR-02,05-约束/inventory-service.csv
 V12,Constraint,关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标,NFR-04,05-约束/inventory-service.csv
+V13,Constraint,盘点必须携带读取时的库存版本，过期请求不得写入余额和流水,FR-06,05-约束/inventory-service.csv
+V14,Constraint,库存写入必须按动作检查字段和类型，违规请求只能返回400且不得改账,BR-03,05-约束/inventory-service.csv
+V15,Constraint,取货和取消在回执丢失后必须按原批次核对或重试,BR-03,05-约束/inventory-service.csv

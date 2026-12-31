@@ -13,7 +13,8 @@ public class StockQueryService {
     public StockQueryService(StockPort port){this.port=port;}
     public Stock stock(String sku,String wh){
         Goods.other(wh);
-        return Stock.of(Goods.find(sku),wh,port.balance(sku,wh));
+        Goods.find(sku);
+        return port.stock(sku,wh);
     }
     public List<Stock> stocks(){
         return port.snapshot().stream().sorted(java.util.Comparator.comparing(Stock::warehouse).reversed()

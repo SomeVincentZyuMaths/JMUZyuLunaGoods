@@ -32,3 +32,22 @@ requests=16 retry=true successfulResponses=16 reservations=1 available=0
 smoke OK · requests=37 (incl. load) · historical cost=16 · profit=14 · 2+6 units · offline 503
 {"blockers": 0, "major": 4, "minor": 0, "status": "PASS", "scope": "engineering", "skills": ["completeness-check", "correctness-check", "consistency-check", "effectiveness-check"]}
 ```
+
+## v1.1 评审修订复跑
+
+按顺序执行 `python -B 10-技能/ci/verify.py --record --spec` 和 `node tools/luna.mjs browser --built`。以下摘录省略启动地址、构建耗时与警告。浏览器用独立演示库，联调用空库。两者的订单与收入分开读。此轮未追加负载批次。
+
+```text
+Graph: 84 nodes 188 relations; 35 DTS edges; 23 inventory files; 18 OAS operations
+requests=16 retry=false successfulResponses=1 reservations=1 available=0
+requests=16 retry=true successfulResponses=16 reservations=1 available=0
+[INFO] Tests run: 30, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+ℹ pass 5
+smoke OK · requests=58 (incl. load) · historical cost=16 · profit=14 · 2+6 units · offline 503
+{"blockers": 0, "major": 4, "minor": 0, "status": "PASS", "scope": "engineering", "skills": ["completeness-check", "correctness-check", "consistency-check", "effectiveness-check"]}
+review count empty, stale 12 after shipment -> 409, onHand=10, countEntries=0
+review lost replies: ship + cancel recovered, orderRemaining=1, shipments=2, revenue=60, ledger=4
+review simulated finance outage: stock still visible, amount=99999999900000.01
+browser OK · 4 widths · inbound / over-reserve / reserve / ship / cancel / profit / transfer / count / ledger
+```

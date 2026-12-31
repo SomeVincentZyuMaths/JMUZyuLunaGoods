@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "JMUZyuLunaGoods · inventory",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "单行订单，操作与单号共同幂等。分批取货或取消时每次另给 requestId，重试须重用原值。网关写操作需要本地会话和 X-Luna-Client。"
   },
   "servers": [
@@ -67,6 +67,9 @@
           },
           "503": {
             "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
           }
         },
         "requestBody": {
@@ -120,11 +123,20 @@
             }
           }
         },
-        "parameters": [
+        "security": [
           {
-            "$ref": "#/components/parameters/Client"
+            "internal": [],
+            "service": []
           }
-        ]
+        ],
+        "servers": [
+          {
+            "url": "http://127.0.0.1:18701",
+            "description": "库存内部端口，示例默认值"
+          }
+        ],
+        "description": "内部服务调用，工作台访问该网关路径返回 403。外部写入经采购或销售服务。",
+        "x-caller": "procurement"
       }
     },
     "/api/inventory/v1/reserve": {
@@ -160,6 +172,9 @@
             "$ref": "#/components/responses/Failure"
           },
           "503": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "403": {
             "$ref": "#/components/responses/Failure"
           }
         },
@@ -214,11 +229,20 @@
             }
           }
         },
-        "parameters": [
+        "security": [
           {
-            "$ref": "#/components/parameters/Client"
+            "internal": [],
+            "service": []
           }
-        ]
+        ],
+        "servers": [
+          {
+            "url": "http://127.0.0.1:18701",
+            "description": "库存内部端口，示例默认值"
+          }
+        ],
+        "description": "内部服务调用，工作台访问该网关路径返回 403。外部写入经采购或销售服务。",
+        "x-caller": "sales"
       }
     },
     "/api/inventory/v1/release": {
@@ -255,6 +279,9 @@
           },
           "503": {
             "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
           }
         },
         "requestBody": {
@@ -301,11 +328,20 @@
             }
           }
         },
-        "parameters": [
+        "security": [
           {
-            "$ref": "#/components/parameters/Client"
+            "internal": [],
+            "service": []
           }
-        ]
+        ],
+        "servers": [
+          {
+            "url": "http://127.0.0.1:18701",
+            "description": "库存内部端口，示例默认值"
+          }
+        ],
+        "description": "内部服务调用，工作台访问该网关路径返回 403。外部写入经采购或销售服务。",
+        "x-caller": "sales"
       }
     },
     "/api/inventory/v1/outbound": {
@@ -342,6 +378,9 @@
           },
           "503": {
             "$ref": "#/components/responses/Failure"
+          },
+          "403": {
+            "$ref": "#/components/responses/Failure"
           }
         },
         "requestBody": {
@@ -388,11 +427,20 @@
             }
           }
         },
-        "parameters": [
+        "security": [
           {
-            "$ref": "#/components/parameters/Client"
+            "internal": [],
+            "service": []
           }
-        ]
+        ],
+        "servers": [
+          {
+            "url": "http://127.0.0.1:18701",
+            "description": "库存内部端口，示例默认值"
+          }
+        ],
+        "description": "内部服务调用，工作台访问该网关路径返回 403。外部写入经采购或销售服务。",
+        "x-caller": "sales"
       }
     },
     "/api/inventory/v1/stock/{sku}": {
@@ -668,14 +716,21 @@
                   "quantity": {
                     "type": "integer",
                     "minimum": 0,
-                    "maximum": 1000000
+                    "maximum": 1000000000
+                  },
+                  "expectedVersion": {
+                    "type": "integer",
+                    "format": "int64",
+                    "minimum": 0,
+                    "description": "读取账面数时的库存版本，版本变化拒绝入账"
                   }
                 },
                 "required": [
                   "documentNo",
                   "sku",
                   "warehouse",
-                  "quantity"
+                  "quantity",
+                  "expectedVersion"
                 ],
                 "additionalProperties": false
               }
@@ -686,7 +741,8 @@
           {
             "$ref": "#/components/parameters/Client"
           }
-        ]
+        ],
+        "description": "实盘量含预留，版本过期返回 409。重试同一笔已成功的盘点时使用原单号、原版本和原数量。"
       }
     },
     "/api/inventory/v1/transfer": {
@@ -906,6 +962,13 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{1,48}$",
             "nullable": true
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true,
+            "description": "盘点时提交的库存版本"
           }
         },
         "additionalProperties": false
@@ -995,7 +1058,8 @@
           "category",
           "onHand",
           "reserved",
-          "value"
+          "value",
+          "version"
         ],
         "properties": {
           "sku": {
@@ -1033,6 +1097,12 @@
           "value": {
             "type": "number",
             "multipleOf": 0.01
+          },
+          "version": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "description": "当前商品在指定仓库的库存版本，每笔变动后递增"
           }
         },
         "additionalProperties": false

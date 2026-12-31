@@ -15,19 +15,23 @@ import org.springframework.stereotype.Service;
 @Profile("gateway")
 public class GatewayService {
     private final InternalClient client;
-    private final List<Pattern> routes;
+    private record Route(Pattern pattern,boolean external){}
+    private final List<Route> routes;
     private final ObjectMapper mapper;
     public GatewayService(InternalClient client,ObjectMapper mapper) throws java.io.IOException {
         this.client=client;this.mapper=mapper;
         routes=new ClassPathResource("gateway-routes.csv").getContentAsString(StandardCharsets.UTF_8)
             .lines().skip(1).filter(s->!s.isBlank()).map(s->s.split(","))
-            .map(cols->Pattern.compile(cols[0]+" "+cols[1].replace("{sku}","[A-Za-z0-9_-]{1,48}")
-                .replace("{documentNo}","[A-Za-z0-9_-]{1,48}"))).toList();
+            .map(cols->new Route(Pattern.compile(cols[0]+" "+cols[1].replace("{sku}","[A-Za-z0-9_-]{1,48}")
+                .replace("{documentNo}","[A-Za-z0-9_-]{1,48}")),
+                    Arrays.asList(cols[4].split("/")).contains("session"))).toList();
     }
     public byte[] forward(String method,String path,String query,byte[] body,boolean bot){
         Problem.require(path.matches("/api/(inventory|procurement|sales|finance|base)/v1/[a-z]+(/[a-zA-Z0-9_-]{1,48})?"),"无效路由或版本");
         Problem.require(query==null || query.matches("warehouse=(MAIN|BOOTH)"),"不支持的查询");
-        if(routes.stream().noneMatch(p->p.matcher(method+" "+path).matches()))throw new Problem(404,"路由未开放");
+        var route=routes.stream().filter(r->r.pattern().matcher(method+" "+path).matches()).findFirst()
+            .orElseThrow(()->new Problem(404,"路由未开放"));
+        if(!route.external())throw new Problem(403,"库存内部操作请通过采购或销售入口办理");
         boolean write="POST".equals(method);
         Problem.require(!write || (body!=null && body.length<16384),"无效请求体");
         byte[] result=client.call(path+(query==null?"":"?"+query),write?body:null);

@@ -156,7 +156,8 @@
         "FR-06",
         "G07",
         "V03",
-        "V07"
+        "V07",
+        "V13"
       ]
     },
     {
@@ -387,6 +388,20 @@
       ]
     },
     {
+      "name": "CommandInput",
+      "kind": "class",
+      "package": "com.erp.inventory.presentation",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/CommandInput.java",
+      "trace": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-06",
+        "V14"
+      ]
+    },
+    {
       "name": "InventoryController",
       "kind": "class",
       "package": "com.erp.inventory.presentation",
@@ -593,6 +608,21 @@
       "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/Showcase.java"
     },
     {
+      "owner": "CommandInput",
+      "target": "com.erp.inventory.domain.Action",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/CommandInput.java"
+    },
+    {
+      "owner": "CommandInput",
+      "target": "com.erp.inventory.domain.Command",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/CommandInput.java"
+    },
+    {
+      "owner": "CommandInput",
+      "target": "com.erp.common.Problem.require",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/CommandInput.java"
+    },
+    {
       "owner": "InventoryController",
       "target": "com.erp.common.ApiPath",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java"
@@ -672,70 +702,70 @@
       "path": "/api/inventory/v1/inbound",
       "annotation": "/api/inventory/v1/inbound",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 20
+      "line": 21
     },
     {
       "method": "POST",
       "path": "/api/inventory/v1/reserve",
       "annotation": "/api/inventory/v1/reserve",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 27
+      "line": 28
     },
     {
       "method": "POST",
       "path": "/api/inventory/v1/release",
       "annotation": "/api/inventory/v1/release",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 34
+      "line": 35
     },
     {
       "method": "POST",
       "path": "/api/inventory/v1/outbound",
       "annotation": "/api/inventory/v1/outbound",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 41
+      "line": 42
     },
     {
       "method": "GET",
       "path": "/api/inventory/v1/stock/{sku}",
       "annotation": "/api/inventory/v1/stock/{sku}",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 48
+      "line": 49
     },
     {
       "method": "GET",
       "path": "/api/inventory/v1/ledger/{documentNo}",
       "annotation": "/api/inventory/v1/ledger/{documentNo}",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 55
+      "line": 56
     },
     {
       "method": "GET",
       "path": "/api/inventory/v1/stocks",
       "annotation": "/api/inventory/v1/stocks",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 62
+      "line": 63
     },
     {
       "method": "GET",
       "path": "/api/inventory/v1/movements",
       "annotation": "/api/inventory/v1/movements",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 69
+      "line": 70
     },
     {
       "method": "POST",
       "path": "/api/inventory/v1/count",
       "annotation": "/api/inventory/v1/count",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 76
+      "line": 77
     },
     {
       "method": "POST",
       "path": "/api/inventory/v1/transfer",
       "annotation": "/api/inventory/v1/transfer",
       "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
-      "line": 83
+      "line": 84
     },
     {
       "method": "GET",
@@ -788,7 +818,7 @@
     },
     {
       "file": "07-代码/src/main/java/com/erp/common/Rows.java",
-      "line": 12,
+      "line": 13,
       "expression": "public static List<Entry> movements(InternalClient client){return List.of(client.read(\"movements\",Entry[].class));}"
     },
     {
@@ -803,7 +833,7 @@
     },
     {
       "file": "07-代码/src/main/java/com/erp/gateway/GatewayService.java",
-      "line": 33,
+      "line": 37,
       "expression": "byte[] result=client.call(path+(query==null?\"\":\"?\"+query),write?body:null);"
     },
     {

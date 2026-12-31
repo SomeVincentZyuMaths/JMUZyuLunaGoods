@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 public class FinanceService {
     private final InternalClient client;
     public FinanceService(InternalClient client){this.client=client;}
-    public record Report(int shipments,int units,BigDecimal revenue,BigDecimal cost,BigDecimal profit,BigDecimal purchases){}
+    public record Report(int shipments,long units,BigDecimal revenue,BigDecimal cost,BigDecimal profit,BigDecimal purchases){}
     public Report cost(String doc){
         Problem.require(doc.matches("[A-Za-z0-9_-]{1,48}"),"无效单号");
         var result=summarize(List.of(client.read("ledger/"+doc,Entry[].class)));
@@ -24,7 +24,8 @@ public class FinanceService {
     // RTM: FR-07 — aggregate the historical allocation, never the current cost.
     public static Report summarize(List<Entry> rows){
         BigDecimal revenue=BigDecimal.ZERO,cost=BigDecimal.ZERO,purchases=BigDecimal.ZERO;
-        int n=0,units=0;
+        int n=0;
+        long units=0L;
         for(Entry item:rows){
             if("INBOUND".equals(item.action()))purchases=purchases.add(item.cost());
             if(!"OUTBOUND".equals(item.action()))continue;

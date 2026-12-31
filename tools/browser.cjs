@@ -5,7 +5,8 @@ const { join } = require('node:path')
 // Invoked only with a new, isolated showcase database by luna.mjs.
 module.exports = async function verifyBrowser(url, workspace) {
   const browser=await chromium.launch({executablePath:process.env.LUNA_CHROME||undefined})
-  const page=await browser.newPage({viewport:{width:1440,height:980},locale:'zh-CN'})
+  const context=await browser.newContext({viewport:{width:1440,height:980},locale:'zh-CN'})
+  const page=await context.newPage()
   const errors=[]
   page.on('pageerror',e=>errors.push(e.message))
   page.setDefaultTimeout(7000)
@@ -71,6 +72,92 @@ module.exports = async function verifyBrowser(url, workspace) {
     await button('出入库流水').click()
     await page.getByPlaceholder('搜索单号、商品或渠道').fill('BROWSER-SO')
     assert.equal(await page.locator('tbody tr').count(),3)
+    // Two pages share a test session. A stale count must not undo the other page's shipment.
+    await page.setViewportSize({width:1440,height:940})
+    const base='/api/inventory/v1/'
+    const read=async path=>{
+      const response=await page.request.get(url+path)
+      assert.equal(response.status(),200)
+      return response.json()
+    }
+    const stock=()=>read(base+'stock/GFX-001')
+    const history=()=>read(base+'ledger/REVIEW')
+    const heldBefore=(await stock()).reserved
+    const order={documentNo:'REVIEW',warehouse:'MAIN',sku:'GFX-001',quantity:6,unitPrice:15,channel:'展会现场'}
+    assert.equal((await page.request.post(url+'/api/sales/v1/orders',{data:order,headers:{'X-Luna-Client':'console'}})).status(),200)
+    await page.reload()
+    await page.locator('.kpi').waitFor()
+    await button('库存盘点').click()
+    const amount=modal.getByLabel(/实盘总数/)
+    assert.equal(await amount.inputValue(),'')
+    await amount.fill('12')
+    const countDoc=await input('单据编号').inputValue()
+    const second=await page.context().newPage()
+    await second.goto(url)
+    await second.locator('.kpi').waitFor()
+    await second.locator('nav').getByText('销售订单').click()
+    const checkout=second.locator('tbody tr').filter({hasText:'REVIEW'})
+    const box=second.locator('dialog[open]')
+    const start=async(label,quantity)=>{
+      await button(label,checkout).click()
+      await box.getByLabel('数量（件）').fill(String(quantity))
+    }
+    await start('取货',2)
+    await button('确认取货出库',box).click()
+    await box.waitFor({state:'hidden'})
+    await second.waitForSelector('header button[title="刷新数据"]:enabled')
+    assert.equal((await stock()).onHand,10)
+    const conflict=page.waitForResponse(r=>r.url().endsWith('/count')&&r.status()===409)
+    await button('确认库存盘点',modal).click()
+    await conflict
+    await modal.getByText(/重新清点/).waitFor()
+    assert.equal((await stock()).onHand,10)
+    assert.equal((await read(base+'ledger/'+countDoc)).length,0)
+    await modal.screenshot({path:join(workspace,'count-rejected.png')})
+    console.log('review count empty, stale 12 after shipment -> 409, onHand=10, countEntries=0')
+    await button('关闭',modal).click()
+    for(const [label,title,op,n] of [['取货','取货出库','ship',2],['取消','取消预留','cancel',1]]){
+      await second.route(url+'/api/sales/v1/'+op,async route=>{
+        const result=await route.fetch()
+        assert.equal(result.status(),200)
+        await route.abort('failed')
+      },{times:1})
+      await start(label,n)
+      await button('确认'+title,box).click()
+      await box.locator('.error').waitFor()
+      await button('关闭',box).click()
+      const before=await history()
+      if(op==='ship')await button(label,checkout).click()
+      else {
+        await second.reload()
+        await second.locator('.kpi').waitFor()
+        await button('核对原批次',second).click()
+      }
+      assert.equal(await box.getByLabel('数量（件）').inputValue(),String(n))
+      await button('核对并恢复原批次',box).click()
+      await box.getByText('单据流水',{exact:true}).waitFor()
+      assert.deepEqual(await history(),before)
+      if(op==='ship')await box.screenshot({path:join(workspace,'batch-restored.png')})
+      await button('关闭',box).click()
+    }
+    assert.equal((await stock()).reserved,heldBefore+1)
+    const projected=(await read('/api/sales/v1/orders')).find(o=>o.command.documentNo==='REVIEW')
+    assert.deepEqual([projected.remaining,projected.shipped,projected.cancelled],[1,4,1])
+    assert.equal((await history()).length,4)
+    assert.equal((await read('/api/finance/v1/cost/REVIEW')).revenue,60)
+    console.log('review lost replies: ship + cancel recovered, orderRemaining=1, shipments=2, revenue=60, ledger=4')
+    await second.close()
+    const finance=url+'/api/finance/v1/summary'
+    await page.route(finance,route=>route.fulfill({status:503,json:{message:'offline'}}),{times:1})
+    await page.reload()
+    await page.locator('.kpi').waitFor()
+    await button('财务报表').click()
+    await page.getByText(/财务服务暂不可用/).waitFor()
+    await page.route(finance,route=>route.fulfill({status:200,contentType:'application/json',
+      body:'{"shipments":1,"units":1,"revenue":99999999900000.01,"profit":1,"purchases":0,"cost":0}'}),{times:1})
+    await button('刷新数据').click()
+    await page.getByText('¥99,999,999,900,000.01',{exact:true}).waitFor()
+    console.log('review simulated finance outage: stock still visible, amount=99999999900000.01')
     assert.deepEqual(errors,[])
     console.log('browser OK · 4 widths · inbound / over-reserve / reserve / ship / cancel / profit / transfer / count / ledger')
   }catch(e){

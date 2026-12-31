@@ -24,10 +24,11 @@ public class JdbcStockPort implements StockPort {
         db.update("merge into write_lock key(id) values(1)");
         db.execute("create table if not exists balances(sku varchar(40), wh varchar(12), units int check(units>=0),"+
             "held int check(held>=0 and held<=units), amount decimal(24,2) check(amount>=0), primary key(sku,wh))");
+        db.execute("alter table balances add column if not exists revision bigint default 0 not null");
         db.execute("create table if not exists entries(id bigint generated always as identity primary key,"+
             "doc varchar(48),kind varchar(12),subid varchar(49),payload clob,unique(doc,kind,subid))");
         for(Goods g:Goods.ALL) for(String wh:List.of("MAIN","BOOTH")){
-            db.update("insert into balances select ?,?,0,0,0 where not exists (select 1 from balances where sku=? and wh=?)",
+            db.update("insert into balances(sku,wh,units,held,amount) select ?,?,0,0,0 where not exists (select 1 from balances where sku=? and wh=?)",
                 g.sku(),wh,g.sku(),wh);
         }
     }
@@ -38,13 +39,15 @@ public class JdbcStockPort implements StockPort {
             return work.get();
         });
     }
-    public Balance balance(String sku,String wh){
-        return db.queryForObject("select units,held,amount from balances where sku=? and wh=?",
-            (r,i)->new Balance(r.getInt(1),r.getInt(2),r.getBigDecimal(3)),sku,wh);
+    private static final String STOCK_SQL="select sku,wh,units,held,amount,revision from balances";
+    private static final org.springframework.jdbc.core.RowMapper<Stock> STOCK_ROW=(r,i)->
+        Stock.of(Goods.find(r.getString(1)),r.getString(2),
+            new Balance(r.getInt(3),r.getInt(4),r.getBigDecimal(5)),r.getLong(6));
+    public Stock stock(String sku,String wh){
+        return db.queryForObject(STOCK_SQL+" where sku=? and wh=?",STOCK_ROW,sku,wh);
     }
     public List<Stock> snapshot(){
-        return db.query("select sku,wh,units,held,amount from balances",(r,i)->
-            Stock.of(Goods.find(r.getString(1)),r.getString(2),new Balance(r.getInt(3),r.getInt(4),r.getBigDecimal(5))));
+        return db.query(STOCK_SQL,STOCK_ROW);
     }
     public List<Movement> history(String doc){
         String filter=doc==null?"":"where doc=?";
@@ -55,7 +58,7 @@ public class JdbcStockPort implements StockPort {
     public void append(Movement m){
         Command c=m.command();
         var b=m.after();
-        if(db.update("update balances set units=?,held=?,amount=? where sku=? and wh=?",
+        if(db.update("update balances set revision=revision+1,units=?,held=?,amount=? where sku=? and wh=?",
             b.onHand(),b.reserved(),b.value(),c.sku(),c.warehouse())!=1) throw new IllegalStateException();
         db.update("insert into entries(doc,kind,subid,payload) values(?,?,?,?)",
                 c.documentNo(),m.action().name(),c.requestId()==null?"":c.requestId(),codec.encode(m));

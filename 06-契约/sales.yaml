@@ -2,7 +2,7 @@
   "openapi": "3.0.3",
   "info": {
     "title": "JMUZyuLunaGoods · sales",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "description": "单行订单，操作与单号共同幂等。分批取货或取消时每次另给 requestId，重试须重用原值。网关写操作需要本地会话和 X-Luna-Client。"
   },
   "servers": [
@@ -464,6 +464,13 @@
             "type": "string",
             "pattern": "^[A-Za-z0-9_-]{1,48}$",
             "nullable": true
+          },
+          "expectedVersion": {
+            "type": "integer",
+            "format": "int64",
+            "minimum": 0,
+            "nullable": true,
+            "description": "盘点时提交的库存版本"
           }
         },
         "additionalProperties": false

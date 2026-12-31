@@ -29,6 +29,13 @@ export function apply(ctx:Context, cfg:Config){
     if(!Array.isArray(rows)||!rows.every(row=>row && typeof row.sku==='string' && typeof row.name==='string'
       && Object.hasOwn(location,row.warehouse) && Number.isInteger(row.available) && typeof row.low==='boolean'
       && Number.isInteger(row.threshold)))throw Error('库存结构异常')
+    // FR-05: a partial or inconsistent snapshot must never clear the last known alarms.
+    const keys=new Set(rows.map(row=>row.warehouse+'/'+row.sku))
+    const catalog=['JMU-001','JMU-002','JMU-003','LUN-001','GFX-001','JMU-004']
+    if(keys.size!==rows.length||rows.length!==catalog.length*2||
+      rows.some(r=>!catalog.includes(r.sku)||!r.name.trim()||r.available<0||r.threshold<0||
+        !Number.isSafeInteger(r.available)||!Number.isSafeInteger(r.threshold)||r.low!==(r.available<=r.threshold)))
+      throw Error('库存快照不完整')
     return rows
   }
   const offline='暂时无法读取库存，请联系店员检查网关和只读凭据。'

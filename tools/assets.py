@@ -1,4 +1,4 @@
-"""Verify reviewed assets and build a local discussion bundle. Requires Python 3.10+."""
+"""Verify reviewed assets and build a local submission archive. Requires Python 3.10+."""
 from __future__ import annotations
 import argparse
 import hashlib
@@ -11,7 +11,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "v1.0"
+VERSION = "v1.1"
 MANIFEST = "11-资产/manifest.json"
 BINARY = (".png", ".jpg", ".webp", ".docx", ".pdf")
 PRIVATE = re.compile(r"(?i)(^|/)(?:download|runtime|private|outputs|submission|\.local|\.env[^/]*|node_modules|target|\.git|个人定稿|私人记录)(?:/|$)|\.(?:pem|key|dpapi|pfx|zip|docx|pdf|db|bak|zstd|jsonl|log|jar|class|pid|rar|7z)$")
@@ -72,39 +72,60 @@ def encode(obj):
 
 
 def assemble(files):
+    """Build only from reviewed Git files plus an explicit set of local materials."""
     require((ROOT/".git").exists() and not git("status","--porcelain","--untracked-files=no").strip(),
             "commit the reviewed project before making a local bundle")
-    files[MANIFEST]=data(MANIFEST)
-    for local,archived in [
-        ("论文版本/讨论稿-v1.md","12-论文/历史/讨论稿-v1.md"),
-        ("进销存论文-讨论稿-v2.docx","12-论文/进销存论文-讨论稿-v2.docx"),
-        ("进销存论文-讨论稿-v2.pdf","12-论文/进销存论文-讨论稿-v2.pdf"),
-        ("架构决策记录.docx","02-决策/架构决策记录.docx"),
-        ("架构决策记录.pdf","02-决策/架构决策记录.pdf"),
-    ]:
-        files[archived]=data("outputs/"+local,private=True)
+    folder=ROOT/"outputs"/("交付版-"+VERSION)
+    require(folder.is_dir() and folder.resolve().is_relative_to(ROOT) and not folder.is_symlink(), "invalid local folder")
+    docs=list(folder.glob("*-进销存论文.docx"))
+    require(len(docs)==1, "expected one named paper")
+    stem=docs[0].stem
+    match=re.fullmatch(r"([0-9]{6,24})-([^\s.\\/:*?\"<>|_-]{1,40})-进销存论文",stem)
+    require(match,"check paper filename")
+    prefix="_".join(match.groups())+"_进销存项目"
+    base=folder.relative_to(ROOT).as_posix()+"/"
+    additions={
+        "outputs/论文版本/讨论稿-v1.md":"12-论文/历史/讨论稿-v1.md",
+        "outputs/AI模拟评审/证据/运行摘录.txt":"13-过程/模拟评审/基线观察.txt",
+    }
+    for ext in (".docx",".pdf"):
+        additions[base+stem+ext]="12-论文/"+stem+ext
+        additions[base+"架构决策记录"+ext]="02-决策/架构决策记录"+ext
+        additions["outputs/进销存论文-讨论稿-v2"+ext]="12-论文/历史/讨论稿-v2"+ext
+    for png in ("R11-before.png","R11-after.png","R12-error.png","R12-ledger.png"):
+        additions["outputs/AI模拟评审/证据/"+png]="13-过程/模拟评审/修订前/"+png
+    for png in ("count-rejected.png","batch-restored.png"):
+        additions[base+"复测证据/"+png]="13-过程/模拟评审/修订后/"+png
+    for local,archived in additions.items():
+        files[archived]=data(local,private=True)
     history=git("log","--date=short","--pretty=format:%h %ad %s","HEAD").decode()
     head=git("rev-parse","HEAD").decode().strip()
+    tag=git("rev-parse","v1.0^{}").decode().strip()
     require(not SECRET.search(history.encode()), "sensitive history")
-    files["13-过程/Git版本记录.txt"]=(VERSION+" 工程基线\nHEAD "+head+"\n"+history+"\n").encode()
-    files["提交前须知.txt"]=("这是仅供本机复核的讨论包。请本人完成两项架构仲裁、图谱人工审核、同伴互评、自评和论文重写。\n"
-        "再检查封面、文件名、论文两个格式和所有校验。不得将本包直接提交或公开。\n").encode()
+    files["13-过程/Git版本记录.txt"]=(VERSION+" 工程基线\nHEAD "+head+"\nv1.0 "+tag+"\n\n"+history+"\n").encode()
+    review="13-过程/review-log.md"
+    if (folder/"review-log.md").is_file():
+        files[review]=data(base+"review-log.md",private=True)
+        files[MANIFEST]=encode(describe({n:files[n] for n in names()}))
+    else:
+        files[MANIFEST]=data(MANIFEST)
     files["11-资产/bundle.json"]=encode(describe(files))
-    prefix="JMUZyuLunaGoods_预交付/"
     buffer=io.BytesIO()
     with zipfile.ZipFile(buffer,"w",zipfile.ZIP_DEFLATED,compresslevel=7) as z:
         for name,raw in sorted(files.items()):
-            z.writestr(prefix+name,raw)
+            z.writestr(prefix+"/"+name,raw)
     with zipfile.ZipFile(buffer) as z:
         require(z.testzip() is None and len(z.namelist())==len(files) and
-                all(z.read(prefix+n)==b for n,b in files.items()), "zip integrity failure")
-    target=ROOT/"outputs"/f"JMUZyuLunaGoods_预交付-{head[:7]}.zip"
-    require(not target.is_symlink() and target.parent.resolve().is_relative_to(ROOT), "invalid output directory")
+                all(z.read(prefix+"/"+n)==b for n,b in files.items()), "zip integrity failure")
+    target=folder/(prefix+".zip")
     if target.exists():
-        sys.exit("bundle exists, keep the existing archive or move it before rebuilding")
+        from datetime import datetime
+        sub=folder/datetime.now().strftime("更新-%Y%m%d-%H%M%S")
+        sub.mkdir()
+        target=sub/target.name
     with target.open("xb") as out:
         out.write(buffer.getvalue())
-    print(target.name,len(files),"entries",digest(buffer.getvalue()))
+    print(target.relative_to(ROOT),len(files),"entries",digest(buffer.getvalue()))
 
 
 def main():

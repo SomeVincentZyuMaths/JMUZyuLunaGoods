@@ -11,3 +11,6 @@ V09,inventory-service,inventory-service,单机负载实验,查询目标必须在
 V10,inventory-service,inventory-service,检查事件字段,事件必须包含单号与操作者,commitPayloadOnlyOnce 与 ledgerReconcilesBalances,01-需求/SRS.md#BR-04
 V11,inventory-service,inventory-service,在线容量,stock容量验收必须记录至少500名同时在线用户的会话标识去重数,检查 load.md 是否包含独立会话去重结果,01-需求/SRS.md#NFR-02
 V12,inventory-service,inventory-service,可用性,关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标,对照 load.md 统计超时和5xx，smoke 只作失效对照,01-需求/SRS.md#NFR-04
+V13,inventory-service,inventory-service,盘点版本,盘点必须携带读取时的库存版本，过期请求不得写入余额和流水,staleCountAndReplay 与 browser,01-需求/SRS.md#FR-06
+V14,inventory-service,inventory-service,按操作校验字段,库存写入必须按动作检查字段和类型，违规请求只能返回400且不得改账,strictWireFields 与 smoke,01-需求/SRS.md#BR-03
+V15,inventory-service,inventory-service,不确定结果恢复,取货和取消在回执丢失后必须按原批次核对或重试,browser 丢回执与 partialShipmentIds,01-需求/SRS.md#BR-03
