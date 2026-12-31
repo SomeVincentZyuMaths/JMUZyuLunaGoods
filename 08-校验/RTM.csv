@@ -1,12 +1,12 @@
 requirement,component,modules,constraints,api,code,tests,status
 FR-01,procurement inventory,P1 P2 P3 P4 I1,G01 G02 I01 I03 V01 V08,API-01 API-11 API-12,PurchaseService InventoryService,refuseInvalid smoke,已实现到货及供应商目录桩；采购单生命周期与审批仅设计
 FR-02,sales inventory,S1 S3 I2,G07 I02 V03 V07,API-02 API-13,SalesService ReservationPolicy InventoryService,duplicateReserve lastItem simultaneousRetries,已实现预留与渠道选择；客户档案仅设计
-FR-03,sales inventory,S1 I2,G07 I02 V04 V07,API-03 API-14,SalesService ReservationPolicy ReplayPolicy,noOverRelease partialReleaseIds,已实现按单部分释放
-FR-04,sales inventory,S2 I2,G04 G07 I01 V02 V07 V08,API-04 API-15,InventoryPolicy SalesService,shipReplay cannotBorrowOrder partialShipmentIds,已实现按单部分出库
-FR-05,inventory sales,I2 I5 S4,G05 G06 I05 V05 V06 V10,API-05 API-06 API-07 API-08 API-16,StockQueryService LowStockObserver SalesService,alarmAfterCommit ledgerReconcilesBalances smoke,已实现库存视图与订单投影
+FR-03,sales inventory,S1 I2,G07 I02 V04 V07,API-03 API-14,SalesService ReservationPolicy ReplayPolicy,noOverRelease partialReleaseIds cancelAfterPickup,已实现按单部分释放
+FR-04,sales inventory,S2 I2,G04 G07 I01 V02 V07 V08,API-04 API-15,InventoryPolicy SalesService,shipReplay cannotBorrowOrder cannotSpendAnotherReservation partialShipmentIds,已实现按单部分出库
+FR-05,inventory sales,I2 I5 S4,G05 G06 I05 V05 V06 V10,API-05 API-06 API-07 API-08 API-16,StockQueryService LowStockObserver SalesService,alarmAfterCommit commitPayloadOnlyOnce ledgerReconcilesBalances smoke,已实现库存视图与订单投影
 FR-06,inventory,I3 I4,G01 I01 I06 V06,API-09 API-10,JdbcStockPort InventoryPolicy,transferPreservesBoth transferCannotSpendHeld rollbackBothSides countNeedsExplicitQuantity countProtectsReservations,已实现双仓互拨与盘点
-FR-07,finance inventory,F1 F2 F3 F4 I2,G02 G04 I04 V06 V08,API-06 API-08 API-17 API-18,FinanceService InternalClient,snapshotCost roundingExhaustsCost smoke,已实现历史成本及毛利；应收应付账龄与核销仅设计
-FR-08,gateway base,G1 G2 G3 B1 B2 B3,G02 G03 G08,API-05 API-07 API-08,AccessFilter GatewayService BaseService,smoke browser koishi,已实现路由及审计视图；用户角色为演示桩
+FR-07,finance inventory,F1 F2 F3 F4 I2,G02 G04 I04 V06 V08,API-06 API-08 API-17 API-18,FinanceService InternalClient,snapshotCost roundingExhaustsCost smoke,已实现历史成本及毛利；F1应收账款与F2应付账款均仅设计
+FR-08,gateway base,G1 G2 G3 B1 B2 B3,G02 G03 G08,API-05 API-07 API-08 AUX-B2 AUX-B3,AccessFilter GatewayService BaseService,smoke browser koishi,已实现路由及审计视图；用户角色为演示桩
 NFR-01,inventory gateway,I5 G1,V09,API-05,StockQueryService GatewayService,load,部分满足；首轮存在超时目标样本
 NFR-02,inventory gateway,I5 G1,V09,API-05,StockQueryService GatewayService,load,未验证500在线用户
 NFR-03,inventory base,I2 B3,G05 V06 V10,API-06 API-08,JdbcStockPort BaseService,ledgerReconcilesBalances,仅追加已实现；未验证12个月

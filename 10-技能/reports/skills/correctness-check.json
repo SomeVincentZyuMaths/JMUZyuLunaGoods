@@ -1,0 +1,9 @@
+{
+  "skill": "correctness-check",
+  "engine": "deterministic",
+  "checks": 135,
+  "findings": [],
+  "blockers": 0,
+  "major": 0,
+  "minor": 0
+}

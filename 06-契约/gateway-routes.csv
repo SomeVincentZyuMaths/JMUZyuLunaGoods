@@ -3,9 +3,9 @@ POST,/api/inventory/v1/inbound,inventory,v1,session/internal,write
 POST,/api/inventory/v1/reserve,inventory,v1,session/internal,write
 POST,/api/inventory/v1/release,inventory,v1,session/internal,write
 POST,/api/inventory/v1/outbound,inventory,v1,session/internal,write
-GET,/api/inventory/v1/stock/{sku},inventory,v1,session/internal,read
+GET,/api/inventory/v1/stock/{sku},inventory,v1,session/internal/bot,read
 GET,/api/inventory/v1/ledger/{documentNo},inventory,v1,session/internal,read
-GET,/api/inventory/v1/stocks,inventory,v1,session/internal,read
+GET,/api/inventory/v1/stocks,inventory,v1,session/internal/bot,read
 GET,/api/inventory/v1/movements,inventory,v1,session/internal,read
 POST,/api/inventory/v1/count,inventory,v1,session/internal,write
 POST,/api/inventory/v1/transfer,inventory,v1,session/internal,write

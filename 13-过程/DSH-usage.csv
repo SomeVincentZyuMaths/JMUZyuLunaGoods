@@ -1,0 +1,7 @@
+role,status,model_responses,inputTokens,outputTokens,cacheReadTokens,totalTokens,compaction_events,tools,tool_errors
+销售域只读审查,completed,2,5282,4849,3584,13715,0,read read,0
+财务域只读审查,completed,2,5225,2960,3840,12025,0,read read,0
+网关域只读审查,completed,2,5155,4189,3840,13184,0,read read,0
+库存域只读审查,completed,2,5393,4995,3584,13972,0,read read,0
+采购域只读审查,completed,3,5611,10792,19200,35603,0,read read send_message,0
+parent,completed,9,7154,6221,57088,70463,0,subagent subagent subagent subagent subagent read read wait_agent wait_agent,0

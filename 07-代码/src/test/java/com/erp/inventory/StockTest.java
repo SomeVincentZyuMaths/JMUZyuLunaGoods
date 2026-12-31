@@ -11,6 +11,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.context.annotation.Import;
+import org.springframework.transaction.event.TransactionalEventListener;
 import java.math.BigDecimal;
 import java.util.*;
 import java.util.concurrent.*;
@@ -18,7 +20,13 @@ import static org.junit.jupiter.api.Assertions.*;
 import static com.erp.inventory.domain.Action.*;
 
 @SpringBootTest(properties={"spring.profiles.active=inventory","luna.key=test-only","luna.db=mem:luna","luna.demo=false"})
+@Import(StockTest.CommitProbe.class)
 class StockTest {
+    static class CommitProbe {
+        final List<Movement> seen=new CopyOnWriteArrayList<>();
+        @TransactionalEventListener public void committed(Movement movement){seen.add(movement);}
+    }
+    @Autowired CommitProbe probe;
     @Autowired InventoryService inv;
     @Autowired StockQueryService query;
     @Autowired LowStockObserver observer;
@@ -26,6 +34,7 @@ class StockTest {
     @Autowired ObjectMapper mapper;
     String sku="JMU-001";
     @BeforeEach void reset(){
+        probe.seen.clear();
         db.update("delete from entries");
         db.update("update balances set units=0,held=0,amount=0");
     }
@@ -51,6 +60,17 @@ class StockTest {
     @Test void cannotBorrowOrder(){
         run(INBOUND,"in",5);run(RESERVE,"a",2);
         assertThrows(Problem.class,()->run(OUTBOUND,"b",1));assertEquals(5,s().onHand());
+    }
+    @Test void cannotSpendAnotherReservation(){
+        run(INBOUND,"in",8);run(RESERVE,"a",2);run(RESERVE,"b",4);
+        run(OUTBOUND,"a",1);
+        for(Action action:List.of(OUTBOUND,RELEASE)){
+            var request=new Command("a",sku,"MAIN",2,null,null,null,"second");
+            assertEquals(409,assertThrows(Problem.class,()->inv.execute(action,request,"test")).status);
+        }
+        assertEquals(5,s().reserved());assertEquals(2,query.ledger("a").size());
+        assertEquals(1,query.ledger("b").size());
+        run(OUTBOUND,"b",4);assertEquals(1,s().reserved());
     }
     @Test void shipReplay(){
         run(INBOUND,"in",5);run(RESERVE,"a",2);run(OUTBOUND,"a",2);run(OUTBOUND,"a",2);
@@ -88,6 +108,19 @@ class StockTest {
     @Test void alarmAfterCommit(){
         long before=observer.count();run(INBOUND,"i",13);run(RESERVE,"a",1);run(RESERVE,"a",1);
         assertTrue(s().low());assertEquals(before+1,observer.count());
+    }
+    @Test void commitPayloadOnlyOnce(){
+        Movement received=run(INBOUND,"event",13);run(INBOUND,"event",13);
+        assertEquals(List.of(received),probe.seen);
+        var m=probe.seen.get(0);
+        assertEquals(sku,m.command().sku());assertEquals(13,m.command().quantity());
+        assertEquals("event",m.command().documentNo());assertEquals("test",m.operator());
+        assertNotNull(m.time());assertEquals(0,m.before().onHand());assertEquals(13,m.after().onHand());
+        long before=observer.count();
+        db.update("update balances set units=1000000000 where wh='BOOTH' and sku=?",sku);
+        assertThrows(Problem.class,()->run(TRANSFER,"fail",1));
+        assertEquals(List.of(received),probe.seen);assertEquals(before,observer.count());
+        assertEquals(13,s().onHand());
     }
     @Test void rollbackBothSides(){
         run(INBOUND,"in",10);
@@ -128,6 +161,14 @@ class StockTest {
         for(String id:List.of("a","a","b"))inv.execute(RELEASE,new Command("o",sku,"MAIN",1,null,null,null,id),"test");
         assertEquals(2,s().reserved());
         assertThrows(Problem.class,()->inv.execute(RELEASE,new Command("o",sku,"MAIN",2,null,null,null,"a"),"test"));
+    }
+    // DSH sales review: a completed pickup cannot be cancelled.
+    @Test void cancelAfterPickup(){
+        run(INBOUND,"in",5);run(RESERVE,"paid",2);
+        run(OUTBOUND,"paid",2);run(OUTBOUND,"paid",2);
+        assertEquals(409,assertThrows(Problem.class,()->run(RELEASE,"paid",1)).status);
+        assertEquals(2,query.ledger("paid").size());
+        assertEquals(3,s().available());assertEquals(0,s().reserved());
     }
     @Test void lastItem() throws Exception{race(false);}
     @Test void simultaneousRetries() throws Exception{race(true);}

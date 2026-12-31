@@ -71,7 +71,9 @@ async function serve(){
   const jar=join(workspace,'java','luna.jar')
   if(!existsSync(jar))throw Error('未找到构建产物，请先执行 node tools/luna.mjs build')
   for(const [i,role] of roles.entries()){
-    const env={...process.env,SPRING_PROFILES_ACTIVE:role,LUNA_BASE:String(port),LUNA_PORT:String(port+i),
+    const localEnv=Object.fromEntries(Object.entries(process.env).filter(([name])=>
+      /^(PATH|SYSTEMROOT|WINDIR|HOME|USERPROFILE|TMP|TEMP|TMPDIR|LANG|LC_ALL|TZ|JAVA_HOME)$/i.test(name)))
+    const env={...localEnv,SPRING_PROFILES_ACTIVE:role,LUNA_BASE:String(port),LUNA_PORT:String(port+i),
       LUNA_OUTBOUND:encode(outbound[role]),LUNA_TRUST:encode(trust[role]),LUNA_DB:role==='inventory'?db.replaceAll('\\','/'):'',LUNA_DEMO:String(demo),LUNA_BOT:role==='gateway'?bot:'',
       LUNA_STATIC:role==='gateway'?pathToFileURL(join(workspace,'web','dist')).href+'/':'classpath:/static/'}
     const child=spawn('java',['-Dhttp.maxConnections=64','-XX:+UseSerialGC','-XX:TieredStopAtLevel=1','-XX:ReservedCodeCacheSize=48m','-Xss512k','-Xms12m','-Xmx96m','-XX:ActiveProcessorCount=2','-Dfile.encoding=UTF-8','-jar',jar],{env,windowsHide:true,stdio:'inherit'})
@@ -103,4 +105,6 @@ async function serve(){
 }
 if(!['start','test','browser','build','serve'].includes(action))throw Error('支持 start / build / serve / test / browser')
 if(action!=='serve'&&!process.argv.includes('--built'))build()
-if(action!=='build')await serve()
+if(action!=='build') {
+  try { await serve() } catch(error) { stop(); throw error }
+}

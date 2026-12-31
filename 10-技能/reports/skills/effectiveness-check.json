@@ -1,0 +1,30 @@
+{
+  "skill": "effectiveness-check",
+  "engine": "deterministic",
+  "checks": 13,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "部分满足；首轮存在超时目标样本",
+      "evidence": "RTM.csv#NFR-01"
+    },
+    {
+      "severity": "Major",
+      "issue": "未验证500在线用户",
+      "evidence": "RTM.csv#NFR-02"
+    },
+    {
+      "severity": "Major",
+      "issue": "仅追加已实现；未验证12个月",
+      "evidence": "RTM.csv#NFR-03"
+    },
+    {
+      "severity": "Major",
+      "issue": "故障响应已测试；未验证99.9%可用性",
+      "evidence": "RTM.csv#NFR-04"
+    }
+  ],
+  "blockers": 0,
+  "major": 4,
+  "minor": 0
+}

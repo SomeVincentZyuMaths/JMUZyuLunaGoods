@@ -1,0 +1,9 @@
+{
+  "skill": "consistency-check",
+  "engine": "deterministic",
+  "checks": 483,
+  "findings": [],
+  "blockers": 0,
+  "major": 0,
+  "minor": 0
+}

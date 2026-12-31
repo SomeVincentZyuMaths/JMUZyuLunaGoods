@@ -17,6 +17,8 @@ export async function smoke({url,port,bot,key,disconnect}) {
   const line={documentNo:'PO-1',sku:'JMU-001',warehouse:'MAIN',quantity:6}
   const received={...line,supplier:'鹭岛工坊',unitPrice:8}
   await api(inv+'stocks',null,401,{})
+  await api(inv+'stocks',null,401,{cookie,origin:'https://foreign.invalid'})
+  await api(inv+'inbound',received,401,{cookie})
   const publicRows=await api(inv+'stocks',null,200,{authorization:'Bearer '+bot})
   assert.deepEqual(Object.keys(publicRows[0]).sort(),['available','low','name','sku','threshold','warehouse'])
   await api(inv+'inbound',received,401,{authorization:'Bearer '+bot})
@@ -24,13 +26,16 @@ export async function smoke({url,port,bot,key,disconnect}) {
   await api(inv+'inbound',received,401,{'X-Luna-Key':key,'X-Service':'gateway'},'http://127.0.0.1:'+(port+1))
   await api('finance/v1/summary',null,401,{authorization:'Bearer '+bot})
   await api(inv+'stocks',null,401,{},'http://127.0.0.1:'+(port+1))
+  await api('finance/v1/summary',line,404)
   await api('base/v1/settings')
   await api('procurement/v1/suppliers')
+  await api('procurement/v1/receive',{...received,supplier:'未注册'},400)
   await api('procurement/v1/receive',received)
   await api('procurement/v1/receive',received)
   assert.equal((await stock()).available,6)
   const order={...line,documentNo:'SO-1',quantity:3}
   const reserve={...order,unitPrice:15,channel:'展会现场'}
+  await api(sales+'orders',{...reserve,channel:'未开通'},400)
   await api(sales+'orders',reserve)
   await api(sales+'orders',{...reserve,quantity:2},409)
   assert.equal((await stock()).reserved,3)

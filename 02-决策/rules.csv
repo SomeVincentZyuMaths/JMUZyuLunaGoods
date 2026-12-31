@@ -17,7 +17,7 @@ V01,required,inbound必须校验正数与单价,inventory-service,入库参数�
 V02,required,outbound必须核对原单预留,inventory-service,取货测试,ADR-004
 V03,required,reserve必须在事务内检查可售量,inventory-service,最后一件并发测试,ADR-004
 V04,required,release必须拒绝超量释放,inventory-service,错误码409测试,ADR-004
-V05,required,stock必须返回在手及可售数量,inventory-service,查询等式验证,ADR-004
+V05,required,stock对店员必须返回在手与可售数量且机器人只能读六字段投影,inventory-service,查询等式验证,ADR-004
 V06,required,ledger必须按单号隔离并包含前后值,inventory-service,单据查询测试,ADR-004
 V07,required,幂等键异参必须返回409,inventory-service,重放冲突测试,ADR-004
 V08,required,金额必须精确到分,inventory-service,成本舍入测试,ADR-004

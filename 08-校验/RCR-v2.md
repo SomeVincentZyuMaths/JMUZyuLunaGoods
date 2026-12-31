@@ -12,3 +12,5 @@
 |07|代码工程|盘点数量使用 Integer 显式校验|countNeedsExplicitQuantity、HTTP 400|
 
 代码漂移以 03 和 07 为例。合理的契约演化是允许分次取消与发货并引入 requestId，原键无法区分两次相同数量的合法取货。见 ADR-005 与 partialShipmentIds。上述七项的未关闭 Blocker 为 0。性能与长期运行证据的限制另见 [查询实验](load.md)，人工复核尚待补充。
+
+DSH 复核后新增 AUX-B2、AUX-B3 追溯、Java 注解和辅助契约。课堂 rcr.py 仅扫描 *.yaml，因此在隔离目录保留四份业务 YAML 并将 base-auxiliary.json 原样复制为 base-auxiliary.yaml。再次运行原工具得到 34 个声明、20 个端点、0 条模块边、0 条问题，见 [补充报告](course-aux.md)。

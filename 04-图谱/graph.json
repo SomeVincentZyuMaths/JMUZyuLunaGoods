@@ -123,7 +123,7 @@
       "id": "S3",
       "type": "Component",
       "name": "客户管理",
-      "rtm": "FR-08",
+      "rtm": "FR-02",
       "source": "03-设计/modules.csv"
     },
     {
@@ -332,7 +332,7 @@
     {
       "id": "V05",
       "type": "Constraint",
-      "name": "stock必须返回在手及可售数量",
+      "name": "stock对店员必须返回在手与可售数量且机器人只能读六字段投影",
       "rtm": "FR-05",
       "source": "05-约束/inventory-service.csv"
     },
@@ -496,6 +496,20 @@
       "name": "GET /api/finance/v1/summary",
       "rtm": "FR-07",
       "source": "06-契约/finance.yaml"
+    },
+    {
+      "id": "AUX-B2",
+      "type": "Interface",
+      "name": "GET /api/base/v1/settings",
+      "rtm": "FR-08",
+      "source": "06-契约/base-auxiliary.json"
+    },
+    {
+      "id": "AUX-B3",
+      "type": "Interface",
+      "name": "GET /api/base/v1/audit",
+      "rtm": "FR-08",
+      "source": "06-契约/base-auxiliary.json"
     }
   ],
   "relations": [
@@ -1398,6 +1412,30 @@
       "type": "constrains",
       "to": "API-05",
       "evidence": "02-决策/rules.csv#V09"
+    },
+    {
+      "from": "AUX-B2",
+      "type": "belongs_to",
+      "to": "B2",
+      "evidence": "06-契约/base-auxiliary.json#AUX-B2"
+    },
+    {
+      "from": "AUX-B3",
+      "type": "belongs_to",
+      "to": "B3",
+      "evidence": "06-契约/base-auxiliary.json#AUX-B3"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "AUX-B2",
+      "evidence": "05-约束/global.csv#G03"
+    },
+    {
+      "from": "G03",
+      "type": "constrains",
+      "to": "AUX-B3",
+      "evidence": "05-约束/global.csv#G03"
     }
   ]
 }

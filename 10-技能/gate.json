@@ -1,0 +1,13 @@
+{
+  "blockers": 0,
+  "major": 4,
+  "minor": 0,
+  "status": "PASS",
+  "scope": "engineering",
+  "skills": [
+    "completeness-check",
+    "correctness-check",
+    "consistency-check",
+    "effectiveness-check"
+  ]
+}

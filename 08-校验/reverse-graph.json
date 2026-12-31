@@ -1,0 +1,840 @@
+{
+  "types": [
+    {
+      "name": "Luna",
+      "kind": "class",
+      "package": "com.erp",
+      "file": "07-代码/src/main/java/com/erp/Luna.java",
+      "trace": [
+        "FR-08"
+      ]
+    },
+    {
+      "name": "BaseController",
+      "kind": "class",
+      "package": "com.erp.base",
+      "file": "07-代码/src/main/java/com/erp/base/BaseController.java",
+      "trace": [
+        "FR-08"
+      ]
+    },
+    {
+      "name": "BaseService",
+      "kind": "class",
+      "package": "com.erp.base",
+      "file": "07-代码/src/main/java/com/erp/base/BaseService.java",
+      "trace": [
+        "FR-08",
+        "G05"
+      ]
+    },
+    {
+      "name": "AccessFilter",
+      "kind": "class",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/AccessFilter.java",
+      "trace": [
+        "FR-08",
+        "G02",
+        "G03",
+        "G08"
+      ]
+    },
+    {
+      "name": "ApiPath",
+      "kind": "@interface",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/ApiPath.java",
+      "trace": [
+        "NFR-06"
+      ]
+    },
+    {
+      "name": "Errors",
+      "kind": "class",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/Errors.java",
+      "trace": [
+        "FR-08"
+      ]
+    },
+    {
+      "name": "HealthController",
+      "kind": "class",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/HealthController.java",
+      "trace": [
+        "FR-08",
+        "NFR-04"
+      ]
+    },
+    {
+      "name": "InternalClient",
+      "kind": "class",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/InternalClient.java",
+      "trace": [
+        "FR-08",
+        "G02",
+        "G03"
+      ]
+    },
+    {
+      "name": "Problem",
+      "kind": "class",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/Problem.java",
+      "trace": [
+        "FR-03",
+        "V07"
+      ]
+    },
+    {
+      "name": "Rows",
+      "kind": "class",
+      "package": "com.erp.common",
+      "file": "07-代码/src/main/java/com/erp/common/Rows.java",
+      "trace": [
+        "FR-07",
+        "G02"
+      ]
+    },
+    {
+      "name": "FinanceController",
+      "kind": "class",
+      "package": "com.erp.finance",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceController.java",
+      "trace": [
+        "API-17",
+        "API-18",
+        "FR-07"
+      ]
+    },
+    {
+      "name": "FinanceService",
+      "kind": "class",
+      "package": "com.erp.finance",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceService.java",
+      "trace": [
+        "FR-07",
+        "G04",
+        "I04"
+      ]
+    },
+    {
+      "name": "GatewayController",
+      "kind": "class",
+      "package": "com.erp.gateway",
+      "file": "07-代码/src/main/java/com/erp/gateway/GatewayController.java",
+      "trace": [
+        "FR-08",
+        "G03"
+      ]
+    },
+    {
+      "name": "GatewayService",
+      "kind": "class",
+      "package": "com.erp.gateway",
+      "file": "07-代码/src/main/java/com/erp/gateway/GatewayService.java",
+      "trace": [
+        "FR-08",
+        "G03",
+        "G08"
+      ]
+    },
+    {
+      "name": "InventoryService",
+      "kind": "class",
+      "package": "com.erp.inventory.application",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/InventoryService.java",
+      "trace": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06",
+        "G07",
+        "V03",
+        "V07"
+      ]
+    },
+    {
+      "name": "StockPort",
+      "kind": "interface",
+      "package": "com.erp.inventory.application",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/StockPort.java",
+      "trace": [
+        "FR-05",
+        "I01"
+      ]
+    },
+    {
+      "name": "StockQueryService",
+      "kind": "class",
+      "package": "com.erp.inventory.application",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/StockQueryService.java",
+      "trace": [
+        "FR-05",
+        "V05",
+        "V06"
+      ]
+    },
+    {
+      "name": "Action",
+      "kind": "enum",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Action.java",
+      "trace": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-06"
+      ]
+    },
+    {
+      "name": "Balance",
+      "kind": "record",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Balance.java",
+      "trace": [
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-06",
+        "V08"
+      ]
+    },
+    {
+      "name": "Command",
+      "kind": "record",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Command.java",
+      "trace": [
+        "FR-01",
+        "FR-02",
+        "FR-06",
+        "G04",
+        "V07"
+      ]
+    },
+    {
+      "name": "CostPolicy",
+      "kind": "class",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/CostPolicy.java",
+      "trace": [
+        "FR-07",
+        "G04",
+        "V08"
+      ]
+    },
+    {
+      "name": "Goods",
+      "kind": "record",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Goods.java",
+      "trace": [
+        "FR-05"
+      ]
+    },
+    {
+      "name": "InventoryPolicy",
+      "kind": "class",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/InventoryPolicy.java",
+      "trace": [
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-06",
+        "FR-07",
+        "I01",
+        "V03"
+      ]
+    },
+    {
+      "name": "Movement",
+      "kind": "record",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Movement.java",
+      "trace": [
+        "FR-05",
+        "FR-07",
+        "G05",
+        "G06"
+      ]
+    },
+    {
+      "name": "ReplayPolicy",
+      "kind": "class",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/ReplayPolicy.java",
+      "trace": [
+        "FR-02",
+        "G07",
+        "V07"
+      ]
+    },
+    {
+      "name": "ReservationPolicy",
+      "kind": "class",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/ReservationPolicy.java",
+      "trace": [
+        "FR-03",
+        "FR-04",
+        "V04"
+      ]
+    },
+    {
+      "name": "Stock",
+      "kind": "record",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Stock.java",
+      "trace": [
+        "FR-05",
+        "V05"
+      ]
+    },
+    {
+      "name": "StockRules",
+      "kind": "class",
+      "package": "com.erp.inventory.domain",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/StockRules.java",
+      "trace": [
+        "BR-02",
+        "FR-02",
+        "FR-06"
+      ]
+    },
+    {
+      "name": "Database",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/Database.java",
+      "trace": [
+        "FR-05",
+        "G01"
+      ]
+    },
+    {
+      "name": "InventoryTransactionManager",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/InventoryTransactionManager.java",
+      "trace": [
+        "FR-06",
+        "I01"
+      ]
+    },
+    {
+      "name": "JdbcStockPort",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/JdbcStockPort.java",
+      "trace": [
+        "FR-05",
+        "FR-06",
+        "G01",
+        "G05",
+        "G06",
+        "I01",
+        "V03",
+        "V10"
+      ]
+    },
+    {
+      "name": "LowStockObserver",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/LowStockObserver.java",
+      "trace": [
+        "FR-05",
+        "I05"
+      ]
+    },
+    {
+      "name": "MovementCodec",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/MovementCodec.java",
+      "trace": [
+        "FR-05",
+        "V06"
+      ]
+    },
+    {
+      "name": "Showcase",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/Showcase.java",
+      "trace": [
+        "FR-01",
+        "FR-02"
+      ]
+    },
+    {
+      "name": "Transactions",
+      "kind": "class",
+      "package": "com.erp.inventory.infrastructure",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/Transactions.java",
+      "trace": [
+        "FR-06",
+        "I05"
+      ]
+    },
+    {
+      "name": "InventoryController",
+      "kind": "class",
+      "package": "com.erp.inventory.presentation",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "trace": [
+        "API-01",
+        "API-02",
+        "API-03",
+        "API-04",
+        "API-05",
+        "API-06",
+        "API-07",
+        "API-08",
+        "API-09",
+        "API-10",
+        "FR-01",
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05",
+        "FR-06"
+      ]
+    },
+    {
+      "name": "PurchaseController",
+      "kind": "class",
+      "package": "com.erp.procurement",
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseController.java",
+      "trace": [
+        "API-11",
+        "API-12",
+        "FR-01"
+      ]
+    },
+    {
+      "name": "PurchaseService",
+      "kind": "class",
+      "package": "com.erp.procurement",
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseService.java",
+      "trace": [
+        "FR-01",
+        "I03"
+      ]
+    },
+    {
+      "name": "SalesController",
+      "kind": "class",
+      "package": "com.erp.sales",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "trace": [
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05"
+      ]
+    },
+    {
+      "name": "SalesService",
+      "kind": "class",
+      "package": "com.erp.sales",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesService.java",
+      "trace": [
+        "FR-02",
+        "FR-03",
+        "FR-04",
+        "FR-05"
+      ]
+    }
+  ],
+  "imports": [
+    {
+      "owner": "BaseController",
+      "target": "com.erp.common.ApiPath",
+      "file": "07-代码/src/main/java/com/erp/base/BaseController.java"
+    },
+    {
+      "owner": "BaseService",
+      "target": "com.erp.common.InternalClient",
+      "file": "07-代码/src/main/java/com/erp/base/BaseService.java"
+    },
+    {
+      "owner": "FinanceController",
+      "target": "com.erp.common.ApiPath",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceController.java"
+    },
+    {
+      "owner": "FinanceService",
+      "target": "com.erp.common.*",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceService.java"
+    },
+    {
+      "owner": "FinanceService",
+      "target": "com.erp.common.Rows.Entry",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceService.java"
+    },
+    {
+      "owner": "GatewayService",
+      "target": "com.erp.common.*",
+      "file": "07-代码/src/main/java/com/erp/gateway/GatewayService.java"
+    },
+    {
+      "owner": "InventoryService",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/InventoryService.java"
+    },
+    {
+      "owner": "InventoryService",
+      "target": "com.erp.common.Problem.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/InventoryService.java"
+    },
+    {
+      "owner": "StockPort",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/StockPort.java"
+    },
+    {
+      "owner": "StockQueryService",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/application/StockQueryService.java"
+    },
+    {
+      "owner": "Balance",
+      "target": "com.erp.common.Problem.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Balance.java"
+    },
+    {
+      "owner": "Command",
+      "target": "com.erp.common.Problem.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Command.java"
+    },
+    {
+      "owner": "Command",
+      "target": "com.erp.inventory.domain.Action.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Command.java"
+    },
+    {
+      "owner": "CostPolicy",
+      "target": "com.erp.common.Problem.check",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/CostPolicy.java"
+    },
+    {
+      "owner": "Goods",
+      "target": "com.erp.common.Problem",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/Goods.java"
+    },
+    {
+      "owner": "InventoryPolicy",
+      "target": "com.erp.common.Problem.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/InventoryPolicy.java"
+    },
+    {
+      "owner": "InventoryPolicy",
+      "target": "com.erp.inventory.domain.Action.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/InventoryPolicy.java"
+    },
+    {
+      "owner": "ReplayPolicy",
+      "target": "com.erp.common.Problem.check",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/ReplayPolicy.java"
+    },
+    {
+      "owner": "ReservationPolicy",
+      "target": "com.erp.common.Problem.check",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/ReservationPolicy.java"
+    },
+    {
+      "owner": "ReservationPolicy",
+      "target": "com.erp.inventory.domain.Action.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/ReservationPolicy.java"
+    },
+    {
+      "owner": "StockRules",
+      "target": "com.erp.common.Problem.check",
+      "file": "07-代码/src/main/java/com/erp/inventory/domain/StockRules.java"
+    },
+    {
+      "owner": "JdbcStockPort",
+      "target": "com.erp.inventory.application.StockPort",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/JdbcStockPort.java"
+    },
+    {
+      "owner": "JdbcStockPort",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/JdbcStockPort.java"
+    },
+    {
+      "owner": "LowStockObserver",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/LowStockObserver.java"
+    },
+    {
+      "owner": "MovementCodec",
+      "target": "com.erp.inventory.domain.Movement",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/MovementCodec.java"
+    },
+    {
+      "owner": "Showcase",
+      "target": "com.erp.inventory.application.InventoryService",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/Showcase.java"
+    },
+    {
+      "owner": "Showcase",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/infrastructure/Showcase.java"
+    },
+    {
+      "owner": "InventoryController",
+      "target": "com.erp.common.ApiPath",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java"
+    },
+    {
+      "owner": "InventoryController",
+      "target": "com.erp.inventory.application.InventoryService",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java"
+    },
+    {
+      "owner": "InventoryController",
+      "target": "com.erp.inventory.application.StockQueryService",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java"
+    },
+    {
+      "owner": "InventoryController",
+      "target": "com.erp.inventory.domain.*",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java"
+    },
+    {
+      "owner": "PurchaseController",
+      "target": "com.erp.common.ApiPath",
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseController.java"
+    },
+    {
+      "owner": "PurchaseService",
+      "target": "com.erp.common.*",
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseService.java"
+    },
+    {
+      "owner": "SalesController",
+      "target": "com.erp.common.ApiPath",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java"
+    },
+    {
+      "owner": "SalesService",
+      "target": "com.erp.common.*",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesService.java"
+    },
+    {
+      "owner": "SalesService",
+      "target": "com.erp.common.Rows.Entry",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesService.java"
+    }
+  ],
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/api/base/v1/settings",
+      "annotation": "/api/base/v1/settings",
+      "file": "07-代码/src/main/java/com/erp/base/BaseController.java",
+      "line": 14
+    },
+    {
+      "method": "GET",
+      "path": "/api/base/v1/audit",
+      "annotation": "/api/base/v1/audit",
+      "file": "07-代码/src/main/java/com/erp/base/BaseController.java",
+      "line": 17
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/v1/cost/{documentNo}",
+      "annotation": "/api/finance/v1/cost/{documentNo}",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceController.java",
+      "line": 13
+    },
+    {
+      "method": "GET",
+      "path": "/api/finance/v1/summary",
+      "annotation": "/api/finance/v1/summary",
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceController.java",
+      "line": 16
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/v1/inbound",
+      "annotation": "/api/inventory/v1/inbound",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 20
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/v1/reserve",
+      "annotation": "/api/inventory/v1/reserve",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 27
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/v1/release",
+      "annotation": "/api/inventory/v1/release",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 34
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/v1/outbound",
+      "annotation": "/api/inventory/v1/outbound",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 41
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/v1/stock/{sku}",
+      "annotation": "/api/inventory/v1/stock/{sku}",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 48
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/v1/ledger/{documentNo}",
+      "annotation": "/api/inventory/v1/ledger/{documentNo}",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 55
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/v1/stocks",
+      "annotation": "/api/inventory/v1/stocks",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 62
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory/v1/movements",
+      "annotation": "/api/inventory/v1/movements",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 69
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/v1/count",
+      "annotation": "/api/inventory/v1/count",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 76
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory/v1/transfer",
+      "annotation": "/api/inventory/v1/transfer",
+      "file": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "line": 83
+    },
+    {
+      "method": "GET",
+      "path": "/api/procurement/v1/suppliers",
+      "annotation": "/api/procurement/v1/suppliers",
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseController.java",
+      "line": 14
+    },
+    {
+      "method": "POST",
+      "path": "/api/procurement/v1/receive",
+      "annotation": "/api/procurement/v1/receive",
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseController.java",
+      "line": 17
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/v1/orders",
+      "annotation": "/api/sales/v1/orders",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 14
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/v1/cancel",
+      "annotation": "/api/sales/v1/cancel",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 17
+    },
+    {
+      "method": "POST",
+      "path": "/api/sales/v1/ship",
+      "annotation": "/api/sales/v1/ship",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 20
+    },
+    {
+      "method": "GET",
+      "path": "/api/sales/v1/orders",
+      "annotation": "/api/sales/v1/orders",
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 23
+    }
+  ],
+  "httpEvidence": [
+    {
+      "file": "07-代码/src/main/java/com/erp/base/BaseService.java",
+      "line": 16,
+      "expression": "public byte[] audit(){return client.inventory(\"movements\",null);}"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/common/Rows.java",
+      "line": 12,
+      "expression": "public static List<Entry> movements(InternalClient client){return List.of(client.read(\"movements\",Entry[].class));}"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceService.java",
+      "line": 19,
+      "expression": "var result=summarize(List.of(client.read(\"ledger/\"+doc,Entry[].class)));"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/finance/FinanceService.java",
+      "line": 23,
+      "expression": "public Report summary(){return summarize(Rows.movements(client));}"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/gateway/GatewayService.java",
+      "line": 33,
+      "expression": "byte[] result=client.call(path+(query==null?\"\":\"?\"+query),write?body:null);"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/procurement/PurchaseService.java",
+      "line": 21,
+      "expression": "return client.inventory(\"inbound\",body);"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 16,
+      "expression": "public byte[] place(@RequestBody byte[] body){return service.send(\"reserve\",body);}"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 19,
+      "expression": "public byte[] cancel(@RequestBody byte[] body){return service.send(\"release\",body);}"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "line": 22,
+      "expression": "public byte[] ship(@RequestBody byte[] body){return service.send(\"outbound\",body);}"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/sales/SalesService.java",
+      "line": 24,
+      "expression": "return client.inventory(action,body);"
+    },
+    {
+      "file": "07-代码/src/main/java/com/erp/sales/SalesService.java",
+      "line": 28,
+      "expression": "List<Entry> rows=Rows.movements(client);"
+    }
+  ]
+}

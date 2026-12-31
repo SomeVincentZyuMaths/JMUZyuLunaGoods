@@ -16,7 +16,7 @@ P3,Component,供应商管理,FR-01,03-设计/modules.csv
 P4,Component,采购执行,FR-01,03-设计/modules.csv
 S1,Component,销售订单,FR-02,03-设计/modules.csv
 S2,Component,销售出库,FR-04,03-设计/modules.csv
-S3,Component,客户管理,FR-08,03-设计/modules.csv
+S3,Component,客户管理,FR-02,03-设计/modules.csv
 S4,Component,销售统计,FR-05,03-设计/modules.csv
 F1,Component,应收账款,FR-07,03-设计/modules.csv
 F2,Component,应付账款,FR-07,03-设计/modules.csv
@@ -46,7 +46,7 @@ V01,Constraint,inbound必须校验正数与单价,FR-01,05-约束/inventory-serv
 V02,Constraint,outbound必须核对原单预留,FR-04,05-约束/inventory-service.csv
 V03,Constraint,reserve必须在事务内检查可售量,FR-02,05-约束/inventory-service.csv
 V04,Constraint,release必须拒绝超量释放,FR-03,05-约束/inventory-service.csv
-V05,Constraint,stock必须返回在手及可售数量,FR-05,05-约束/inventory-service.csv
+V05,Constraint,stock对店员必须返回在手与可售数量且机器人只能读六字段投影,FR-05,05-约束/inventory-service.csv
 V06,Constraint,ledger必须按单号隔离并包含前后值,FR-05,05-约束/inventory-service.csv
 V07,Constraint,幂等键异参必须返回409,BR-03,05-约束/inventory-service.csv
 V08,Constraint,金额必须精确到分,NFR-05,05-约束/inventory-service.csv
@@ -70,3 +70,5 @@ API-15,Interface,POST /api/sales/v1/ship,FR-04,06-契约/sales.yaml
 API-16,Interface,GET /api/sales/v1/orders,FR-05,06-契约/sales.yaml
 API-17,Interface,GET /api/finance/v1/cost/{documentNo},FR-07,06-契约/finance.yaml
 API-18,Interface,GET /api/finance/v1/summary,FR-07,06-契约/finance.yaml
+AUX-B2,Interface,GET /api/base/v1/settings,FR-08,06-契约/base-auxiliary.json
+AUX-B3,Interface,GET /api/base/v1/audit,FR-08,06-契约/base-auxiliary.json

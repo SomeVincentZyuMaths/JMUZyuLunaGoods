@@ -1,0 +1,329 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "JMUZyuLunaGoods · 基础服务辅助接口",
+    "version": "0.2.0",
+    "description": "教学角色及只读代理，不标为四域合同的业务 Interface。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:18700"
+    }
+  ],
+  "tags": [
+    {
+      "name": "B2",
+      "x-mod-id": "B2"
+    },
+    {
+      "name": "B3",
+      "x-mod-id": "B3"
+    }
+  ],
+  "paths": {
+    "/api/base/v1/settings": {
+      "get": {
+        "operationId": "settings",
+        "tags": [
+          "B2"
+        ],
+        "summary": "仓库与演示角色",
+        "x-mod-id": "B2",
+        "x-api-id": "AUX-B2",
+        "responses": {
+          "200": {
+            "description": "读取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "operator",
+                    "roles",
+                    "warehouses"
+                  ],
+                  "properties": {
+                    "operator": {
+                      "type": "string"
+                    },
+                    "roles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "warehouses": {
+                      "type": "object",
+                      "required": [
+                        "MAIN",
+                        "BOOTH"
+                      ],
+                      "properties": {
+                        "MAIN": {
+                          "type": "string"
+                        },
+                        "BOOTH": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "503": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    },
+    "/api/base/v1/audit": {
+      "get": {
+        "operationId": "audit",
+        "tags": [
+          "B3"
+        ],
+        "summary": "只读审计代理",
+        "x-mod-id": "B3",
+        "x-api-id": "AUX-B3",
+        "responses": {
+          "200": {
+            "description": "读取成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Movement"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Failure"
+          },
+          "503": {
+            "$ref": "#/components/responses/Failure"
+          }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "session": []
+    },
+    {
+      "internal": [],
+      "service": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "LUNA"
+      },
+      "internal": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Luna-Key"
+      },
+      "service": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-Service",
+        "description": "仅内部回环端口，凭据按有向服务对绑定"
+      }
+    },
+    "parameters": {
+      "Warehouse": {
+        "in": "query",
+        "name": "warehouse",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "MAIN",
+            "BOOTH"
+          ],
+          "default": "MAIN"
+        }
+      },
+      "Client": {
+        "name": "X-Luna-Client",
+        "in": "header",
+        "description": "仅会话写请求必传；内部凭据不需要",
+        "schema": {
+          "type": "string",
+          "enum": [
+            "console"
+          ]
+        }
+      }
+    },
+    "responses": {
+      "Failure": {
+        "description": "参数、鉴权、库存冲突或内部错误",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "message"
+        ],
+        "properties": {
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Line": {
+        "type": "object",
+        "required": [
+          "documentNo",
+          "sku",
+          "warehouse",
+          "quantity",
+          "unitPrice",
+          "channel",
+          "supplier",
+          "requestId"
+        ],
+        "properties": {
+          "documentNo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$"
+          },
+          "sku": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$"
+          },
+          "warehouse": {
+            "type": "string",
+            "enum": [
+              "MAIN",
+              "BOOTH"
+            ]
+          },
+          "quantity": {
+            "type": "integer"
+          },
+          "unitPrice": {
+            "type": "number",
+            "multipleOf": 0.01,
+            "nullable": true
+          },
+          "channel": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplier": {
+            "type": "string",
+            "nullable": true
+          },
+          "requestId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_-]{1,48}$",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "Balance": {
+        "type": "object",
+        "required": [
+          "onHand",
+          "reserved",
+          "value"
+        ],
+        "properties": {
+          "onHand": {
+            "type": "integer"
+          },
+          "reserved": {
+            "type": "integer"
+          },
+          "value": {
+            "type": "number",
+            "multipleOf": 0.01
+          }
+        },
+        "additionalProperties": false
+      },
+      "Movement": {
+        "type": "object",
+        "required": [
+          "action",
+          "command",
+          "before",
+          "after",
+          "cost",
+          "revenue",
+          "operator",
+          "time"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "INBOUND",
+              "RESERVE",
+              "RELEASE",
+              "OUTBOUND",
+              "COUNT",
+              "TRANSFER",
+              "ARRIVAL"
+            ]
+          },
+          "command": {
+            "$ref": "#/components/schemas/Line"
+          },
+          "before": {
+            "$ref": "#/components/schemas/Balance"
+          },
+          "after": {
+            "$ref": "#/components/schemas/Balance"
+          },
+          "cost": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "revenue": {
+            "type": "number",
+            "multipleOf": 0.01
+          },
+          "operator": {
+            "type": "string"
+          },
+          "time": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "externalDocs": {
+    "url": "https://github.com/SomeVincentZyuMaths/JMUZyuLunaGoods"
+  }
+}
