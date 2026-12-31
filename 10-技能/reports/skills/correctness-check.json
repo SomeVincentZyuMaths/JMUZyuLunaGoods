@@ -1,7 +1,7 @@
 {
   "skill": "correctness-check",
   "engine": "deterministic",
-  "checks": 135,
+  "checks": 143,
   "findings": [],
   "blockers": 0,
   "major": 0,

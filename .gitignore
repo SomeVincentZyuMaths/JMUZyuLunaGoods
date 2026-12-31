@@ -12,6 +12,11 @@
 *.pid
 *.db
 *.db.*
+*.dpapi
+*.zstd
+*.jsonl
+*.jks
+*.kdbx
 *.pem
 *.pfx
 *.key
@@ -37,6 +42,8 @@ coverage/
 __pycache__/
 *.pyc
 .dsh/*
+**/.dsh/sessions/
+**/.dsh/profiles/
 !.dsh/skills/
 !**/.dsh/skills/**
 *.local.*

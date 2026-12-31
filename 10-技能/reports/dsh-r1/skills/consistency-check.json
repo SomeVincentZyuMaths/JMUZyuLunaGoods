@@ -1,0 +1,33 @@
+{
+  "skill": "consistency-check",
+  "blockers": 0,
+  "major": 4,
+  "minor": 1,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "S3客户管理在modules.csv中标为rtm FR-08，但RTM将其列入FR-02，FR-08行未列S3",
+      "evidence": "03-设计/modules.csv S3；08-校验/RTM.csv FR-02、FR-08"
+    },
+    {
+      "severity": "Major",
+      "issue": "bot访问API-05/07仅得ProjectedStock，缺onHand/reserved；V05要求在手及可售，SRS仅准排除货值",
+      "evidence": "inventory.yaml API-05/07；inventory-service.csv V05；SRS接口边界"
+    },
+    {
+      "severity": "Major",
+      "issue": "基础设置/审计2路由有网关与Java端点，但无API节点、OAS及RTM映射，ApiPath为null",
+      "evidence": "gateway-routes 20条；nodes/RTM仅API-01..18；base-auxiliary.json未提供"
+    },
+    {
+      "severity": "Major",
+      "issue": "RTM FR-07只称应收应付账龄与核销仅设计，未明示F1/F2按SRS仅设计边界",
+      "evidence": "SRS工程验收边界；RTM FR-07状态；OAS与reverse-graph无F1/F2接口"
+    },
+    {
+      "severity": "Minor",
+      "issue": "未提供原始日志或测试输出，RTM的smoke/load及可用性结论无法独立复核",
+      "evidence": "输入仅有需求/设计/契约/图谱；无执行日志或测试源码"
+    }
+  ]
+}

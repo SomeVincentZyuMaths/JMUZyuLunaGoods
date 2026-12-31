@@ -1,0 +1,18 @@
+date,stage,tool_model,prompt_summary,files,adoption,evidence
+2026-12-31,选题与范围,Codex,按任务书结合校园文创项目梳理进销存,00-README.md 与 01-需求/SRS.md,学生选定案例并要求独立服务,checkpoint-1.md
+2026-12-31,架构与约束,Codex,比较五维并梳理四产物与图谱,02-决策至05-约束,修改跨仓共享和事件分类,7a759ba 与 checkpoint-2.md
+2026-12-31,早期模型调用,DSH 0.2.0-rc.2,尝试只读协作,无有效提案,连接失败及502未采纳且用量NA,checkpoint-2.md
+2026-12-31,契约与垂直切片,Codex,实现库存四层及财务旧版对照,06-契约及07-代码,修改 Mockito 配置后重测,4b5265c 与 checkpoint-3.md
+2026-12-31,逆向与变更,Codex及课程CodeGraph,识别跨域直读和契约漂移,08-校验/RCR-v1.md 和09-变更,保留原始工具盲区并补源码分析,676f185 与 course-v1.md
+2026-12-31,迁移与权限,Codex,迁移财务成本和隔离服务凭据,FinanceService 与 AccessFilter,采纳只读接口并加入故障反例,CRR-001.md 与 c35b99f
+2026-12-31,性能,Codex,测量批次查询与连接复用,tools/smoke.mjs 和 load.md,拒绝按首轮或热轮结果推定500用户,run-evidence.md
+2026-12-31,页面与插件,Codex,实现双仓界面和 Koishi 查询预警,07-代码/web 及 koishi,保留权限投影与白名单,浏览器四宽度及4个模拟测试
+2026-12-31,CLI验证,DSH 0.4.0-rc.2 DeepSeek V4.1 Flash 1214,无工具连通性测试,本地隔离配置,独立配置成功后继续,DSH-review.md
+2026-12-31,五域提案,DSH DeepSeek V4.1 Flash 1214,父会话调度库存采购销售财务网关五个只读子代理,DSH-review.md 及 DSH-usage.csv,修正单流水表述并保留两项仲裁,五个域和父会话用量及 cancelAfterPickup
+2026-12-31,契约及图谱,Codex,核对财务与库存接口和RTM,04-图谱及06-契约及08-校验,补分批标识与反向接口证据,df0ef4f 及 course-v2.md
+2026-12-31,第一轮技能,DSH DeepSeek V4.1 Flash 1214,按四份技能独立审查,10-技能/reports/dsh-r1,保留失败并纠正建模范围判断,DSH-skills.csv 与 DSH-skills.md
+2026-12-31,反例与门禁,Codex,复核DSH发现并补事件与跨单测试,StockTest及smoke及10-技能,补辅助路由与S3追溯并修复计数,0199ef1 与 5b16155
+2026-12-31,第二轮技能,DSH DeepSeek V4.1 Flash 1214,固定证据后重跑四项审查,10-技能/reports/dsh-r2,保留大小写错误原件且拒绝错误P95,DSH-skills.csv 与 model_gate.py
+2026-12-31,复核改进,Codex,补充证据方法与独立非功能链,02-决策及04-图谱及05-约束及08-校验,采纳可用性映射问题,verify.py 及质量报告
+2026-12-31,论文讨论稿,Codex,按七章整理案例推导与文献并检查版式,12-论文/README.md 及本地两版讨论稿,留待本人重写与核对,课堂教材与真实运行摘录及WPS逐页检查
+2026-12-31,归档,Codex,整理过程和五层资产并生成预交付材料,11-资产及13-过程及tools/assets.py,保留待办和隐私边界,文件摘要与归档校验

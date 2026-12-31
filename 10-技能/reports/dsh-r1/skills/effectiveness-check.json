@@ -1,0 +1,33 @@
+{
+  "skill": "effectiveness-check",
+  "blockers": 0,
+  "major": 4,
+  "minor": 1,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "NFR-01查询≤500ms未达标。",
+      "evidence": "load.md三批次分别有148/500、89/500、264/500个样本超500ms；RTM称部分满足。"
+    },
+    {
+      "severity": "Major",
+      "issue": "NFR-02的500在线用户未验证。",
+      "evidence": "load.md仅作500并发请求，并非500长连接用户；缺独立负载机与混合业务验证。"
+    },
+    {
+      "severity": "Major",
+      "issue": "NFR-03的12个月日志留存未验证。",
+      "evidence": "RTM仅称追加已实现、未验证12个月；缺长期留存或删除审计证据。"
+    },
+    {
+      "severity": "Major",
+      "issue": "NFR-04的99.9%可用性未证明。",
+      "evidence": "RTM仅记故障返回503已测；缺长期可用性监控与统计。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "未提供原始日志，无法独立复核结论。",
+      "evidence": "输入仅摘要及StockTest.java、smoke.mjs片段，无构建、测试、负载原始输出或人工审核记录。"
+    }
+  ]
+}

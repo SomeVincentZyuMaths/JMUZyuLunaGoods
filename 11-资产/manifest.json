@@ -1,0 +1,1020 @@
+{
+  "version": "v1.0",
+  "encoding": "UTF-8 text with LF, binary as stored",
+  "files": [
+    {
+      "path": ".gitattributes",
+      "layer": "support",
+      "sha256": "25a6ae0316377e33af2cc4ca796b77bf752d3ba062ed3d092705fc5a79aa412d",
+      "bytes": 328
+    },
+    {
+      "path": ".github/workflows/verify.yml",
+      "layer": "support",
+      "sha256": "ada801c97e44242a18e65dba630aa9ca253f11cf5ae39c56e2ccac702302e744",
+      "bytes": 1198
+    },
+    {
+      "path": ".gitignore",
+      "layer": "support",
+      "sha256": "9a065bb44a26c892664c41069d426da9109acbaec92d68619336c8127acdb105",
+      "bytes": 487
+    },
+    {
+      "path": "00-README.md",
+      "layer": "support",
+      "sha256": "eab023efc092d78350ef9d2517d62e0eb124c7650f251ea2c557acc4c0d5165b",
+      "bytes": 1561
+    },
+    {
+      "path": "01-需求/SRS.md",
+      "layer": "support",
+      "sha256": "a70ec33e1a357860349af5815f6ce42eb1cd087870bcd26622635b97eb03eacb",
+      "bytes": 4181
+    },
+    {
+      "path": "02-决策/ADR-001.md",
+      "layer": "support",
+      "sha256": "b8e7e5543eee7f3ef7bac3db4470aa0aba68648a1ea9cfe2fdf1206ea70ec202",
+      "bytes": 440
+    },
+    {
+      "path": "02-决策/ADR-002.md",
+      "layer": "support",
+      "sha256": "7946fd0576a9c864613ff9aab20b0dd510964112d4afe1966d58a88363dc9d23",
+      "bytes": 451
+    },
+    {
+      "path": "02-决策/ADR-003.md",
+      "layer": "support",
+      "sha256": "f155e4256088052381c0e1ea2a428baf4f27d14367c4383888fc37624815f2bb",
+      "bytes": 495
+    },
+    {
+      "path": "02-决策/ADR-004.md",
+      "layer": "support",
+      "sha256": "cd25502f44989f14a0252243e67902540ba02c9043afaf5f85b30eedb4465090",
+      "bytes": 501
+    },
+    {
+      "path": "02-决策/ADR-005.md",
+      "layer": "support",
+      "sha256": "16e6c11ed8e5b5794d2e0d4d054043baa605df1ed2f0ba67ac458bdcb23ff3ea",
+      "bytes": 866
+    },
+    {
+      "path": "02-决策/ASD.md",
+      "layer": "support",
+      "sha256": "f484f0eb318fe4c399ff757cae991cb8363e9ef777e079fd47f27dd2bf726546",
+      "bytes": 803
+    },
+    {
+      "path": "02-决策/five-dimensions.md",
+      "layer": "support",
+      "sha256": "5a259f050e4e8bdaedbe74c9b9ff4707222e38d84579e34207d3c3966b4186a9",
+      "bytes": 755
+    },
+    {
+      "path": "02-决策/rules.csv",
+      "layer": "support",
+      "sha256": "407381e61aa9c1010694225ec494462612aeded52ea3ff9b940a437c81665341",
+      "bytes": 4155
+    },
+    {
+      "path": "03-设计/DTS.md",
+      "layer": "support",
+      "sha256": "9ba1368494e4d3679d23234fb6bd481d77fab0553ebf377e69cddde96ac290a9",
+      "bytes": 1343
+    },
+    {
+      "path": "03-设计/MDS.md",
+      "layer": "support",
+      "sha256": "dc1e7d4b1e970e031e165fab444447354b426433b5606ebd97bc17eeb9ae2093",
+      "bytes": 2290
+    },
+    {
+      "path": "03-设计/edges.csv",
+      "layer": "support",
+      "sha256": "04b9bbced9b54d73c99153c81f7be9fc88fb7a445ac1baaba8737c28e086bc62",
+      "bytes": 809
+    },
+    {
+      "path": "03-设计/modules.csv",
+      "layer": "support",
+      "sha256": "64d1d83101fdf027309a8dba2f6b2e9dd3b082cb547ba6a5126f17f12aa406f3",
+      "bytes": 2582
+    },
+    {
+      "path": "04-图谱/graph.json",
+      "layer": "graph",
+      "sha256": "3a8792119c0e8b45a2db4cf660ccb842305eb24b4cadfb2f554b5b957ffd0ea6",
+      "bytes": 36495
+    },
+    {
+      "path": "04-图谱/nodes.csv",
+      "layer": "graph",
+      "sha256": "baa92ca6883e1d8d53951446964ffe8321dc423fedeb1ef01d0c8e19ea6d772b",
+      "bytes": 6171
+    },
+    {
+      "path": "04-图谱/relations.csv",
+      "layer": "graph",
+      "sha256": "0358295e5564e7e557edbb8e74efebedb75f43f39c0f17cf37c31ac8f9dd37c1",
+      "bytes": 8367
+    },
+    {
+      "path": "04-图谱/validation.md",
+      "layer": "graph",
+      "sha256": "4fce136b77da10f9320a8d68e2842b4afa90371b0b6111adcdae2e1473eafdb7",
+      "bytes": 1335
+    },
+    {
+      "path": "05-约束/TLCD.md",
+      "layer": "support",
+      "sha256": "988b1a66320c7401787a43542888596745679af1840140819aa2a021b11ab9ed",
+      "bytes": 1107
+    },
+    {
+      "path": "05-约束/coverage.csv",
+      "layer": "support",
+      "sha256": "e0b48fbdb6a9d5ccd9b33ea349dc8be8666e3e852a6e46c49d0a33c68468976f",
+      "bytes": 1081
+    },
+    {
+      "path": "05-约束/global.csv",
+      "layer": "support",
+      "sha256": "be20020f52104b65e76c7edc2c59f22a1538a9882b33533952d61d7dd7fad7c0",
+      "bytes": 1684
+    },
+    {
+      "path": "05-约束/history/inventory-domain-v1.csv",
+      "layer": "support",
+      "sha256": "bff2bbe32dccda6d014ef222ee5cf4e30df059cad3a3720fd220f08c6871d288",
+      "bytes": 822
+    },
+    {
+      "path": "05-约束/inventory-domain.csv",
+      "layer": "support",
+      "sha256": "bdb09a145dad6f6bb8defd7d265d774c9d72c01fa6b19d1c5694f8c27ca4e949",
+      "bytes": 1642
+    },
+    {
+      "path": "05-约束/inventory-service.csv",
+      "layer": "support",
+      "sha256": "07fef26753f6e57ebb4e230461b03752fbcae826d9cecc217d54c2636fa377a4",
+      "bytes": 2113
+    },
+    {
+      "path": "06-契约/base-auxiliary.json",
+      "layer": "oas",
+      "sha256": "5f18067098e3aad9d8d16bfdefb342a3d6c2ae2eed0225d457457926d1655a2b",
+      "bytes": 7603
+    },
+    {
+      "path": "06-契约/extension-design.md",
+      "layer": "oas",
+      "sha256": "1e3042ca4eb26a4ee0053d92d531b946c30534554325d57e9be6b91751ebac59",
+      "bytes": 1272
+    },
+    {
+      "path": "06-契约/finance.yaml",
+      "layer": "oas",
+      "sha256": "7af26a670310f5eab27d7a7f9d5492c01d811a6bc3838663794a8bc69ba4d161",
+      "bytes": 5132
+    },
+    {
+      "path": "06-契约/gateway-routes.csv",
+      "layer": "oas",
+      "sha256": "025edfe795a35ac2650f48a9db71f2c9955ddb862acdfaceb18ed1cb51c2bef9",
+      "bytes": 1337
+    },
+    {
+      "path": "06-契约/inventory.yaml",
+      "layer": "oas",
+      "sha256": "c8a4fc59184c78fead2de2f09120cec899662f1b55d053f711c81b67a72cd40c",
+      "bytes": 27453
+    },
+    {
+      "path": "06-契约/procurement.yaml",
+      "layer": "oas",
+      "sha256": "e8e368eeb76e456f56e71ee12f966d50d8f0ee02881c1f04b863181290aabcef",
+      "bytes": 8934
+    },
+    {
+      "path": "06-契约/sales.yaml",
+      "layer": "oas",
+      "sha256": "975d213066d5e832f9e8322102ec400d424a18914b874accd81a2a9e5d4bd126",
+      "bytes": 14507
+    },
+    {
+      "path": "07-代码/README.md",
+      "layer": "code",
+      "sha256": "f404a6b253e0b1079e29c2543401bc33c5da39030ad43ccc602798d010b81adf",
+      "bytes": 3573
+    },
+    {
+      "path": "07-代码/koishi/README.md",
+      "layer": "code",
+      "sha256": "05932195e960db0a5cdb1279e3c20e91374f58a80e08a08ea0a61a0dd604731d",
+      "bytes": 1238
+    },
+    {
+      "path": "07-代码/koishi/package-lock.json",
+      "layer": "code",
+      "sha256": "a0c6ad0005b69445dfb4b238c1d1949c36dc480a4272c4afba6d599a4d69b258",
+      "bytes": 77184
+    },
+    {
+      "path": "07-代码/koishi/package.json",
+      "layer": "code",
+      "sha256": "b36ac815a33acb04d9bd627f2be66406071cb1c8254e905b4c111c1017cd7deb",
+      "bytes": 450
+    },
+    {
+      "path": "07-代码/koishi/src/index.ts",
+      "layer": "code",
+      "sha256": "a16736dcbeb5ea6cb82a61e32a6cc6c310c75d11a26453f223c8079951fc9b4c",
+      "bytes": 3345
+    },
+    {
+      "path": "07-代码/koishi/test.cjs",
+      "layer": "code",
+      "sha256": "3b64421bccd47a57866e49d3a0ae070ca5c508113746f0802dd5d26649c14fd7",
+      "bytes": 2494
+    },
+    {
+      "path": "07-代码/koishi/tsconfig.json",
+      "layer": "code",
+      "sha256": "37b0778be9167f1519eb17238f1f0f8c418834ee1c5ff641f3e4e892f6d77fd0",
+      "bytes": 224
+    },
+    {
+      "path": "07-代码/pom.xml",
+      "layer": "code",
+      "sha256": "8419d8d9b55108f0817ced4f2a22e3b16e11369c5da2fdbb27f5f6c0115d7f22",
+      "bytes": 1798
+    },
+    {
+      "path": "07-代码/preview.png",
+      "layer": "code",
+      "sha256": "80a68656e7b235a58b631da9eb29ece72086e857b5c03357b0c07a451a3703af",
+      "bytes": 179127
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/Luna.java",
+      "layer": "code",
+      "sha256": "c91589c95bfd85b73c51e05ff069c899dccf6c4b47c1a206acfb2e33c41640fe",
+      "bytes": 411
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/base/BaseController.java",
+      "layer": "code",
+      "sha256": "507cd0615ac3fd0ab25ceac28f2e505ba0724bdf56a78f7e5101c0d437b27ad9",
+      "bytes": 678
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/base/BaseService.java",
+      "layer": "code",
+      "sha256": "5c78aa8274fa6cc58add6741ea5edfdd728cf19ea158bde293d8e139ff2c1d79",
+      "bytes": 622
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/AccessFilter.java",
+      "layer": "code",
+      "sha256": "5739b01515f75b0f0d7bc4af001bc689edd66cb0bd70d8236117801c89d462b4",
+      "bytes": 3471
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/ApiPath.java",
+      "layer": "code",
+      "sha256": "5e5d64084026cffe73d9758a1f7fab74fb18cecd0ca04b0587f6bbba8cee0c31",
+      "bytes": 182
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/Errors.java",
+      "layer": "code",
+      "sha256": "28b67c6ff75c2b40d7ff758fad1d155da5d688beb1e3e6d267f062e3bbd36708",
+      "bytes": 1106
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/HealthController.java",
+      "layer": "code",
+      "sha256": "a7ce0273e92ddb11167819278a7ded4d349f82963733f230dacd194bf364bd98",
+      "bytes": 419
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/InternalClient.java",
+      "layer": "code",
+      "sha256": "1855c50d934579c79167ff5ca11462bcd6ea8c6a95244aee68807e5e77e7f802",
+      "bytes": 2367
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/Problem.java",
+      "layer": "code",
+      "sha256": "7957e3b71f08920ee87131a17244e79ea3bea6d3ed090470f1ea6e92ebea212e",
+      "bytes": 416
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/common/Rows.java",
+      "layer": "code",
+      "sha256": "bfe38331ae47e1f2be928387995e42c918d8f00d725fa08ac902f98183a949bf",
+      "bytes": 659
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/finance/FinanceController.java",
+      "layer": "code",
+      "sha256": "a14bfe2280ee3d3a1963f5eb3f8869f310d7cd9729a7e9b3f1abd5bd21af491b",
+      "bytes": 743
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/finance/FinanceService.java",
+      "layer": "code",
+      "sha256": "a7283cc685fa875b35b13c0691e4175564653ad7fb84361c67fc39a394114e45",
+      "bytes": 1620
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/gateway/GatewayController.java",
+      "layer": "code",
+      "sha256": "977daec987f7b61ae324ebf35ae885c81eb86ddb2196c541f5c675c8fec35c80",
+      "bytes": 727
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/gateway/GatewayService.java",
+      "layer": "code",
+      "sha256": "6ce8c8f2baa37c896c478dc1bc3d1c187f20c95601706eac83adb5e2514304e2",
+      "bytes": 2333
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/application/InventoryService.java",
+      "layer": "code",
+      "sha256": "0de15881065543d07fab0ca94caca845985fdfa376a7783c3d033837e4bb9770",
+      "bytes": 1277
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/application/StockPort.java",
+      "layer": "code",
+      "sha256": "fd055ed440f5b7938b3bfc282f48e4446ec18dd6ef5be8ad1706e4bb6b09e890",
+      "bytes": 361
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/application/StockQueryService.java",
+      "layer": "code",
+      "sha256": "cfb93f955173f8a5ab273e762c231f330e2e1b502ad796558e2d2ffbb3557ee9",
+      "bytes": 798
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/Action.java",
+      "layer": "code",
+      "sha256": "8c12c3c6b677f1aae94d85cd6d532035ac3461ec1730124b0288815cecd7cac9",
+      "bytes": 162
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/Balance.java",
+      "layer": "code",
+      "sha256": "5c463a693901326c3ffe1176e2425e03892e9900fbdd54936327dea2533ee056",
+      "bytes": 813
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/Command.java",
+      "layer": "code",
+      "sha256": "d2bd2e6ae16aafbadef24fde9bd1ced641279a4555b760de46dce27ba460898d",
+      "bytes": 1619
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/CostPolicy.java",
+      "layer": "code",
+      "sha256": "d9aa2c6a5e77337352d7b617d142886d0157d94201587b97b792c4a1247777fb",
+      "bytes": 546
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/Goods.java",
+      "layer": "code",
+      "sha256": "0d309cae6a2a073442c6cdc50d564d032b71df4212add0e324a4ea646b46bed3",
+      "bytes": 1041
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/InventoryPolicy.java",
+      "layer": "code",
+      "sha256": "32d3e980c17f43d72ffe397fa853d41f58e70e077f2c2b5bae93700670698724",
+      "bytes": 2146
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/Movement.java",
+      "layer": "code",
+      "sha256": "b6d32c7c74976f3901a49060add52b07987f9a4a9cca089503e0571c1343309d",
+      "bytes": 302
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/ReplayPolicy.java",
+      "layer": "code",
+      "sha256": "8d4f179cbd360d21b9b1109f9101467026bdaed1618b4a45c7a32d2e13283d94",
+      "bytes": 558
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/ReservationPolicy.java",
+      "layer": "code",
+      "sha256": "c28c1c1c2af1b2233618968d67523490cae6506c0a84c110d082327cb7ce7ef9",
+      "bytes": 871
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/Stock.java",
+      "layer": "code",
+      "sha256": "4c63900fce8354d33c417b8a1e2f0b5bf9db98bc14f0ec262ca08329a0b40108",
+      "bytes": 494
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/domain/StockRules.java",
+      "layer": "code",
+      "sha256": "7c198b20251b29a92805f4865b42bdc9f18c63338bac2ad62d5e54b64e13d37a",
+      "bytes": 385
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/Database.java",
+      "layer": "code",
+      "sha256": "3beaab7d834d59dc22af70ef57045b8ad7159e47aa5b061d1eba23d0cbd19bba",
+      "bytes": 1032
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/InventoryTransactionManager.java",
+      "layer": "code",
+      "sha256": "e69dfaa0afa1bf8bf44a0fca8f4a9de072512faafe34e95b83871f8ef7d20438",
+      "bytes": 479
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/JdbcStockPort.java",
+      "layer": "code",
+      "sha256": "75903684f2b68e5d43c345ad52f6b96fd30cefe5ee495f374175f5eb2e4f5a78",
+      "bytes": 3408
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/LowStockObserver.java",
+      "layer": "code",
+      "sha256": "2b619dc9a6c404465e8cd0f36a49fdc2e1c2de4d3589f1e0b178fd660f098241",
+      "bytes": 725
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/MovementCodec.java",
+      "layer": "code",
+      "sha256": "74ac4ffc1d052998b6a99b6c8546c3022603004c433300b9ebe6cdf867ec5e18",
+      "bytes": 848
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/Showcase.java",
+      "layer": "code",
+      "sha256": "59d203fe3d14c7f4b24dfbf101f1408fd5532f84c8283f425ee00de4d2c33107",
+      "bytes": 1586
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/infrastructure/Transactions.java",
+      "layer": "code",
+      "sha256": "87ddbe9834c2cfa3ca19f881bdd701e94ce8a5625ab7bea48b7d17c9400ee634",
+      "bytes": 420
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/inventory/presentation/InventoryController.java",
+      "layer": "code",
+      "sha256": "dafad1dc4d69f0c0d9530b41f249288cce0564c545ba892e4aa9f3da0c234f0e",
+      "bytes": 3409
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/procurement/PurchaseController.java",
+      "layer": "code",
+      "sha256": "4caaca52e51e40ccb9e705c925dc193660f4ef03acb748d3be076ccc5d669de3",
+      "bytes": 774
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/procurement/PurchaseService.java",
+      "layer": "code",
+      "sha256": "76bfb33f7ff8dcf087f5ea707691b41aec0086e72022b234db69665466393a14",
+      "bytes": 979
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/sales/SalesController.java",
+      "layer": "code",
+      "sha256": "008ac7134cd8a534893ca1277b3e061d8391c94ed92e0388bec5cd6464f2c212",
+      "bytes": 1131
+    },
+    {
+      "path": "07-代码/src/main/java/com/erp/sales/SalesService.java",
+      "layer": "code",
+      "sha256": "50c7d2908d77fe127a6a2b64bad92d97f75279d65ed3cdaefc40114ce10618a5",
+      "bytes": 1762
+    },
+    {
+      "path": "07-代码/src/main/resources/application.properties",
+      "layer": "code",
+      "sha256": "6d4f48353befc3918e2d12527f2db045cf3851bef5626af4b6e58ba5476526c2",
+      "bytes": 520
+    },
+    {
+      "path": "07-代码/src/test/java/com/erp/inventory/StockTest.java",
+      "layer": "code",
+      "sha256": "4863798d558aaf04f82f0cda31c51759da3dcb4808f80ca1d62a1bd507b5d77c",
+      "bytes": 10016
+    },
+    {
+      "path": "07-代码/src/test/resources/mockito-extensions/org.mockito.plugins.MockMaker",
+      "layer": "code",
+      "sha256": "8eca853a5a457f17e0479b71dfbe95f2a13aff9eeff250261ecdc8ca9b847a6a",
+      "bytes": 20
+    },
+    {
+      "path": "07-代码/web/index.html",
+      "layer": "code",
+      "sha256": "896274fc5c6cea8c2c35ebefc8943160a80a384bfabbeb5b0292060e82e68c3e",
+      "bytes": 327
+    },
+    {
+      "path": "07-代码/web/package-lock.json",
+      "layer": "code",
+      "sha256": "20b887ca8c86a279eb2c8764ec9b672e74901124306acf0b58aab2208f738f78",
+      "bytes": 51629
+    },
+    {
+      "path": "07-代码/web/package.json",
+      "layer": "code",
+      "sha256": "6268b444bab09ff0c507ecc8506fd2938e4ad1e8c32e6dfcdbba3b6bd7c6f9d4",
+      "bytes": 354
+    },
+    {
+      "path": "07-代码/web/public/bay.svg",
+      "layer": "code",
+      "sha256": "4db50e4bd7caa98c4d8528ba743280f8c6fba8a87b974c7cf785953c4d8f83d4",
+      "bytes": 4649
+    },
+    {
+      "path": "07-代码/web/public/moon.svg",
+      "layer": "code",
+      "sha256": "3bc5b2674ee4491b5b66ab385eec4e50e9630d18c2bc6c0e2722058121090a9d",
+      "bytes": 401
+    },
+    {
+      "path": "07-代码/web/src/App.vue",
+      "layer": "code",
+      "sha256": "17ceabc6a4fde178a2074f082a898a855e16aef2c83593e8e6249e1337ea5807",
+      "bytes": 18662
+    },
+    {
+      "path": "07-代码/web/src/Art.vue",
+      "layer": "code",
+      "sha256": "9ceac4df9245a59912816103fb9b14bbd1342369ca6c35e8afebe30fe086e3f2",
+      "bytes": 2347
+    },
+    {
+      "path": "07-代码/web/src/api.ts",
+      "layer": "code",
+      "sha256": "4c2248f4232102a4dee12ea3352f0db0a31c0e64a1d26ef194bbc269adda7364",
+      "bytes": 2116
+    },
+    {
+      "path": "07-代码/web/src/main.ts",
+      "layer": "code",
+      "sha256": "e56ee287be5a2b6cce8e2ff32418b4002d8f6926245edb272f545138869fe0c1",
+      "bytes": 111
+    },
+    {
+      "path": "07-代码/web/src/styles.css",
+      "layer": "code",
+      "sha256": "f4f93dd26a8a08ed397a394da363480ee50bef24647fe0a3efb55d66ccba49c2",
+      "bytes": 10314
+    },
+    {
+      "path": "07-代码/web/tsconfig.json",
+      "layer": "code",
+      "sha256": "858f78bc5fc4b603628900daff853c4f8b0c720837204c411a1a7cf7cf05f10f",
+      "bytes": 227
+    },
+    {
+      "path": "07-代码/web/vite.config.ts",
+      "layer": "code",
+      "sha256": "0f35242d8f1b9f414cb64f7ace57f8260234f9e6e4b464dee2957ce3017634aa",
+      "bytes": 120
+    },
+    {
+      "path": "08-校验/RCR-v1.md",
+      "layer": "support",
+      "sha256": "c8eebc214f4f833520fcf9a817e393ce75831dcbae1cc3ce91627b2a758cb63e",
+      "bytes": 1690
+    },
+    {
+      "path": "08-校验/RCR-v2.md",
+      "layer": "support",
+      "sha256": "95390201bb4c7dbd9a5d727cb94e3ab5e502631e9112aff4a767093c88ab52bb",
+      "bytes": 1808
+    },
+    {
+      "path": "08-校验/RTM.csv",
+      "layer": "support",
+      "sha256": "bf9d735ccb3dc18988150030490f7b75a841c82d13eccc0ceda8ac38d8582ba5",
+      "bytes": 2634
+    },
+    {
+      "path": "08-校验/course-aux.md",
+      "layer": "support",
+      "sha256": "daf03e0016dd98b12d71f86c90a253b37e542f22d85865428f2bf531bd933094",
+      "bytes": 403
+    },
+    {
+      "path": "08-校验/course-v1.md",
+      "layer": "support",
+      "sha256": "3e17369fcccf051cfa79f7be0dc707578586d561925001f3d35553958f6659d4",
+      "bytes": 690
+    },
+    {
+      "path": "08-校验/course-v2.md",
+      "layer": "support",
+      "sha256": "fec242c592ff464f30d36c8e1744666e1f0be47a1f6208e52f0de88c3de36ff4",
+      "bytes": 391
+    },
+    {
+      "path": "08-校验/load.md",
+      "layer": "support",
+      "sha256": "0fcd865898e380e4ee68c8462c11de374fb1e37e4834bc7c0ed0477a6272d899",
+      "bytes": 2268
+    },
+    {
+      "path": "08-校验/quality-check.md",
+      "layer": "support",
+      "sha256": "1fe0a10e38893e7931cbe24b5f613017ca88689dafc0d58fc439d9db3797cf94",
+      "bytes": 2540
+    },
+    {
+      "path": "08-校验/reverse-graph.json",
+      "layer": "support",
+      "sha256": "ba52004c1764259cd0f0d2349204c248073de584e9fd79f4d3b922b55ad98102",
+      "bytes": 24078
+    },
+    {
+      "path": "08-校验/review-checklist.md",
+      "layer": "support",
+      "sha256": "dfc05ed2f24faa128143da006d54a1236ab132c7148d4d47e0aa7df43c913dc6",
+      "bytes": 1901
+    },
+    {
+      "path": "08-校验/run-evidence.md",
+      "layer": "support",
+      "sha256": "efa2e8234facfd3c1912046e4c70c0dca80944bc494fe4452502c2199f056291",
+      "bytes": 2372
+    },
+    {
+      "path": "09-变更/ADR-005.md",
+      "layer": "support",
+      "sha256": "c0d56ffc21a6241451d57fd9d999dc2125981296b0017f8f30698af5a0e96298",
+      "bytes": 173
+    },
+    {
+      "path": "09-变更/CIA-001.md",
+      "layer": "support",
+      "sha256": "02713b40e1e60e245eaf8e76524bffd7809bcf1d168d0cbd142fd92f793f09ad",
+      "bytes": 640
+    },
+    {
+      "path": "09-变更/CR-001.md",
+      "layer": "support",
+      "sha256": "06a29fe21fba7f5ccb4ff9351a50282d314304b66d1fdec7db095c900c8d753f",
+      "bytes": 555
+    },
+    {
+      "path": "09-变更/CRR-001.md",
+      "layer": "support",
+      "sha256": "0e4f7cfca0ce89ce2c20f819258880e9dab2f4d58a2472f28cba66657615fb21",
+      "bytes": 1173
+    },
+    {
+      "path": "09-变更/change-log.md",
+      "layer": "support",
+      "sha256": "98747b1f3b79a62d25455bf651089096d19ba4608ec542a827b66e266a74838a",
+      "bytes": 951
+    },
+    {
+      "path": "10-技能/.dsh/skills/completeness-check/SKILL.md",
+      "layer": "skills",
+      "sha256": "a65438daebda576fb53bca01d0908320c413608f9004b19ab0fcce607ab07f3a",
+      "bytes": 1387
+    },
+    {
+      "path": "10-技能/.dsh/skills/consistency-check/SKILL.md",
+      "layer": "skills",
+      "sha256": "c33ab658bcb48f6389676a8c38cb78881456264e9e8fd8b22a1c7bc52e09df54",
+      "bytes": 1332
+    },
+    {
+      "path": "10-技能/.dsh/skills/correctness-check/SKILL.md",
+      "layer": "skills",
+      "sha256": "6e3b1ee68484fc4fa6d4a55637a59f676683222898c43eaf39b300c31971463f",
+      "bytes": 1297
+    },
+    {
+      "path": "10-技能/.dsh/skills/effectiveness-check/SKILL.md",
+      "layer": "skills",
+      "sha256": "0663c7ded847b40e781db388cc9bba0d756e8176eef518be3ebc4d60aca1c8e6",
+      "bytes": 1369
+    },
+    {
+      "path": "10-技能/README.md",
+      "layer": "skills",
+      "sha256": "c25860afdd19234e5adf8248edec17076a687d5c73dd3c250a00f5c901aa5ac6",
+      "bytes": 2943
+    },
+    {
+      "path": "10-技能/ci/check_gate.py",
+      "layer": "skills",
+      "sha256": "99cee20160b09aa509a88c7fbfb6b23e5517808033087bb671fcf7af7a0a65e4",
+      "bytes": 1755
+    },
+    {
+      "path": "10-技能/ci/domain-review.yml",
+      "layer": "skills",
+      "sha256": "f184bd3f8db9cc5af8f3a22a91fe47508fe5044c8ed16b91c9d756f68e44277b",
+      "bytes": 537
+    },
+    {
+      "path": "10-技能/ci/headless.py",
+      "layer": "skills",
+      "sha256": "1fbcd694b5924fd050928a2822b80b37d526e7de6013903d38239948790a1342",
+      "bytes": 5214
+    },
+    {
+      "path": "10-技能/ci/model_gate.py",
+      "layer": "skills",
+      "sha256": "81c861f2b3590191f27d184c7f06c4709cecbcbc48ae7c5b7e95e9c5150777ee",
+      "bytes": 1461
+    },
+    {
+      "path": "10-技能/ci/reverse.py",
+      "layer": "skills",
+      "sha256": "031fed9df7190fcb3a3c76c2caca3cfd3ac3d991be8a33d73abc2d0306221e14",
+      "bytes": 1713
+    },
+    {
+      "path": "10-技能/ci/test_gate.py",
+      "layer": "skills",
+      "sha256": "b1906e6faa8e0456f7419487a87fa11176795f67aed0c660c94aeeb6e04294f7",
+      "bytes": 2102
+    },
+    {
+      "path": "10-技能/ci/text-only.yml",
+      "layer": "skills",
+      "sha256": "4943adef10a974e81f2091cbafd2ef1031bfd7ce2dbf049d19edae099f6e169f",
+      "bytes": 482
+    },
+    {
+      "path": "10-技能/ci/verify.py",
+      "layer": "skills",
+      "sha256": "6ef248b8696782b566e88c53f7f75da51ccb1603a128566ea6a17e343ae07863",
+      "bytes": 16800
+    },
+    {
+      "path": "10-技能/ci/verify.sh",
+      "layer": "skills",
+      "sha256": "5185e09e207ccf1de9fd0e8dae92d160c07973309a3e7a35ab8c757c09fb1250",
+      "bytes": 162
+    },
+    {
+      "path": "10-技能/gate.json",
+      "layer": "skills",
+      "sha256": "cb2d7a2fb1bf987b7291c3fe851a049dfe7b73adc1b2f8c98de15349ac008dca",
+      "bytes": 215
+    },
+    {
+      "path": "10-技能/reports/dsh-r1/gate.json",
+      "layer": "skills",
+      "sha256": "3e554e81ee8129f62723ae8fa0cf77a077573763508afbf27e8f745b6c4c9159",
+      "bytes": 241
+    },
+    {
+      "path": "10-技能/reports/dsh-r1/skills/completeness-check.json",
+      "layer": "skills",
+      "sha256": "1ff4f4117ea66d0b37bdaa038bb932d2a3e239a8f6a3b86af368c9b951cb1bff",
+      "bytes": 1767
+    },
+    {
+      "path": "10-技能/reports/dsh-r1/skills/consistency-check.json",
+      "layer": "skills",
+      "sha256": "05512d4041356832a6f73459eaacbf6d4d9b1bc01fa76fd4ca14382160d82a7c",
+      "bytes": 1333
+    },
+    {
+      "path": "10-技能/reports/dsh-r1/skills/correctness-check.json",
+      "layer": "skills",
+      "sha256": "ede00ea2bfbe5e1caf0fb424abb731e52326910d57db01dcafc91d285333f476",
+      "bytes": 1582
+    },
+    {
+      "path": "10-技能/reports/dsh-r1/skills/effectiveness-check.json",
+      "layer": "skills",
+      "sha256": "e41e319bdec1f7c9ddb941c4c58363fff2fd6a1ad7b2736cdd2e34eb18b449bc",
+      "bytes": 1160
+    },
+    {
+      "path": "10-技能/reports/dsh-r2/gate.json",
+      "layer": "skills",
+      "sha256": "cf89abfcf57103e0a28106e05fa8b8fe5defd718ba5291c99cd569b39602a6bd",
+      "bytes": 268
+    },
+    {
+      "path": "10-技能/reports/dsh-r2/skills/completeness-check.json",
+      "layer": "skills",
+      "sha256": "00dbf06335843777e3fba57a282c5763ab8402c4d6e628668b4bbfeef3a2ea1e",
+      "bytes": 1594
+    },
+    {
+      "path": "10-技能/reports/dsh-r2/skills/consistency-check.json",
+      "layer": "skills",
+      "sha256": "b2cc8c58b3f983a2f09174361dac1763dedc97fedd132712d96ae525670eea45",
+      "bytes": 1633
+    },
+    {
+      "path": "10-技能/reports/dsh-r2/skills/correctness-check.json",
+      "layer": "skills",
+      "sha256": "ddbc50ff5d718d2a64dabf4c9d41c69b139ee6689ce1b8ca4473aa1e5638f26d",
+      "bytes": 1489
+    },
+    {
+      "path": "10-技能/reports/dsh-r2/skills/effectiveness-check.json",
+      "layer": "skills",
+      "sha256": "8892b7baddf76584a9f6581ad64478239ba1b34fb0c1eef89ec79f6e46959f1d",
+      "bytes": 1293
+    },
+    {
+      "path": "10-技能/reports/skills/completeness-check.json",
+      "layer": "skills",
+      "sha256": "e3edeff4c0707384bc7777757849737274585829fd90e026159d6a059097a799",
+      "bytes": 144
+    },
+    {
+      "path": "10-技能/reports/skills/consistency-check.json",
+      "layer": "skills",
+      "sha256": "fbba7300973be9073630a8b6f293b425e8d01a3265bab068f7662127a79eeee5",
+      "bytes": 144
+    },
+    {
+      "path": "10-技能/reports/skills/correctness-check.json",
+      "layer": "skills",
+      "sha256": "79451d7fd73a06f98a97c5922fd95178daeb080e355f450c194d1e43e642221e",
+      "bytes": 144
+    },
+    {
+      "path": "10-技能/reports/skills/effectiveness-check.json",
+      "layer": "skills",
+      "sha256": "044e6d175acb173c41fc3964ecfeabf839fd70d460cfa622e2a23e39c81715a3",
+      "bytes": 677
+    },
+    {
+      "path": "11-资产/prompts/change-review.md",
+      "layer": "prompts",
+      "sha256": "b36981b38edf8ca03b3ad86dc2a486ebb7e9e6bd47971b008d6b9f9162b3f868",
+      "bytes": 392
+    },
+    {
+      "path": "11-资产/prompts/constraint-review.md",
+      "layer": "prompts",
+      "sha256": "675afaa69014c948bf8c5975a065699c3d4121d8294b25f61240e036962baf5f",
+      "bytes": 381
+    },
+    {
+      "path": "11-资产/prompts/domain-review.md",
+      "layer": "prompts",
+      "sha256": "eeb20989b9ec033357b24b96095ef15eb855436dc853a138ab8f88145428ccbe",
+      "bytes": 959
+    },
+    {
+      "path": "11-资产/release-notes.md",
+      "layer": "support",
+      "sha256": "62f64d593c01af918dfd4d1fd47430068fd08daff6a4177b3fca5781a89e4fb3",
+      "bytes": 1201
+    },
+    {
+      "path": "11-资产/reuse-guide.md",
+      "layer": "support",
+      "sha256": "2bcc0822400961af6adcfda1981e828f22b4d169b84b879c500d939cd2cb9518",
+      "bytes": 2529
+    },
+    {
+      "path": "12-论文/README.md",
+      "layer": "support",
+      "sha256": "0a58b9a1096f95e0f82c5af2455bdfc6ea25d48359e32e1c8ed7fc25c6db48f7",
+      "bytes": 2117
+    },
+    {
+      "path": "13-过程/AI-log.csv",
+      "layer": "support",
+      "sha256": "86c1ef0df5a0a2312405bba3a9c43f34cb22d54f4667571cc3d72056fe1196e7",
+      "bytes": 3009
+    },
+    {
+      "path": "13-过程/DSH-review.md",
+      "layer": "support",
+      "sha256": "11786886140a13f6aa466524b5ab70043485fb042dbaeb41c38a055995d3d700",
+      "bytes": 2687
+    },
+    {
+      "path": "13-过程/DSH-skills.csv",
+      "layer": "support",
+      "sha256": "5144a6567c224690a6ca844e3e2f253c1cdafd3778ede716c01d13f6c037d885",
+      "bytes": 547
+    },
+    {
+      "path": "13-过程/DSH-skills.md",
+      "layer": "support",
+      "sha256": "932d3eb3069f2d0e86406a8a6b4f091a0f8f35e652379e7ae742fdb3c98eb48f",
+      "bytes": 3219
+    },
+    {
+      "path": "13-过程/DSH-usage.csv",
+      "layer": "support",
+      "sha256": "467eac35e89e9a2903973aa6bbd2892edf982226f416ef5539ce038172b0743f",
+      "bytes": 599
+    },
+    {
+      "path": "13-过程/checkpoint-1.md",
+      "layer": "support",
+      "sha256": "13eedb9f29c14000c74e7665bde9831e7e0179eb5b753314808417fb2f07a95d",
+      "bytes": 628
+    },
+    {
+      "path": "13-过程/checkpoint-2.md",
+      "layer": "support",
+      "sha256": "c102f58ab0a8455ef6724e91cb12a312f855aef5568def21d6efcbe228da2148",
+      "bytes": 656
+    },
+    {
+      "path": "13-过程/checkpoint-3.md",
+      "layer": "support",
+      "sha256": "26e693cdd0841a75f72a2710e317733d596b72aad94c23c4ff2c497efa61dbff",
+      "bytes": 578
+    },
+    {
+      "path": "13-过程/checkpoint-4.md",
+      "layer": "support",
+      "sha256": "873f02ce0e0ec4031ab0ada2c93794b79bcbed7ba6c8c6a366dc03e6d39d46a6",
+      "bytes": 2200
+    },
+    {
+      "path": "13-过程/review-log.md",
+      "layer": "support",
+      "sha256": "52b2acd9042af999e5b3cfe7c0d0d9d73a0c72f5e5298a5da47dc4e4aa766317",
+      "bytes": 1477
+    },
+    {
+      "path": "13-过程/versions.md",
+      "layer": "support",
+      "sha256": "a89244d8958cb65d30e4187ba7d44a1a858cf087cefc78f9e7943e6de9535d73",
+      "bytes": 1054
+    },
+    {
+      "path": "AGENTS.md",
+      "layer": "support",
+      "sha256": "68cd0e91ff7f52626b183faaec44a89c99b7371d804292109b1ec6661f65a3a3",
+      "bytes": 451
+    },
+    {
+      "path": "README.md",
+      "layer": "support",
+      "sha256": "02d2c5b850f01ffb7d2fb1d9762e012bcfa377d797368eaf453967bc8fdd491e",
+      "bytes": 2500
+    },
+    {
+      "path": "start.ps1",
+      "layer": "support",
+      "sha256": "dd96c1821b00d12328b111bb2c1b142aa8fdc397677446060ce0918fea81d93d",
+      "bytes": 107
+    },
+    {
+      "path": "test.ps1",
+      "layer": "support",
+      "sha256": "0207cc9a88b63133b26a679eddb46b6e82f40b4c97f0dd3f4249e88a48400b9e",
+      "bytes": 106
+    },
+    {
+      "path": "tools/assets.py",
+      "layer": "code",
+      "sha256": "de77661745a71df99618c781a0b453baa0face561c55166e18fbdaa3c33fddef",
+      "bytes": 6006
+    },
+    {
+      "path": "tools/browser.cjs",
+      "layer": "code",
+      "sha256": "5526c18402d3afe51f3ebb2279f788c0cd1beccd0c7bc9365eb2f66ed146079a",
+      "bytes": 3886
+    },
+    {
+      "path": "tools/luna.mjs",
+      "layer": "code",
+      "sha256": "f354e26b8dae57508041ca89db01674dca09a34e9c73dcba47d4d77c238b6739",
+      "bytes": 6106
+    },
+    {
+      "path": "tools/smoke.mjs",
+      "layer": "code",
+      "sha256": "ff30839956db6e1a542a0e43b580c5c69c72288ef583bcb08d97076376e4f8bc",
+      "bytes": 3991
+    },
+    {
+      "path": "verify.ps1",
+      "layer": "support",
+      "sha256": "3931c596fcf2197c9c365003acf2cff19563bdb473a13d1e2eccec8c39903e35",
+      "bytes": 303
+    }
+  ]
+}

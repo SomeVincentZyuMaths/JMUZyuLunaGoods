@@ -6,4 +6,7 @@ G04,I01,V08,API-01 API-04 API-17,snapshotCost roundingExhaustsCost,无多币种
 G05,I01 I06,V06 V10,API-06 API-08,ledgerReconcilesBalances,未持续运行12个月
 G06,I05,V10,API-08,alarmAfterCommit ledgerReconcilesBalances,未实现跨进程重投
 G07,I01 I02 I03,V01 V02 V03 V04 V07,API-01 API-02 API-03 API-04,simultaneousRetries changedPayload shipReplay partialReleaseIds,无跨库事务
-G08,I04,V05 V06 V09,API-05 API-06 API-17,smoke load,有首轮请求超过500ms
+G08,I04,V05 V06,API-05 API-06 API-17,smoke verify.py,当前只支持v1
+G09,I07,V09,API-05,load,部分批次超过500ms
+G10,I08,V11,API-05,load,单一会话发出500次请求未证实500名用户
+G11,I09,V12,API-01 API-02 API-03 API-04 API-05 API-06 API-08,smoke load,仅有故障返回值而无持续可用性统计

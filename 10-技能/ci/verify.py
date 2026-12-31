@@ -115,7 +115,8 @@ for scope, count, field in [("global", 8, "global"), ("inventory-domain", 6, "do
         rid, rule = x["id"], x["rule"]
         expect(R, x["level"] == scope and re.search("必须|禁止|允许|只能", rule)
                and not re.search("尽量|建议|酌情|适当|尽可能", rule), "约束不可判定", rid)
-        expect(S, any(t["rule_id"] == rid and t["statement"] == rule and
+        expect(S, any(t["rule_id"] == rid and t["statement"] == rule and t["check_method"] == x["check_method"]
+                      and x["source"] == "01-需求/SRS.md#"+next((n["rtm"] for n in nodes if n["id"]==rid), "") and
                       Path("02-决策/"+t["adr_ref"]+".md").is_file() for t in rules), "规则回写不一致", rid)
 constraint_ids = set.union(*layers.values())
 expect(S, constraint_ids == tokens(rules, "rule_id"), "规则集合不一致", "rules.csv")
@@ -218,6 +219,11 @@ expect(S, tokens(rtm, "requirement") == {r for r in reqs if not r.startswith("BR
        and tokens(rtm, "api") == set(apis) | aux_ids and tokens(rtm, "constraints") == constraint_ids, "端到端覆盖缺失", "RTM.csv")
 tests = read("07-代码/src/test/java/com/erp/inventory/StockTest.java")
 for row in rtm:
+    if row["requirement"] in {"NFR-01","NFR-02","NFR-04"}:
+        linked = set(row["constraints"].split())
+        expect(S, len(linked) == 3 and all(index[c]["rtm"] == row["requirement"] for c in linked)
+               and any(linked == {item["global"],item["domain"],item["service"]} for item in coverage),
+               "延迟、容量、可用性规则混用", row["requirement"])
     expect(S, all(x in sources for x in row["code"].split()) and
            all(n in {"smoke","koishi","browser","load"} or "void "+n+"(" in tests for n in row["tests"].split())
            and all(by_id[i]["domain"] in row["component"].split() for i in row["modules"].split()), "RTM 行引用错误",row["requirement"])

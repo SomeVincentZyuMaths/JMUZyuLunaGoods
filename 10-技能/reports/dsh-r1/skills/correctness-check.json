@@ -1,0 +1,38 @@
+{
+  "skill": "correctness-check",
+  "blockers": 0,
+  "major": 5,
+  "minor": 1,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "财务只读与跨域写拒绝缺反例测试",
+      "evidence": "I04/BR-08/G01；FinanceService 仅 client.read，StockTest 无 FinanceController 拒绝写用例。"
+    },
+    {
+      "severity": "Major",
+      "issue": "网关鉴权与只读机器人脱敏缺反例测试",
+      "evidence": "G03/G08；StockTest 未加载 AccessFilter/GatewayService，无无凭证、非法 Origin、bot 越权用例。"
+    },
+    {
+      "severity": "Major",
+      "issue": "事件提交后发布及载荷字段缺反例测试",
+      "evidence": "I05/V10/G06；alarmAfterCommit 仅验计数，未验载荷含 SKU/数量/单号/操作者/时间或回滚不发事件。"
+    },
+    {
+      "severity": "Major",
+      "issue": "取消释放跨单与取货超额缺直接反例测试",
+      "evidence": "FR-03/V02/V04；noOverRelease、cannotBorrowOrder 未覆盖向 A 单释放 B 单预留，或 outbound 超本单剩余预留。"
+    },
+    {
+      "severity": "Major",
+      "issue": "采购/销售入口校验缺反例测试",
+      "evidence": "I03/I02/G02；StockTest 直调 InventoryService，未测 PurchaseService/SalesService 的供应商及渠道校验。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "证据限制：无原始日志/结果，未执行测试",
+      "evidence": "输入仅源码/规则/StockTest，缺 gateway-routes.csv、trust/bot 配置；NFR-01/04、V09 的 500ms 与可用性无实测证据。"
+    }
+  ]
+}

@@ -1,25 +1,33 @@
 rule_id,type,statement,scope,check_method,adr_ref
-G01,required,库存台账只能由库存域写入,global,边界导入检查,ADR-002
-G02,required,跨域必须使用认证API或事件,global,依赖白名单,ADR-003
-G03,required,外部访问必须通过网关,global,拒绝无凭据请求,ADR-003
-G04,required,金额必须使用BigDecimal,global,搜索浮点声明,ADR-003
-G05,required,库存操作日志禁止删除且保留至少12个月,global,检查删除语句及留存策略,ADR-003
-G06,required,事件必须包含SKU数量单号及时间,global,检查事件载荷,ADR-003
-G07,required,变动必须按操作与单号幂等,global,重复同单测试,ADR-003
-G08,required,外部API必须使用域名与v1前缀,global,OAS前缀校验,ADR-003
-I01,required,库存域必须同事务更新余额与流水,inventory-domain,台账核对,ADR-002
-I02,required,销售只能通过预留API锁定库存,inventory-domain,销售订单测试,ADR-003
-I03,required,采购到货必须经过入库API,inventory-domain,采购链路测试,ADR-003
-I04,required,财务只能GET库存单据流水与变动列表,inventory-domain,拒绝写入测试,ADR-005
-I05,required,变动提交后必须发布库存事件,inventory-domain,监听测试,ADR-003
-I06,required,盘点调拨必须生成变动流水,inventory-domain,双仓守恒测试,ADR-003
-V01,required,inbound必须校验正数与单价,inventory-service,入库参数测试,ADR-004
-V02,required,outbound必须核对原单预留,inventory-service,取货测试,ADR-004
-V03,required,reserve必须在事务内检查可售量,inventory-service,最后一件并发测试,ADR-004
-V04,required,release必须拒绝超量释放,inventory-service,错误码409测试,ADR-004
-V05,required,stock对店员必须返回在手与可售数量且机器人只能读六字段投影,inventory-service,查询等式验证,ADR-004
-V06,required,ledger必须按单号隔离并包含前后值,inventory-service,单据查询测试,ADR-004
-V07,required,幂等键异参必须返回409,inventory-service,重放冲突测试,ADR-004
-V08,required,金额必须精确到分,inventory-service,成本舍入测试,ADR-004
-V09,required,查询目标必须在500ms内,inventory-service,单机负载实验,ADR-004
-V10,required,事件必须包含单号与操作者,inventory-service,检查事件字段,ADR-004
+G01,required,库存台账只能由库存域写入,global,verify.py 检查跨域 SQL 与库存实现导入,ADR-002
+G02,required,跨域必须使用认证API或事件,global,verify.py 核对白名单与订阅边并运行 smoke,ADR-003
+G03,required,外部访问必须通过网关,global,smoke 拒绝无凭据请求和跨源读取,ADR-003
+G04,required,金额必须使用BigDecimal,global,verify.py 搜索浮点声明并运行 roundingExhaustsCost,ADR-003
+G05,required,库存操作日志禁止删除且保留至少12个月,global,verify.py 检查删除语句并查 load.md 留存缺口,ADR-003
+G06,required,事件必须包含SKU数量单号及时间,global,commitPayloadOnlyOnce,ADR-003
+G07,required,变动必须按操作与单号幂等,global,simultaneousRetries 与 partialReleaseIds,ADR-003
+G08,required,外部API必须使用域名与v1前缀,global,verify.py 对照 OAS 路径与 gateway-routes.csv,ADR-003
+I01,required,库存域必须同事务更新余额与流水,inventory-domain,ledgerReconcilesBalances 与 rollbackBothSides,ADR-002
+I02,required,销售只能通过预留API锁定库存,inventory-domain,smoke 提交销售订单并核对预留量,ADR-003
+I03,required,采购到货必须经过入库API,inventory-domain,smoke 拒绝未知供应商并验证到货重试,ADR-003
+I04,required,财务只能GET库存单据流水与变动列表,inventory-domain,smoke 拒绝财务身份写库存并在断开后返回503,ADR-005
+I05,required,变动提交后必须发布库存事件,inventory-domain,commitPayloadOnlyOnce 与 alarmAfterCommit,ADR-003
+I06,required,盘点调拨必须生成变动流水,inventory-domain,transferPreservesBoth 与 ledgerReconcilesBalances,ADR-003
+V01,required,inbound必须校验正数与单价,inventory-service,refuseInvalid,ADR-004
+V02,required,outbound必须核对原单预留,inventory-service,cannotSpendAnotherReservation 与 cannotBorrowOrder,ADR-004
+V03,required,reserve必须在事务内检查可售量,inventory-service,lastItem 与 simultaneousRetries,ADR-004
+V04,required,release必须拒绝超量释放,inventory-service,noOverRelease 与 cancelAfterPickup,ADR-004
+V05,required,stock对店员必须返回在手与可售数量且机器人只能读六字段投影,inventory-service,smoke 检查机器人六字段并核对店员可售量,ADR-004
+V06,required,ledger必须按单号隔离并包含前后值,inventory-service,ledgerReconcilesBalances 与 smoke 单号查询,ADR-004
+V07,required,幂等键异参必须返回409,inventory-service,changedPayload 与 partialReleaseIds,ADR-004
+V08,required,金额必须精确到分,inventory-service,snapshotCost 与 roundingExhaustsCost,ADR-004
+V09,required,查询目标必须在500ms内,inventory-service,按 load.md 运行 LUNA_LOAD=3 检查逐轮最大值,ADR-004
+V10,required,事件必须包含单号与操作者,inventory-service,commitPayloadOnlyOnce 与 ledgerReconcilesBalances,ADR-004
+G09,required,网关至库存的查询必须在500ms内完成,global,对照 load.md 的最大耗时与超限次数,ADR-001
+G10,required,系统必须支持至少500名用户同时在线,global,核对独立用户数与混合读写脚本，当前仅有 load.md 请求批次,ADR-001
+G11,required,库存关键接口可用性必须达到99.9%,global,对照 load.md 核查持续监测窗口及有效请求总量,ADR-001
+I07,required,库存查询必须将网关与内部调用计入端到端耗时,inventory-domain,审查 smoke.mjs 计时边界与 load.md,ADR-001
+I08,required,库存容量测量必须区分活跃会话和一次性请求,inventory-domain,对照 load.md 核实是否有500个独立会话,ADR-001
+I09,required,库存关键入口必须逐接口记录监测窗口内的失败与总请求量,inventory-domain,smoke 仅验证故障状态，另查 load.md 监测缺口,ADR-001
+V11,required,stock容量验收必须记录至少500名同时在线用户的会话标识去重数,inventory-service,检查 load.md 是否包含独立会话去重结果,ADR-001
+V12,required,关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标,inventory-service,对照 load.md 统计超时和5xx，smoke 只作失效对照,ADR-001

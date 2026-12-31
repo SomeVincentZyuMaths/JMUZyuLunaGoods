@@ -1,0 +1,16 @@
+{
+  "blockers": 0,
+  "major": 16,
+  "minor": 6,
+  "status": "PASS",
+  "scope": "model-review",
+  "skills": [
+    "completeness-check",
+    "correctness-check",
+    "consistency-check",
+    "effectiveness-check"
+  ],
+  "caseNormalized": [
+    "correctness-check"
+  ]
+}

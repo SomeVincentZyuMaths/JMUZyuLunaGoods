@@ -510,6 +510,62 @@
       "name": "GET /api/base/v1/audit",
       "rtm": "FR-08",
       "source": "06-契约/base-auxiliary.json"
+    },
+    {
+      "id": "G09",
+      "type": "Constraint",
+      "name": "网关至库存的查询必须在500ms内完成",
+      "rtm": "NFR-01",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G10",
+      "type": "Constraint",
+      "name": "系统必须支持至少500名用户同时在线",
+      "rtm": "NFR-02",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "G11",
+      "type": "Constraint",
+      "name": "库存关键接口可用性必须达到99.9%",
+      "rtm": "NFR-04",
+      "source": "05-约束/global.csv"
+    },
+    {
+      "id": "I07",
+      "type": "Constraint",
+      "name": "库存查询必须将网关与内部调用计入端到端耗时",
+      "rtm": "NFR-01",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I08",
+      "type": "Constraint",
+      "name": "库存容量测量必须区分活跃会话和一次性请求",
+      "rtm": "NFR-02",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "I09",
+      "type": "Constraint",
+      "name": "库存关键入口必须逐接口记录监测窗口内的失败与总请求量",
+      "rtm": "NFR-04",
+      "source": "05-约束/inventory-domain.csv"
+    },
+    {
+      "id": "V11",
+      "type": "Constraint",
+      "name": "stock容量验收必须记录至少500名同时在线用户的会话标识去重数",
+      "rtm": "NFR-02",
+      "source": "05-约束/inventory-service.csv"
+    },
+    {
+      "id": "V12",
+      "type": "Constraint",
+      "name": "关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标",
+      "rtm": "NFR-04",
+      "source": "05-约束/inventory-service.csv"
     }
   ],
   "relations": [
@@ -1436,6 +1492,120 @@
       "type": "constrains",
       "to": "AUX-B3",
       "evidence": "05-约束/global.csv#G03"
+    },
+    {
+      "from": "G09",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G09"
+    },
+    {
+      "from": "G09",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G09"
+    },
+    {
+      "from": "G10",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G10"
+    },
+    {
+      "from": "G10",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G10"
+    },
+    {
+      "from": "G11",
+      "type": "constrains",
+      "to": "gateway",
+      "evidence": "02-决策/rules.csv#G11"
+    },
+    {
+      "from": "G11",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#G11"
+    },
+    {
+      "from": "I07",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I07"
+    },
+    {
+      "from": "I08",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I08"
+    },
+    {
+      "from": "I09",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#I09"
+    },
+    {
+      "from": "V11",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V11"
+    },
+    {
+      "from": "V11",
+      "type": "constrains",
+      "to": "API-05",
+      "evidence": "02-决策/rules.csv#V11"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "inventory",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-01",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-02",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-03",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-04",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-05",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-06",
+      "evidence": "02-决策/rules.csv#V12"
+    },
+    {
+      "from": "V12",
+      "type": "constrains",
+      "to": "API-08",
+      "evidence": "02-决策/rules.csv#V12"
     }
   ]
 }

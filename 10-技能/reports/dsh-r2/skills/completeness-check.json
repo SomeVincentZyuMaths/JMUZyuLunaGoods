@@ -1,0 +1,38 @@
+{
+  "skill": "completeness-check",
+  "blockers": 0,
+  "major": 4,
+  "minor": 2,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "NFR-01未稳达：所附负载采样前三波出现超500ms请求，目标仅部分满足。",
+      "evidence": "run-evidence.md 采样 over500=89/148/264、p95约549ms；RTM NFR-01。"
+    },
+    {
+      "severity": "Major",
+      "issue": "NFR-02未验证：仅500请求波次，缺500在线用户持续负载证据。",
+      "evidence": "SRS NFR-02；run-evidence.md 仅请求波次摘录；RTM NFR-02标未验证。"
+    },
+    {
+      "severity": "Major",
+      "issue": "NFR-03未验证：仅只追加单测，缺12个月日志留存证据。",
+      "evidence": "SRS NFR-03；coverage.csv G05标注未持续运行12个月；RTM NFR-03。"
+    },
+    {
+      "severity": "Major",
+      "issue": "NFR-04未验证：仅停库503测试，缺99.9%可用性长期度量证据。",
+      "evidence": "SRS NFR-04；smoke.mjs 停库返回503；RTM NFR-04标未验证。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "证据限制：库存必做/跨域必通仅静态可核，缺原始日志与verify.py输出，运行结论不可独立复核；非工程缺陷。",
+      "evidence": "run-evidence.md 自述摘录；ADR-001引verify.py，缺原始日志。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "规则方法空泛：24条约束source均笼统指SRS.md，检查方法仅为类别同义标签，未给具体命令或测试名。",
+      "evidence": "05-约束/global.csv等三表的source、check_method列。"
+    }
+  ]
+}

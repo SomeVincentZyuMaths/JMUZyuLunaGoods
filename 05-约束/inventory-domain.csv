@@ -1,7 +1,10 @@
 id,level,service,category,rule,check_method,source
-I01,inventory-domain,inventory-service,台账核对,库存域必须同事务更新余额与流水,台账核对,01-需求/SRS.md
-I02,inventory-domain,inventory-service,销售订单测试,销售只能通过预留API锁定库存,销售订单测试,01-需求/SRS.md
-I03,inventory-domain,inventory-service,采购链路测试,采购到货必须经过入库API,采购链路测试,01-需求/SRS.md
-I04,inventory-domain,inventory-service,拒绝写入测试,财务只能GET库存单据流水与变动列表,拒绝写入测试,01-需求/SRS.md
-I05,inventory-domain,inventory-service,监听测试,变动提交后必须发布库存事件,监听测试,01-需求/SRS.md
-I06,inventory-domain,inventory-service,双仓守恒测试,盘点调拨必须生成变动流水,双仓守恒测试,01-需求/SRS.md
+I01,inventory-domain,inventory-service,台账核对,库存域必须同事务更新余额与流水,ledgerReconcilesBalances 与 rollbackBothSides,01-需求/SRS.md#BR-01
+I02,inventory-domain,inventory-service,销售订单测试,销售只能通过预留API锁定库存,smoke 提交销售订单并核对预留量,01-需求/SRS.md#FR-02
+I03,inventory-domain,inventory-service,采购链路测试,采购到货必须经过入库API,smoke 拒绝未知供应商并验证到货重试,01-需求/SRS.md#FR-01
+I04,inventory-domain,inventory-service,拒绝写入测试,财务只能GET库存单据流水与变动列表,smoke 拒绝财务身份写库存并在断开后返回503,01-需求/SRS.md#FR-07
+I05,inventory-domain,inventory-service,监听测试,变动提交后必须发布库存事件,commitPayloadOnlyOnce 与 alarmAfterCommit,01-需求/SRS.md#BR-04
+I06,inventory-domain,inventory-service,双仓守恒测试,盘点调拨必须生成变动流水,transferPreservesBoth 与 ledgerReconcilesBalances,01-需求/SRS.md#FR-06
+I07,inventory-domain,inventory-service,查询性能,库存查询必须将网关与内部调用计入端到端耗时,审查 smoke.mjs 计时边界与 load.md,01-需求/SRS.md#NFR-01
+I08,inventory-domain,inventory-service,并发口径,库存容量测量必须区分活跃会话和一次性请求,对照 load.md 核实是否有500个独立会话,01-需求/SRS.md#NFR-02
+I09,inventory-domain,inventory-service,故障统计,库存关键入口必须逐接口记录监测窗口内的失败与总请求量,smoke 仅验证故障状态，另查 load.md 监测缺口,01-需求/SRS.md#NFR-04

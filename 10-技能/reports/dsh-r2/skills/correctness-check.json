@@ -1,0 +1,33 @@
+{
+  "skill": "correctness-check",
+  "blockers": 0,
+  "major": 4,
+  "minor": 1,
+  "findings": [
+    {
+      "severity": "major",
+      "issue": "实际缺陷（NFR-01）：库存查询部分轮次P95超500ms，目标未达成。",
+      "evidence": "run-evidence摘录P95最高577.75ms、over500达264/500；load.md承认未满足。"
+    },
+    {
+      "severity": "major",
+      "issue": "未验证（证据不足，非缺陷）：NFR-02峰值500在线无持续混合负载证明，500请求不等同500用户。",
+      "evidence": "load.md自述为单机短时请求、待独立负载机；无原始日志。"
+    },
+    {
+      "severity": "major",
+      "issue": "未验证（证据不足，非缺陷）：NFR-03日志保留12个月无留存测试、监控或备份证据。",
+      "evidence": "SRS NFR-03/G05；quality-check仅称缺少证明，输入无留存实验或原始记录。"
+    },
+    {
+      "severity": "major",
+      "issue": "未验证（证据不足，非缺陷）：NFR-04可用性99.9%无长期监测，单次503不能证明可用性。",
+      "evidence": "smoke.mjs仅验证停库存后503；load.md称无长期监控、NFR-04未证明。"
+    },
+    {
+      "severity": "minor",
+      "issue": "证据限制（非缺陷）：仅见运行摘录/复核汇总，无原始日志、OAS、RTM；未执行测试，无法核验库存/跨域计数及仅建模标注。",
+      "evidence": "run-evidence自述为摘录；P1/P2/S3/F1/F2仅见设计边界。"
+    }
+  ]
+}

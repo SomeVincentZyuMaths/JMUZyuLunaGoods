@@ -72,3 +72,11 @@ API-17,Interface,GET /api/finance/v1/cost/{documentNo},FR-07,06-契约/finance.y
 API-18,Interface,GET /api/finance/v1/summary,FR-07,06-契约/finance.yaml
 AUX-B2,Interface,GET /api/base/v1/settings,FR-08,06-契约/base-auxiliary.json
 AUX-B3,Interface,GET /api/base/v1/audit,FR-08,06-契约/base-auxiliary.json
+G09,Constraint,网关至库存的查询必须在500ms内完成,NFR-01,05-约束/global.csv
+G10,Constraint,系统必须支持至少500名用户同时在线,NFR-02,05-约束/global.csv
+G11,Constraint,库存关键接口可用性必须达到99.9%,NFR-04,05-约束/global.csv
+I07,Constraint,库存查询必须将网关与内部调用计入端到端耗时,NFR-01,05-约束/inventory-domain.csv
+I08,Constraint,库存容量测量必须区分活跃会话和一次性请求,NFR-02,05-约束/inventory-domain.csv
+I09,Constraint,库存关键入口必须逐接口记录监测窗口内的失败与总请求量,NFR-04,05-约束/inventory-domain.csv
+V11,Constraint,stock容量验收必须记录至少500名同时在线用户的会话标识去重数,NFR-02,05-约束/inventory-service.csv
+V12,Constraint,关键读写接口必须按有效请求中的成功比例逐一验证99.9%目标,NFR-04,05-约束/inventory-service.csv

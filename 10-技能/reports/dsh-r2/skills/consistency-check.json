@@ -1,0 +1,38 @@
+{
+  "skill": "consistency-check",
+  "blockers": 0,
+  "major": 4,
+  "minor": 2,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "【工程缺陷】NFR-01未达500ms目标：负载样本p95超514ms，且多批出现超时请求。",
+      "evidence": "run-evidence.md：over500=89/148/264；RTM NFR-01标“部分满足”。"
+    },
+    {
+      "severity": "Major",
+      "issue": "【未验证】NFR-02缺500在线用户持续负载的证明；500个并发请求不能等同于500名在线用户。",
+      "evidence": "RTM NFR-02标未验证；quality-check称缺少证明；load.md未提供。"
+    },
+    {
+      "severity": "Major",
+      "issue": "【未验证】NFR-03仅证追加与回放，未证日志禁止删除或保留至少12个月。",
+      "evidence": "RTM NFR-03称仅追加、未验证12个月；coverage G05缺口相同。"
+    },
+    {
+      "severity": "Major",
+      "issue": "【未验证/映射】NFR-04缺99.9%可用性实测；约束列V09（500ms）不符。",
+      "evidence": "RTM NFR-04称未验证；smoke仅测summary断连返回503。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "【映射错误】coverage.csv将G08缺口误写为首轮超500ms；G08实为域名与v1前缀规则。",
+      "evidence": "coverage.csv G08行与global.csv G08；gateway-routes路径均为v1。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "【证据限制】缺原始JUnit/HTTP日志，load.md、RCR-v2缺失；Koishi、浏览器、OAS校验声明不可复验。",
+      "evidence": "run-evidence.md自述仅为摘录；quality-check相关结论无原始输出。"
+    }
+  ]
+}

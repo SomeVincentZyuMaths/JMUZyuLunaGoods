@@ -1,0 +1,33 @@
+{
+  "skill": "effectiveness-check",
+  "blockers": 0,
+  "major": 4,
+  "minor": 1,
+  "findings": [
+    {
+      "severity": "Major",
+      "issue": "工程性能未达标：NFR-01库存查询多批超500ms。",
+      "evidence": "load.md前3批超500ms为148/89/264次，p95约515-549ms；后两轮为0。"
+    },
+    {
+      "severity": "Major",
+      "issue": "证据不足：NFR-02峰值500在线用户未验证。",
+      "evidence": "load.md每轮仅500个并发Promise查询，非500长连接用户；smoke报37含负载与每轮500调用不一致。"
+    },
+    {
+      "severity": "Major",
+      "issue": "证据不足：NFR-03日志留存12个月未验证。",
+      "evidence": "RTM.csv NFR-03仅标“仅追加已实现；未验证12个月”，无长期留存样本。"
+    },
+    {
+      "severity": "Major",
+      "issue": "证据不足：NFR-04可用性99.9%未验证。",
+      "evidence": "smoke.mjs仅验证库存停机后财务503；RTM.csv NFR-04标明可用性未验证。"
+    },
+    {
+      "severity": "Minor",
+      "issue": "证据限制（非缺陷）：无原始日志，仅摘录。",
+      "evidence": "run-evidence.md自述摘录；库存必做与跨域仅见摘录，P1/P2/S3/F1/F2仅建模已标注；缺原始分母、失败清单及人工审核。"
+    }
+  ]
+}

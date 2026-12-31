@@ -21,7 +21,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Check tracked assets and model review evidence
+        run: |
+          python -B tools/assets.py
+          python -B 10-技能/ci/model_gate.py 10-技能/reports/dsh-r2/skills .local/model-review.json
+          diff -u 10-技能/reports/dsh-r2/gate.json .local/model-review.json
       - run: python -m pip install openapi-spec-validator
       - run: sh 10-技能/ci/verify.sh --spec
       - name: Compare API gate with versioned evidence
-        run: python -B 10-技能/ci/check_gate.py 10-技能/reports/skills .local/stored-gate.json
+        run: |
+          python -B 10-技能/ci/check_gate.py 10-技能/reports/skills .local/stored-gate.json
+          diff -u 10-技能/gate.json .local/stored-gate.json

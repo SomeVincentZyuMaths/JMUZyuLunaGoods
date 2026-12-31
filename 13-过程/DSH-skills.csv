@@ -1,0 +1,9 @@
+round,skill,stop,tools,compaction_events,inputTokens,outputTokens,cacheReadTokens,totalTokens
+1,completeness-check,completed,0,0,31250,30659,NA,61909
+1,consistency-check,completed,0,0,35130,25898,1024,62052
+1,correctness-check,completed,0,0,19350,51187,NA,70537
+1,effectiveness-check,completed,0,0,10287,3369,NA,13656
+2,completeness-check,completed,0,0,39881,25056,1024,65961
+2,consistency-check,completed,0,0,45794,53315,NA,99109
+2,correctness-check,completed,0,0,25595,40613,1024,67232
+2,effectiveness-check,completed,0,0,11129,10000,1024,22153

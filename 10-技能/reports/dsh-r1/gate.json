@@ -1,0 +1,14 @@
+{
+  "blockers": 1,
+  "major": 16,
+  "minor": 5,
+  "status": "FAIL",
+  "scope": "model-review",
+  "skills": [
+    "completeness-check",
+    "correctness-check",
+    "consistency-check",
+    "effectiveness-check"
+  ],
+  "caseNormalized": []
+}

@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
+from model_gate import canonical
 from check_gate import aggregate, check_gate, dump, NAMES
 
 
@@ -29,6 +30,16 @@ class GateTest(unittest.TestCase):
         for items in (self.reports[1:], self.reports[:-1]+[self.reports[0]]):
             with self.assertRaises(ValueError):
                 aggregate(items)
+
+    def test_model_case(self):
+        report={**self.reports[0], "blockers":1, "findings":[dict(severity="blocker",issue="probe",evidence="source")]}
+        with self.assertRaises(ValueError):
+            aggregate([report]+self.reports[1:])
+        fixed=canonical(report)
+        self.assertEqual(report["findings"][0]["severity"],"blocker")
+        self.assertEqual(aggregate([fixed]+self.reports[1:])["status"],"FAIL")
+        with self.assertRaises(ValueError):
+            canonical({"findings":[{"severity":"ignore"}]})
 
     def test_counters(self):
         for bad in (-1, 1, True, "0"):

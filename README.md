@@ -29,5 +29,6 @@ node tools/luna.mjs start
 - [工程入口与边界](00-README.md) · [需求](01-需求/SRS.md) · [架构决策](02-决策/ADR-001.md) · [依赖图](03-设计/DTS.md)
 - [库存规则](05-约束/TLCD.md) · [接口](06-契约) · [Koishi 插件](07-代码/koishi) · [变更复核](09-变更/CRR-001.md)
 - [追溯矩阵](08-校验/RTM.csv) · [质量报告](08-校验/quality-check.md) · [DSH 五域复核](13-过程/DSH-review.md) · [门禁](10-技能/README.md)
+- [五层资产](11-资产/reuse-guide.md) · [版本说明](11-资产/release-notes.md) · [论文证据索引](12-论文/README.md) · [过程与复核](13-过程/checkpoint-4.md)
 
 工程使用 AI 协助实现与检查。4 项非功能目标仍有缺口，见 [负载实验](08-校验/load.md)。采购审批、客户档案、应收应付核销仅作设计。公开仓库不含课件、个人信息、模型密钥、私有论文和未脱敏评审记录。

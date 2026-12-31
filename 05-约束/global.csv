@@ -1,9 +1,12 @@
 id,level,service,category,rule,check_method,source
-G01,global,all,边界导入检查,库存台账只能由库存域写入,边界导入检查,01-需求/SRS.md
-G02,global,all,依赖白名单,跨域必须使用认证API或事件,依赖白名单,01-需求/SRS.md
-G03,global,all,拒绝无凭据请求,外部访问必须通过网关,拒绝无凭据请求,01-需求/SRS.md
-G04,global,all,搜索浮点声明,金额必须使用BigDecimal,搜索浮点声明,01-需求/SRS.md
-G05,global,all,检查删除语句及留存策略,库存操作日志禁止删除且保留至少12个月,检查删除语句及留存策略,01-需求/SRS.md
-G06,global,all,检查事件载荷,事件必须包含SKU数量单号及时间,检查事件载荷,01-需求/SRS.md
-G07,global,all,重复同单测试,变动必须按操作与单号幂等,重复同单测试,01-需求/SRS.md
-G08,global,all,OAS前缀校验,外部API必须使用域名与v1前缀,OAS前缀校验,01-需求/SRS.md
+G01,global,all,边界导入检查,库存台账只能由库存域写入,verify.py 检查跨域 SQL 与库存实现导入,01-需求/SRS.md#BR-01
+G02,global,all,依赖白名单,跨域必须使用认证API或事件,verify.py 核对白名单与订阅边并运行 smoke,01-需求/SRS.md#BR-05
+G03,global,all,拒绝无凭据请求,外部访问必须通过网关,smoke 拒绝无凭据请求和跨源读取,01-需求/SRS.md#FR-08
+G04,global,all,搜索浮点声明,金额必须使用BigDecimal,verify.py 搜索浮点声明并运行 roundingExhaustsCost,01-需求/SRS.md#NFR-05
+G05,global,all,检查删除语句及留存策略,库存操作日志禁止删除且保留至少12个月,verify.py 检查删除语句并查 load.md 留存缺口,01-需求/SRS.md#NFR-03
+G06,global,all,检查事件载荷,事件必须包含SKU数量单号及时间,commitPayloadOnlyOnce,01-需求/SRS.md#BR-04
+G07,global,all,重复同单测试,变动必须按操作与单号幂等,simultaneousRetries 与 partialReleaseIds,01-需求/SRS.md#BR-03
+G08,global,all,OAS前缀校验,外部API必须使用域名与v1前缀,verify.py 对照 OAS 路径与 gateway-routes.csv,01-需求/SRS.md#NFR-06
+G09,global,all,响应时间,网关至库存的查询必须在500ms内完成,对照 load.md 的最大耗时与超限次数,01-需求/SRS.md#NFR-01
+G10,global,all,在线容量,系统必须支持至少500名用户同时在线,核对独立用户数与混合读写脚本，当前仅有 load.md 请求批次,01-需求/SRS.md#NFR-02
+G11,global,all,可用性,库存关键接口可用性必须达到99.9%,对照 load.md 核查持续监测窗口及有效请求总量,01-需求/SRS.md#NFR-04
